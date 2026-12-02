@@ -2729,6 +2729,24 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #page-orcamentos .oc-lnk:hover{color:var(--tp);background:rgba(255,255,255,.1);}
 #page-orcamentos .oc-fora{font:11.5px var(--mono);color:var(--ts);margin:-6px 0 14px;}
 #page-orcamentos .metric .ms b{font-weight:700;}
+/* ===== B83 (2026-12-02, decisão do Mike) — Mapas: etiquetas certas, botões novos =====
+   Os cartões e as tabelas ficam como estão (com contornos). Mudam o título (com a
+   contagem), o ano (botão), os botões do Relatório e o índice do PDF (tabela).
+   Âmbito: #page-mapas. Nenhuma outra aba muda. */
+#page-mapas .mp-conta{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ts);margin-left:12px;}
+#page-mapas .mp-conta b{color:var(--cl);font-weight:700;}
+#page-mapas .year-sel{border:none!important;border-radius:10px!important;background:rgba(255,255,255,.035)!important;color:var(--ts)!important;font-weight:700!important;padding:8px 12px!important;}
+#page-mapas .mp-pill{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;}
+#page-mapas .mp-pill:hover{color:var(--tp);background:rgba(255,255,255,.06);}
+#page-mapas .mp-prim{border:none;border-radius:10px;padding:8px 16px;background:var(--cl);color:var(--navy);font:700 12px var(--font);cursor:pointer;margin-left:6px;}
+#page-mapas .mp-prim:hover{filter:brightness(1.08);}
+#page-mapas .mp-av{font-family:var(--mono);font-size:10.5px;color:#f0c27a;margin-top:5px;line-height:1.4;}
+#page-mapas .mp-de{font-size:15px;color:var(--ts);font-weight:600;}
+#page-mapas table.mp-secs td{cursor:pointer;}
+#page-mapas table.mp-secs .switch{display:inline-block;vertical-align:middle;}
+#page-mapas table.mp-secs tr.off td{color:var(--td);}
+#page-mapas tr.mp-mais td{color:var(--td);font-size:11.5px;}
+#page-mapas .mp-nota{font-size:11px;color:var(--td);padding:8px 14px 12px;}
 </style>
 </head>
 <body>
@@ -3607,7 +3625,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
 <div class="tab on" id="m_tab-analise">
   <div class="sh" style="margin-bottom:8px;flex-wrap:wrap;gap:12px;">
-    <div class="st">O ano<div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">Valor venda, markup, custos e resultado — o que os orçamentos adjudicados dizem sobre o ano</div></div>
+    <div class="st">O ano<span class="mp-conta" id="an-conta"></span><div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">Valor venda, markup, custos e resultado — o que os orçamentos adjudicados dizem sobre o ano</div></div>
     <select class="year-sel mp-ano-velho" id="an-ano" onchange="rAnalise()"></select>
   </div>
   <!-- B16 (2026-09-23): "O ano" fica só com os caixotes — sem gráficos
@@ -3630,7 +3648,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
          agora o painel fundido (vv-full), organizado por orçamento. Ver o
          comentário em mapAbrirFornecedores(). -->
     <div class="tab" id="m_tab-rel">
-      <div class="sh"><div class="st">Relatório<div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">O fecho do ano, para exportar e arquivar</div></div>
+      <div class="sh"><div class="st">Relatório<span class="mp-conta" id="rel-conta"></span><div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">O fecho do ano, para exportar e arquivar</div></div>
         <div style="display:flex;gap:8px;align-items:center;">
           <select class="year-sel mp-ano-velho" id="m_rel-ano" onchange="rRel()"></select>
         </div>
@@ -12508,8 +12526,14 @@ function orcEntraNosMapas(o){
      não existe (só se verifica quando a lista de eventos está carregada). */
   if(o.evDesligado)return false;
   if(o.evId!==null&&o.evId!==undefined&&o.evId!==''
-     &&typeof evs!=='undefined'&&Array.isArray(evs)&&evs.length
-     &&!evs.some(function(e){return e&&e.id===o.evId;}))return false;
+     &&typeof evs!=='undefined'&&Array.isArray(evs)&&evs.length){
+    var _ev=null;
+    for(var _i=0;_i<evs.length;_i++){if(evs[_i]&&evs[_i].id===o.evId){_ev=evs[_i];break;}}
+    if(!_ev)return false;
+    /* B82 (Mike, 2026-12-02) — REGRA X: o orçamento de um evento cancelado deixa de contar,
+       como o de um evento apagado. O custo médio (avsCompute) já o tirava; os totais não. */
+    if(_ev.cancelado)return false;
+  }
   return true;
 }
 /* B48 (2026-10-05, pedido do Mike) — ORÇAMENTOS COM ESTATUTO FORA DO «ANO».
@@ -12880,19 +12904,20 @@ function rMapa(){
   // So orcamentos ADJUDICADOS (decisao do Mike, 2026-09-01): a adjudicacao e o
   // momento em que um valor deixa de ser hipotese. Os que estao em aberto ou
   // enviados contam-se no Tracking; aqui misturavam real com hipotetico na mesma soma.
-  let orcs=DB_ORC.filter(o=>parseInt(o.data.split('-')[0])===ano&&orcEntraNosMapas(o));
+  /* B82: o ano e o mês de um orçamento são os do EVENTO (orcDataEvento), como no Dashboard. */
+  let orcs=DB_ORC.filter(o=>parseInt(orcDataEvento(o).split('-')[0])===ano&&orcEntraNosMapas(o));
   /* B80: todos os do ano (qualquer estado) e os adjudicados — para a taxa de adjudicação
      e para o «Fora destes números» (o que o Tracking mostrava). */
-  const _todosAno=DB_ORC.filter(function(o){return o.data&&parseInt(o.data.split('-')[0])===ano;});
+  const _todosAno=DB_ORC.filter(function(o){var _d=orcDataEvento(o);return _d&&parseInt(_d.split('-')[0])===ano;});
   const _adjAno=_todosAno.filter(function(o){return o.estado==='Adjudicado';});
   // O filtro actua so nas barras da tabela; as metricas e o historico por ano
   // continuam a cobrir o ano inteiro.
   let orcsBarras=mapaFornFiltro?orcs.filter(function(o){return fornIgual(orcFornecedor(o),mapaFornFiltro);}):orcs;
-  if(mapaMesFiltro)orcsBarras=orcsBarras.filter(function(o){return o.data&&o.data.split('-')[1]===mapaMesFiltro;});
+  if(mapaMesFiltro)orcsBarras=orcsBarras.filter(function(o){var _d=orcDataEvento(o);return _d&&_d.split('-')[1]===mapaMesFiltro;});
   if(mapaEstatutoFiltro)orcsBarras=orcsBarras.filter(function(o){return orcEstatuto(o)===mapaEstatutoFiltro;});
   if(mapaSemFiltro){
     let ivSem=semanaParaIntervalo(ano,mapaSemFiltro);
-    orcsBarras=orcsBarras.filter(function(o){return o.data&&o.data>=ivSem.de&&o.data<=ivSem.ate;});
+    orcsBarras=orcsBarras.filter(function(o){var _d=orcDataEvento(o);return _d&&_d>=ivSem.de&&_d<=ivSem.ate;});
   }
   // Os cartões do topo somam SEMPRE o que está filtrado — são o único sítio com
   // números neste ecrã. O contexto do ano fica no último cartão. (2026-09-02: antes
@@ -12911,7 +12936,7 @@ function rMapa(){
        em Mapas · O ano.
        Passa a medir DINHEIRO e a comparar adjudicados com adjudicados: quanto
        pesa o recorte no valor venda do ano. (Mike, 2026-09-11.) */
-    const vendaAno=DB_ORC.filter(function(o){return o.data&&parseInt(o.data.split('-')[0])===ano&&orcEntraNosMapas(o);})
+    const vendaAno=DB_ORC.filter(function(o){var _d=orcDataEvento(o);return _d&&parseInt(_d.split('-')[0])===ano&&orcEntraNosMapas(o);})
                          .reduce(function(s2,o){return s2+orcVenda(o);},0);
     const temFiltro=!!(mapaFornFiltro||mapaMesFiltro||mapaEstatutoFiltro);
     /* Sem filtro o recorte E o ano: o cartao diria 100%, que nao e informacao.
@@ -12957,7 +12982,7 @@ function rMapa(){
     const margem=resSUD(o);
     return`<tr>
       <td style="font-family:var(--mono);font-size:11px;color:var(--cl);">${o.num}</td>
-      <td style="color:var(--ts);font-family:var(--mono);font-size:12px;">${fmtDate(o.data)}</td>
+      <td style="color:var(--ts);font-family:var(--mono);font-size:12px;" title="data do evento">${fmtDate(orcDataEvento(o))}</td>
       <td><div style="font-weight:600;">${_esc(orcFornecedor(o))}</div><div style="font-size:11px;color:var(--ts);">${_esc(o.evento||'')}</div></td>
       <td class="val-c" style="font-weight:700;color:var(--tp);background:rgba(212,149,110,.07);">${fmtEur(orcVenda(o))}</td>
       <td style="color:var(--amf);font-family:var(--mono);">${fmtEur(orcMarkup(o))}<div style="font-size:10px;color:var(--td);">${o.markup||0}%</div></td>
@@ -12976,10 +13001,10 @@ function rMapa(){
   // Histórico por ano
   const histEl=document.getElementById('mapa-hist');if(!histEl)return;
   const adjudicados=DB_ORC.filter(o=>orcEntraNosMapas(o));
-  const todosAnos=[...new Set(adjudicados.map(o=>parseInt(o.data.split('-')[0])))].sort((a,b)=>b-a);
+  const todosAnos=[...new Set(adjudicados.map(o=>parseInt(orcDataEvento(o).split('-')[0])))].filter(function(y){return !isNaN(y);}).sort((a,b)=>b-a);
   if(!todosAnos.length){histEl.innerHTML='';return;}
   histEl.innerHTML=todosAnos.map(y=>{
-    const yo=adjudicados.filter(o=>parseInt(o.data.split('-')[0])===y);
+    const yo=adjudicados.filter(o=>parseInt(orcDataEvento(o).split('-')[0])===y);
     const tv=yo.reduce((s,o)=>s+orcVenda(o),0);
     const tmkY=yo.reduce((s,o)=>s+orcMarkup(o),0);
     const tc=yo.reduce((s,o)=>s+orcCustoSUDReal(o),0);
@@ -13654,7 +13679,7 @@ var D={
   back:function(){if(this.stack.length>1){this.stack.pop();this.render();}else{this.close();}},
   close:function(){drillDevolverEmprestados();this.stack=[];document.getElementById('drill-ov').style.display='none';document.body.style.overflow='';},
   initYears:function(){
-    var years=[...new Set([CUR_Y,...DB_ORC.map(function(o){return parseInt(o.data.split('-')[0]);}),
+    var years=[...new Set([CUR_Y,...DB_ORC.map(function(o){return parseInt((orcDataEvento(o)||o.data||'').split('-')[0]);}),
       ...DB_SERVICOS.map(function(s){return parseInt(s.data.split('-')[0]);})])].sort(function(a,b){return b-a;});
     var el=document.getElementById('drill-yr');if(!el)return;
     el.innerHTML=years.map(function(y){return'<option value="'+y+'"'+(y===D.year?' selected':'')+'>'+y+'</option>';}).join('');
@@ -13819,7 +13844,7 @@ function drillReceita(){
     +'<div class="bar-wrap" id="dr-bar"></div><div style="display:flex;gap:4px;margin-top:6px;" id="dr-bar-lbl"></div>';
   ct.appendChild(bc);
   var byM=MES.map(function(m,i){
-    var mo=DB_ORC.filter(function(o){return orcEntraNoAno(o)&&parseInt(o.data.split('-')[0])===D.year&&parseInt(o.data.split('-')[1])-1===i;});
+    var mo=DB_ORC.filter(function(o){var _d=orcDataEvento(o);return orcEntraNoAno(o)&&parseInt(_d.split('-')[0])===D.year&&parseInt(_d.split('-')[1])-1===i;});
     var v=mo.reduce(function(s,o){return s+orcVenda(o);},0);
     return{label:m,val:v,short:fmtEurK(v)};
   });
@@ -13831,7 +13856,7 @@ function drillReceita(){
     var mk=orcMarkup(o);var mg2=resSUD(o);
     var card=document.createElement('div');card.className='ev-card';
     card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">'
-      +'<div style="flex:1;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;color:var(--cl);font-family:var(--mono);">'+o.num+'</span><span style="font-size:11px;color:var(--td);">'+o.data+'</span></div>'
+      +'<div style="flex:1;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;color:var(--cl);font-family:var(--mono);">'+o.num+'</span><span style="font-size:11px;color:var(--td);" title="data do evento">'+orcDataEvento(o)+'</span></div>'
       +'<div style="font-size:14px;font-weight:700;">'+(o.evento||o.cliente||'—')+'</div></div>'
       +'<div style="text-align:right;"><div style="font-family:var(--mono);font-weight:700;">'+fmtEur(orcVenda(o))+'</div>'
       +'<div style="font-size:11px;color:var(--amf);margin-top:2px;">markup '+fmtEur(mk)+' (est.)</div>'
@@ -14348,17 +14373,13 @@ function avsCompute(ano,janela){
    inteiro. */
 function anCustoPorMes(ano, a){
   var rh=[0,0,0,0,0,0,0,0,0,0,0,0], eq=[0,0,0,0,0,0,0,0,0,0,0,0], hex=[0,0,0,0,0,0,0,0,0,0,0,0];
+  /* B82: as horas extra vêm dos MESMOS eventos que os cachets (os do avsCompute: com evento,
+     realizados, não cancelados). Somavam-se de todo o Mapa de serviços — também das linhas sem
+     evento — e eram tiradas aos cachets: os «Cachets» de um mês chegavam a dar negativo. */
   (a&&a.eventos||[]).forEach(function(x){
     var m=parseInt((x.data||'').slice(5,7),10)-1;
-    if(m>=0&&m<12){ rh[m]+=x.rh; eq[m]+=x.eq; }
+    if(m>=0&&m<12){ rh[m]+=x.rh; eq[m]+=x.eq; hex[m]+=(+x.hextra||0); }
   });
-  try{
-    (typeof DB_SERVICOS!=='undefined'?DB_SERVICOS:[]).forEach(function(sv){
-      if((sv.data||'').slice(0,4)!==String(ano))return;
-      var m=parseInt((sv.data||'').slice(5,7),10)-1;
-      if(m>=0&&m<12) hex[m]+=(typeof servHextra==='function')?servHextra(sv):0;
-    });
-  }catch(e){}
   var cachets=rh.map(function(v,i){return v-hex[i];});
   var total=cachets.map(function(v,i){return v+hex[i]+eq[i];});
   return {cachets:cachets, hextra:hex, sud:eq, total:total};
@@ -14427,12 +14448,13 @@ function anCustoPorEvento(ano){
               +_lin('cachets','Cachets',_cachets,'var(--gnf)')
               +_lin('hextra','Horas extra',_hex,'var(--amf)')
               +_lin('sud','Custo SUD',a.custoSUDTotal,'var(--blf)')
-              +'<div class="cpe-lin cpe-total"><span class="cpe-rot">Total do ano</span><span class="cpe-val">'+fmtEur(a.sum)+'</span></div>'
+              /* B83: é o já realizado (regra V), não o ano inteiro — a Visão financeira ao lado é que soma o ano. */
+              +'<div class="cpe-lin cpe-total"><span class="cpe-rot">Total até hoje</span><span class="cpe-val">'+fmtEur(a.sum)+'</span></div>'
               +'<div class="cpe-lin cpe-diaria"><span class="cpe-rot">Por evento</span><span class="cpe-val">'+fmtEur(a.mediaEvento)+' · '+a.n+(a.n===1?' evento':' eventos')+'</span></div>'
             +'</div>'
           +'</div>'
           +'<div class="cpe-dir">'
-            +'<div class="cpe-chart-head"><span class="cpe-chart-titulo">Por mês — <b id="cpe-nome" style="color:var(--cl);">Total do ano</b></span>'
+            +'<div class="cpe-chart-head"><span class="cpe-chart-titulo">Por mês — <b id="cpe-nome" style="color:var(--cl);">Total até hoje</b></span>'
             +'<span class="cpe-chart-total" id="cpe-total">total: '+fmtEur(a.sum)+'</span></div>'
             +'<div class="cpe-wrap">'
               +'<svg id="cpe-svg" viewBox="0 0 480 104">'
@@ -14464,7 +14486,7 @@ var CPE_CORES={
   cachets:{hex:'#52c47a', nome:'Cachets'},
   hextra:{hex:'#d4902a', nome:'Horas extra'},
   sud:{hex:'#5ba3d9', nome:'Custo SUD'},
-  total:{hex:'#d4956e', nome:'Total do ano'}
+  total:{hex:'#d4956e', nome:'Total até hoje'}
 };
 var CPE_MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 function cpeMostrar(el,campo){
@@ -14617,9 +14639,9 @@ function anCaixotesMensal(ano){
   var sudmat=MZ(), vendadir=MZ(), resultado=MZ(), receitaSUD=MZ();
   var equipa=MZ(), eqCachets=MZ(), eqHoras=MZ();
   var orcsAno=(typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
-    return o&&o.data&&parseInt(o.data.split('-')[0],10)===ano&&orcEntraNoAno(o);});
+    var _d=o&&orcDataEvento(o); return _d&&parseInt(_d.split('-')[0],10)===ano&&orcEntraNoAno(o);});
   orcsAno.forEach(function(o){
-    var m=parseInt((o.data||'').split('-')[1],10)-1; if(m<0||m>11)return;
+    var m=parseInt((orcDataEvento(o)||'').split('-')[1],10)-1; if(m<0||m>11)return;
     var vTotal=orcVenda(o), vd=orcVendaDirecta(o), mk=orcMarkup(o);
     venda[m]+=vTotal; vendaDirecta[m]+=vd; vendaOutro[m]+=(vTotal-vd);
     sudmat[m]+=orcCustoSUDReal(o);
@@ -14891,7 +14913,7 @@ function cpdAbrir(ano){
   var sel=document.getElementById('cpd-ano');
   if(sel){
     var anosSet={};
-    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){if(o.data)anosSet[o.data.split('-')[0]]=1;});
+    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){var _d=orcDataEvento(o);if(_d)anosSet[_d.split('-')[0]]=1;});
     (typeof DB_SERVICOS!=='undefined'?DB_SERVICOS:[]).forEach(function(s){if(s.data)anosSet[s.data.split('-')[0]]=1;});
     anosSet[new Date().getFullYear()]=1; anosSet[ano]=1;
     var anos=Object.keys(anosSet).sort(function(a,b){return b-a;});
@@ -15181,9 +15203,10 @@ function cpdAbrirEvento(id){
 function cpdOrcamentosDoPeriodo(){
   return (typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
     if(o.estado!=='Adjudicado') return false;
-    if(!o.data||parseInt(o.data.split('-')[0],10)!==CPD_STATE.ano) return false;
-    if(CPD_STATE.semana && (typeof semanaISO==='function') && semanaISO(o.data).semana!==CPD_STATE.semana) return false;
-    if(CPD_STATE.mes!=='' && (parseInt(o.data.slice(5,7),10)-1)!==parseInt(CPD_STATE.mes,10)) return false;
+    var _d=orcDataEvento(o);
+    if(!_d||parseInt(_d.split('-')[0],10)!==CPD_STATE.ano) return false;
+    if(CPD_STATE.semana && (typeof semanaISO==='function') && semanaISO(_d).semana!==CPD_STATE.semana) return false;
+    if(CPD_STATE.mes!=='' && (parseInt(_d.slice(5,7),10)-1)!==parseInt(CPD_STATE.mes,10)) return false;
     return true;
   });
 }
@@ -15201,7 +15224,7 @@ function cpdEquipamentoAgregado(){
       var a=mapa[key];
       a.tot+=(en.val||0); a.n+=1;
       var nf=(typeof fornNomePorId==='function')?fornNomePorId(en.fornId):null;
-      a.eventos.push({data:o.data, nome:o.cliente, num:o.num, forn:nf||'—', val:en.val||0});
+      a.eventos.push({data:orcDataEvento(o), nome:o.cliente, num:o.num, forn:nf||'—', val:en.val||0});
     });
   });
   return ordem.map(function(k){return mapa[k];});
@@ -15313,7 +15336,7 @@ function vvAbrir(ano, ordemChave){
   var sel=document.getElementById('vv-ano');
   if(sel){
     var anosSet={};
-    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){if(o.data)anosSet[o.data.split('-')[0]]=1;});
+    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){var _d=orcDataEvento(o);if(_d)anosSet[_d.split('-')[0]]=1;});
     anosSet[new Date().getFullYear()]=1; anosSet[ano]=1;
     var anos=Object.keys(anosSet).sort(function(a,b){return b-a;});
     sel.innerHTML=anos.map(function(y){return '<option'+(String(y)===String(ano)?' selected':'')+'>'+y+'</option>';}).join('');
@@ -15365,9 +15388,10 @@ function vvOrdenar(campo){
 function vvOrcamentosDoPeriodo(){
   return (typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
     if(!orcEntraNoAno(o)) return false;   // B48: sem os orçamentos com estatuto (ficam no «Outros»)
-    if(!o.data||parseInt(o.data.split('-')[0],10)!==VV_STATE.ano) return false;
-    if(VV_STATE.semana && (typeof semanaISO==='function') && semanaISO(o.data).semana!==VV_STATE.semana) return false;
-    if(VV_STATE.mes!=='' && (parseInt(o.data.slice(5,7),10)-1)!==parseInt(VV_STATE.mes,10)) return false;
+    var _d=orcDataEvento(o);
+    if(!_d||parseInt(_d.split('-')[0],10)!==VV_STATE.ano) return false;
+    if(VV_STATE.semana && (typeof semanaISO==='function') && semanaISO(_d).semana!==VV_STATE.semana) return false;
+    if(VV_STATE.mes!=='' && (parseInt(_d.slice(5,7),10)-1)!==parseInt(VV_STATE.mes,10)) return false;
     return true;
   });
 }
@@ -15534,10 +15558,10 @@ function vvRender(){
     corpo.innerHTML='<tr><td colspan="9" class="cpd-sem-linhas">Nenhum orçamento corresponde ao filtro.</td></tr>';
   } else {
     corpo.innerHTML=linhas.map(function(o){
-      var m=parseInt((o.data||'').slice(5,7),10)-1;
+      var _dv=orcDataEvento(o)||'', m=parseInt(_dv.slice(5,7),10)-1;
       var venda=orcVenda(o), markup=orcMarkup(o), vendaDirecta=orcVendaDirecta(o), custoSUD=orcCustoSUDReal(o), resultado=resSUD(o), pct=vvPctEfetivo(o);
       return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')">'
-        +'<td>'+(o.data||'').slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
+        +'<td>'+_dv.slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
         +'<td style="font-family:var(--mono);">'+_esc(o.num||'')+'</td>'
         +'<td style="font-weight:600;">'+_esc(o.evento||o.cliente||'—')+'</td>'
         +'<td class="ar cor-c">'+fmtEur(venda)+'</td>'
@@ -15714,7 +15738,7 @@ function vvEquipamentoAgregado(){
       var a=mapa[key];
       a.tot+=(en.val||0); a.un+=(en.qty||0); a.n+=1;
       var nf=(typeof fornNomePorId==='function')?fornNomePorId(en.fornId):null;
-      a.eventos.push({data:o.data, nome:o.evento||o.cliente, num:o.num, forn:nf||'—', un:en.qty||0, val:en.val||0});
+      a.eventos.push({data:orcDataEvento(o), nome:o.evento||o.cliente, num:o.num, forn:nf||'—', un:en.qty||0, val:en.val||0});
     });
   });
   return ordem.map(function(k){return mapa[k];});
@@ -15845,8 +15869,8 @@ function vvRenderEscalao(){
       +'<div class="equip-det" id="es-det-'+i+'">'
         +'<table><thead><tr><th>Data</th><th>Orçamento</th><th class="ar">Valor venda</th><th class="ar">Markup</th></tr></thead><tbody>'
         +a.orcs.map(function(o){
-          var m=parseInt((o.data||'').slice(5,7),10)-1;
-          return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')" style="cursor:pointer;"><td style="color:var(--ts);font-family:var(--mono);">'+(o.data||'').slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
+          var _d=orcDataEvento(o)||'', m=parseInt(_d.slice(5,7),10)-1;
+          return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')" style="cursor:pointer;"><td style="color:var(--ts);font-family:var(--mono);">'+_d.slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
             +'<td>'+_esc(o.evento||o.cliente||'—')+' <span style="color:var(--td);">('+_esc(o.num||'')+')</span></td>'
             +'<td class="ar" style="font-family:var(--mono);color:var(--gnf);">'+fmtEur(orcVenda(o))+'</td>'
             +'<td class="ar" style="font-family:var(--mono);color:var(--amf);">'+fmtEur(orcMarkup(o))+'</td></tr>';
@@ -15867,7 +15891,7 @@ function rAnalise(){
   var sel=document.getElementById('an-ano');
   // popular anos
   var anosSet={};
-  DB_ORC.forEach(function(o){if(o.data)anosSet[o.data.split('-')[0]]=1;});
+  DB_ORC.forEach(function(o){var _d=orcDataEvento(o);if(_d)anosSet[_d.split('-')[0]]=1;});
   DB_SERVICOS.forEach(function(s){if(s.data)anosSet[s.data.split('-')[0]]=1;});
   var curY=new Date().getFullYear();anosSet[curY]=1;
   var anos=Object.keys(anosSet).sort(function(a,b){return b-a;});
@@ -15894,7 +15918,7 @@ function rAnalise(){
      selectores). Ver a versão B16 em `claude/versoes.md`. */
 
   // ---- DADOS BASE ----
-  var orcs=DB_ORC.filter(function(o){return o.data&&parseInt(o.data.split('-')[0])===ano;});
+  var orcs=DB_ORC.filter(function(o){var _d=orcDataEvento(o);return _d&&parseInt(_d.split('-')[0])===ano;});
   var servs=DB_SERVICOS.filter(function(s){return s.data&&parseInt(s.data.split('-')[0])===ano;});
   // B48: só os adjudicados do «universo do ano» — os com estatuto vivem no «Outros»
   var adj=orcs.filter(orcEntraNoAno);
@@ -15919,6 +15943,12 @@ function rAnalise(){
      lado, porque as duas unidades sao verdade e servem para coisas diferentes:
      o Custo SUD reparte-se ao dia, mas e por EVENTO que se orcamenta o proximo
      trabalho. Ver a nota no `avsCompute()`. */
+  /* B83: a contagem no título — os eventos e as diárias JÁ REALIZADOS (a mesma avsCompute do
+     cartão grande e do Dashboard; regras A, B e V). */
+  (function(){var _el=document.getElementById('an-conta');if(!_el)return;
+    var _a=(typeof avsCompute==='function')?avsCompute(ano):null;
+    _el.innerHTML=(_a&&_a.n)?('<b>'+_a.n+'</b>'+(_a.n===1?' evento realizado':' eventos realizados')
+      +' · <b>'+_a.diarias+'</b>'+(_a.diarias===1?' diária':' diárias')+' · '+ano):('nada realizado em '+ano);})();
   h+=anCustoPorEvento(ano);
 
   // SECÇÃO 1: KPIs financeiros
@@ -16006,6 +16036,14 @@ function rAnalise(){
      tem linha de cachet nesse serviço). O `_teste_coerencia` exige que este
      número e o do painel sejam o mesmo. */
   var custoEquipaAno=servs.reduce(function(a,sv){return a+servCustoTec(sv);},0);
+  /* B83: os serviços do Mapa de serviços SEM evento ligado (ensaios, montagens…) entram no custo
+     da equipa, como no RH, mas não no custo por diária — o cartão passa a dizê-lo. */
+  var _semEv=servs.filter(function(x){
+    if(x.evId===null||x.evId===undefined||x.evId==='')return true;
+    return !(typeof evs!=='undefined'&&Array.isArray(evs)&&evs.some(function(e){return e&&e.id===x.evId;}));});
+  var _semEvCusto=_semEv.reduce(function(a,sv){return a+servCustoTec(sv);},0);
+  var _semEvTxt=_semEv.length?('<div class="mp-av">inclui '+fe(_semEvCusto)+' de '+_semEv.length
+    +(_semEv.length===1?' serviço':' serviços')+' sem evento ligado</div>'):'';
   /* A COR DE UM CUSTO É A COR DOS CUSTOS (2026-09-21). O verde da equipa
      continua a ser verde onde quer dizer EQUIPA — o cartão «Equipa técnica» do
      Dashboard. Aqui, numa fila onde o verde já quer dizer «resultado positivo»,
@@ -16044,7 +16082,7 @@ function rAnalise(){
     etiqueta:'Custo da<br>equipa', valor:fe(custoEquipaAno),
     drill:'eqAbrir('+ano+')',
     onEnter:"anDestaqueEntrar('equipa')", onLeave:'anDestaqueAgendarReverter()',
-    sub:_tecCount+' técnicos · com horas extra'});
+    sub:_tecCount+' técnicos · com horas extra'+_semEvTxt});
   /* VENDA DIRECTA DA CASA (2026-09-22). O `fornContas(ano).vendaDirecta` é a
      mesma conta que já aparecia dentro do detalhe do Custo SUD · material
      (bloco `m_forn-bloco`, em `rFornMap()`) — nenhuma das duas continua a
@@ -16569,8 +16607,8 @@ function ouLinhas(st){
   });
   (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){
     if(!orcEntraNosMapas(o) || !orcEhExtra(o)) return;   // com o interruptor ligado ou desligado
-    if(!ouNoPeriodo(o.data,st)) return;
-    out.push({tipo:'forn', id:o.id, estatuto:orcEstatuto(o), data:o.data,
+    if(!ouNoPeriodo(orcDataEvento(o),st)) return;
+    out.push({tipo:'forn', id:o.id, estatuto:orcEstatuto(o), data:orcDataEvento(o),
       nome:o.evento||o.cliente||'—', num:o.num||'',
       custo:orcCustoSUDReal(o), venda:orcVenda(o), markup:orcMarkup(o)});
   });
@@ -16654,7 +16692,7 @@ function ouAbrir(ano){
   var sel=document.getElementById('ou-ano');
   if(sel){
     var anosSet={};
-    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){if(o.data)anosSet[o.data.split('-')[0]]=1;});
+    (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){var _d=orcDataEvento(o);if(_d)anosSet[_d.split('-')[0]]=1;});
     (typeof OS_HIST!=='undefined'?OS_HIST:[]).forEach(function(sv){var d=ouDataServico(sv); if(d)anosSet[d.slice(0,4)]=1;});
     anosSet[new Date().getFullYear()]=1; anosSet[OU_STATE.ano]=1;
     var anos=Object.keys(anosSet).sort(function(a,b){return b-a;});
@@ -16878,7 +16916,7 @@ function ouRender(){
    Quem quiser este numero chama esta funcao. Nao se volta a somar a mao. */
 function fornContas(ano){
   var orcs=(typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
-    return o&&o.data&&parseInt(o.data.split('-')[0],10)===ano&&orcEntraNoAno(o);});
+    var _d=o&&orcDataEvento(o); return _d&&parseInt(_d.split('-')[0],10)===ano&&orcEntraNoAno(o);});
   /* o custoEntries e derivado no orcApply; garantir que esta em dia antes de somar */
   orcs.forEach(function(o){try{orcApply(o);}catch(e){}});
 
@@ -17026,7 +17064,8 @@ function relContas(ano,ateHoje){
   ano=parseInt(ano,10)||CUR_Y;
   var hoje=localDate(new Date());
   var todosBrutos=(typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
-    return o&&o.data&&parseInt(o.data.split('-')[0],10)===ano&&(!ateHoje||o.data<=hoje);});
+    /* B82: o ano e o «até hoje» são os do EVENTO (regras B, V e Y), como no avsCompute. */
+    var _d=o&&orcDataEvento(o); return _d&&parseInt(_d.split('-')[0],10)===ano&&(!ateHoje||_d<=hoje);});
   /* B48: o «universo do ano» — sem os orçamentos com estatuto quando o
      interruptor está ligado. A taxa de adjudicação (adjudicados ÷ todos) tem de
      medir o MESMO universo nos dois lados, senão sai torta. */
@@ -17059,7 +17098,7 @@ function relContas(ano,ateHoje){
      total. */
   var byM=MES.map(function(m,i){
     var mm=(i+1<10?'0':'')+(i+1);
-    var aM=adj.filter(function(o){return o.data.split('-')[1]===mm;});
+    var aM=adj.filter(function(o){return (orcDataEvento(o)||'').split('-')[1]===mm;});
     var sM=servs.filter(function(x){return x.data.split('-')[1]===mm;});
     var d1=ano+'-'+mm+'-01';
     var d2=ano+'-'+mm+'-'+new Date(ano,i+1,0).getDate();
@@ -17092,6 +17131,28 @@ function relContas(ano,ateHoje){
     var c=cli[k]; c.resultado=c.vendaDirecta+c.markup-c.custoSUD; return c;
   }).sort(function(a,b){return b.venda-a.venda;});
 
+  /* B83 — POR EVENTO (decisão do Mike, 2026-12-02). O editor já não tem o campo cliente e o
+     «Por cliente» dava sempre uma linha «—». Agrupa pelo evento ligado (regra A), na data do
+     evento (regra Y); um orçamento sem evento ligado agrupa pelo nome que tiver escrito. */
+  var pev={};
+  adj.forEach(function(o){
+    var _lig=o.evId!==null&&o.evId!==undefined&&o.evId!=='';
+    var k=_lig?('e'+o.evId):('n'+(o.evento||'—'));
+    if(!pev[k])pev[k]={nome:o.evento||'—',data:orcDataEvento(o),ligado:_lig,n:0,venda:0,custoSUD:0,markup:0,vendaDirecta:0};
+    var g=pev[k];
+    g.n++; g.venda+=orcVenda(o); g.custoSUD+=orcCustoSUDReal(o);
+    g.markup+=orcMarkup(o); g.vendaDirecta+=orcVendaDirecta(o);
+  });
+  var porEvento=Object.keys(pev).map(function(k){
+    var g=pev[k]; g.resultado=g.vendaDirecta+g.markup-g.custoSUD; return g;
+  }).sort(function(a,b){return b.venda-a.venda;});
+
+  /* B83: o custo da equipa inclui os serviços sem evento ligado — conta-se para o dizer. */
+  var _semEv=servs.filter(function(x){
+    if(x.evId===null||x.evId===undefined||x.evId==='')return true;
+    return !(typeof evs!=='undefined'&&Array.isArray(evs)&&evs.some(function(e){return e&&e.id===x.evId;}));});
+  var semEvento={n:_semEv.length,custo:_semEv.reduce(function(t,x){return t+servCustoTec(x);},0)};
+
   /* ESTATUTOS DOS ORÇAMENTOS — passo 7, 2026-09-29, pedido do Mike
      (claude/capitulo-o-ano-decisao.md, Parte II, §9b): "no Relatório (ecrã) —
      uma tabela [...] linha por estatuto, com nº de orçamentos, valor de venda,
@@ -17121,7 +17182,8 @@ function relContas(ano,ateHoje){
     eventos:eventos, diarias:diarias,
     nOrc:todos.length, nAdj:adj.length, nFora:nFora,
     taxa:todos.length?Math.round(adj.length/todos.length*100):0,
-    byM:byM, clientes:clientes, porEstatuto:porEstatuto, adj:adj, servs:servs};
+    byM:byM, clientes:clientes, porEvento:porEvento, semEvento:semEvento,
+    porEstatuto:porEstatuto, adj:adj, servs:servs};
 }
 /* A variacao entre dois anos, em PERCENTAGEM. A taxa de adjudicacao usava
    `taxa - taxaAnterior`, que sao PONTOS percentuais, e escrevia-lhe «%». */
@@ -17145,7 +17207,7 @@ var REL_CFG={
    painel deixa de ser sete interruptores anonimos e passa a ser o indice do
    documento que se vai imprimir. */
 var REL_SECS=[
-  {k:'receita',      l:'Eventos adjudicados e por cliente',
+  {k:'receita',      l:'Eventos adjudicados e por evento',
    d:function(c){return c.nAdj+(c.nAdj===1?' orçamento · ':' orçamentos · ')+fmtEur(c.venda);}},
   {k:'estatuto',     l:'Por estatuto',
    d:function(c){var p=c.porEstatuto||[];
@@ -17157,13 +17219,16 @@ var REL_SECS=[
    d:function(c){var f=fornContas(c.ano);
      return f.usados+(f.usados===1?' fornecedor · ':' fornecedores · ')+fmtEur(f.custoSUD);}},
   {k:'manutencao',   l:'Equipamento e manutenção',
-   d:function(c){var n=(typeof DB_HIST!=='undefined'?DB_HIST.length:0)
-       +(typeof DB_MANEXT!=='undefined'?DB_MANEXT.length:0);
-     return n?(n+(n===1?' processo registado':' processos registados')):'sem manutenção registada';}},
+   /* B83: só os processos DO ANO — como a folha do PDF desde a B79 (Histórico pela data de
+      saída, Manutenção externa pela data de fim ou de início). Contava todos os anos. */
+   d:function(c){var _a=function(d){var a=parseInt(String(d||'').slice(0,4),10);return isNaN(a)?0:a;};
+     var n=(typeof DB_HIST!=='undefined'?DB_HIST:[]).filter(function(h){return h&&_a(h.dataSaida||h.dataEntrada)===c.ano;}).length
+       +(typeof DB_MANEXT!=='undefined'?DB_MANEXT:[]).filter(function(m){return m&&_a(m.fim||m.inicio)===c.ano;}).length;
+     return n?(n+(n===1?' processo em ':' processos em ')+c.ano):'sem manutenção em '+c.ano;}},
   {k:'comparativo',  l:'Comparativo com o ano anterior',
    d:function(c){return 'as variações de '+c.ano+' contra '+(c.ano-1);}},
   {k:'tendencias',   l:'Médias do ano',
-   d:function(c){return 'por evento, por diária e por orçamento';}},
+   d:function(c){return 'por evento, por diária e por mês — só o já realizado';}},
   {k:'graficos',     l:'Gráficos mensais',
    d:function(c){return 'valor facturado e resultado, mês a mês';}},
   {k:'mensal',       l:'Resumo mensal',
@@ -17184,7 +17249,7 @@ function relEncaixarHistorico(){
   if(typeof mp_rHist==='function'){try{mp_rHist();}catch(e){}}
 }
 function rRel(){
-  var years=[...new Set([CUR_Y,...DB_ORC.map(function(o){return parseInt(o.data.split('-')[0]);}),
+  var years=[...new Set([CUR_Y,...DB_ORC.map(function(o){return parseInt((orcDataEvento(o)||o.data||'').split('-')[0]);}),
     ...DB_SERVICOS.map(function(s){return parseInt(s.data.split('-')[0]);})])].sort(function(a,b){return b-a;});
   initYSel('rel-ano',years);
   var ano=parseInt(document.getElementById('m_rel-ano').value)||CUR_Y;
@@ -17192,7 +17257,13 @@ function rRel(){
 
   /* UMA conta para o ecra, para o PDF e para o arquivo (2026-09-15). */
   var c=relContas(ano), p=relContas(ano-1);
+  /* B83: o já realizado, para os Eventos dizerem «198 de 209» (regra V). */
+  var cR=relContas(ano,true);
+  /* B83: sem dinheiro no ano anterior não há variação que valha — o comparativo diz «sem 2025»
+     em todas as linhas (os 2 eventos de 2025 davam «▲10350%»). */
+  var _semAnt=!p.nAdj&&!p.venda&&!p.custoSUD&&!p.custoTec;
   var fe=function(v){return fmtEur(v);};
+  (function(){var _el=document.getElementById('rel-conta');if(_el)_el.innerHTML='o fecho de <b>'+ano+'</b>';})();
   var el=document.getElementById('m_rel-body');el.innerHTML='';
   var h='';
 
@@ -17272,10 +17343,16 @@ function rRel(){
     +dashCartao({marca:'#3fae66',numero:'#52c47a',rgb:'63,174,102',icone:'gente',
        etiqueta:'Custo da<br>equipa', valor:fe(c.custoTec),
        drill:'D.year='+ano+';D.open(\'tecnicos\',\'Custo da equipa\',drillTecnicos)',
-       sub:seta(relVar(c.custoTec,p.custoTec),false)+' · cachets e horas extra'})
+       sub:seta(relVar(c.custoTec,p.custoTec),false)+' · cachets e horas extra'
+         +(c.semEvento&&c.semEvento.n?'<div class="mp-av">inclui '+fe(c.semEvento.custo)+' de '+c.semEvento.n
+           +(c.semEvento.n===1?' serviço':' serviços')+' sem evento ligado</div>':'')})
+    /* B83: «Eventos realizados» contava também os que ainda estão por fazer. */
     +dashCartao({marca:'#5ba3d9',numero:'#7cbce8',rgb:'91,163,217',icone:'cal',
-       etiqueta:'Eventos<br>realizados', valor:c.eventos,
-       sub:c.diarias+(c.diarias===1?' diária':' diárias')+' · '+c.taxa+'% de adjudicação'})
+       etiqueta:'Eventos<br>realizados',
+       valor:(cR.eventos<c.eventos?cR.eventos+'<span class="mp-de"> de '+c.eventos+'</span>':c.eventos),
+       sub:(cR.eventos<c.eventos?(c.eventos-cR.eventos)+' por fazer · ':'')
+         +(cR.diarias<c.diarias?cR.diarias+' de '+c.diarias:c.diarias)+(c.diarias===1?' diária':' diárias')
+         +' · '+c.taxa+'% de adjudicação'})
     +'</div>';
 
   /* ---------- O INDICE: o que vai no PDF ----------
@@ -17285,8 +17362,8 @@ function rRel(){
      desligado. */
   h+='<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
     +'<div class="ct" style="padding:16px 18px 0;">O que vai no PDF <div class="ctl"></div>'
-    +'<button class="btn btn-cu btn-sm" onclick="exportRelatorio('+ano+')">Exportar PDF</button>'
-    +'<button class="btn btn-sm btn-gh" style="margin-left:6px;" onclick="saveRelatorio('+ano+')">Guardar no histórico</button></div>'
+    +'<button class="mp-pill" onclick="saveRelatorio('+ano+')">Guardar no histórico</button>'
+    +'<button class="mp-prim" onclick="exportRelatorio('+ano+')">Exportar PDF</button></div>'
     +'<div style="padding:4px 18px 14px;">'
     +'<div style="font-size:11.5px;color:var(--td);margin-bottom:8px;">Cada linha é uma folha do relatório. O que desligares aqui sai do PDF <b style="color:var(--ts);">e</b> do ecrã.</div>'
     +'<div id="cfg-secs"></div></div></div>';
@@ -17298,20 +17375,23 @@ function rRel(){
   var add=function(html){var d=document.createElement('div');d.innerHTML=html;
     while(d.firstChild)el.appendChild(d.firstChild);};
 
-  /* --- por cliente --- */
-  if(REL_CFG.secs.receita&&c.clientes.length){
+  /* --- por evento (B83: era «por cliente», sempre «—» desde que o editor deixou de ter cliente).
+     O ecrã mostra os 12 que mais facturaram; o PDF leva-os todos. --- */
+  if(REL_CFG.secs.receita&&c.porEvento.length){
+    var _REL_TOP=12, _resto=c.porEvento.length-_REL_TOP;
     add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
-      +'<div class="ct" style="padding:16px 18px 0;">Por cliente <div class="ctl"></div></div>'
-      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Ordenado pelo que facturou. As três primeiras colunas são factos; a última é estimativa.</div>'
-      +'<table><thead><tr><th>Cliente</th><th class="ar">Orç.</th><th class="ar">Valor facturado</th>'
+      +'<div class="ct" style="padding:16px 18px 0;">Por evento <div class="ctl"></div></div>'
+      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Ordenado pelo que facturou, na data do evento. As três primeiras colunas são factos; a última é estimativa.</div>'
+      +'<table><thead><tr><th>Evento</th><th class="ar">Orç.</th><th class="ar">Valor facturado</th>'
       +'<th class="ar">Custo SUD</th><th class="ar">Resultado SUD '+EST+'</th></tr></thead><tbody>'
-      +c.clientes.map(function(x){
+      +c.porEvento.slice(0,_REL_TOP).map(function(x){
         return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
           +'<td class="ar">'+x.n+'</td>'
           +'<td class="val-c">'+fe(x.venda)+'</td>'
           +'<td class="ar" style="font-family:var(--mono);color:'+(x.custoSUD?'var(--rdf)':'var(--td)')+';">'+fe(x.custoSUD)+'</td>'
           +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(x.resultado>=0?'var(--amf)':'var(--rdf)')+';">'+fe(x.resultado)+'</td></tr>';
       }).join('')
+      +(_resto>0?'<tr class="mp-mais"><td colspan="5">… e mais '+_resto+(_resto===1?' evento':' eventos')+' (no PDF vão todos)</td></tr>':'')
       +'</tbody></table></div>');
   }
 
@@ -17346,7 +17426,7 @@ function rRel(){
   /* --- comparativo --- */
   if(REL_CFG.secs.comparativo){
     var linha=function(rot,ag,an,fmt,bomSubir){
-      var v=relVar(ag,an);
+      var v=_semAnt?null:relVar(ag,an);
       return '<tr><td>'+rot+'</td>'
         +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:var(--tp);">'+fmt(ag)+'</td>'
         +'<td class="ar" style="font-family:var(--mono);color:var(--ts);">'+fmt(an)+'</td>'
@@ -17368,9 +17448,11 @@ function rRel(){
       +'<tr><td>Taxa de adjudicação</td>'
         +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(c.taxa>=50?'var(--gnf)':'var(--amf)')+';">'+c.taxa+'%</td>'
         +'<td class="ar" style="font-family:var(--mono);color:var(--ts);">'+p.taxa+'%</td>'
-        +'<td class="ar"><span style="color:'+(c.taxa>=p.taxa?'var(--gnf)':'var(--rdf)')+';font-family:var(--mono);font-size:10.5px;font-weight:700;">'
-        +(c.taxa>=p.taxa?'▲':'▼')+Math.abs(c.taxa-p.taxa)+' pontos</span></td></tr>'
-      +'</tbody></table></div>');
+        +'<td class="ar">'+(_semAnt?seta(null):'<span style="color:'+(c.taxa>=p.taxa?'var(--gnf)':'var(--rdf)')+';font-family:var(--mono);font-size:10.5px;font-weight:700;">'
+        +(c.taxa>=p.taxa?'▲':'▼')+Math.abs(c.taxa-p.taxa)+' pontos</span>')+'</td></tr>'
+      +'</tbody></table>'
+      +(_semAnt?'<div class="mp-nota">'+(ano-1)+' não tem orçamentos nem custos registados — as variações só aparecem quando os dois anos têm dados.</div>':'')
+      +'</div>');
   }
 
   /* --- medias --- */
@@ -17403,7 +17485,12 @@ function rRel(){
       +'</div>'
       +'<div style="background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:14px;">'
         +'<div style="font-size:10px;color:var(--ts);font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Meses e orçamentos — só o já realizado</div>'
-        +me('Valor facturado médio mensal',fe(activos.length?cReal.venda/activos.length:0),'· '+activos.length+' de 12 meses')
+        /* B83: divide pelos meses DECORRIDOS (completos; no ano corrente, pelo menos 1) — um mês
+           sem facturação também é um mês. Os meses com movimento ficam na linha de baixo. */
+        +(function(){var _hj=new Date(), _y=_hj.getFullYear();
+          var _dec=ano<_y?12:(ano===_y?Math.max(1,_hj.getMonth()):0);
+          return me('Valor facturado médio mensal',_dec?fe(cReal.venda/_dec):'—',_dec?('· '+_dec+(_dec===1?' mês decorrido':' meses decorridos')):'')
+            +me('&nbsp;&nbsp;nos meses com movimento',fe(activos.length?cReal.venda/activos.length:0),'· '+activos.length+(activos.length===1?' mês':' meses'),'var(--ts)');})()
         +me('Valor médio por orçamento adj.',fe(cReal.nAdj?cReal.venda/cReal.nAdj:0),'· '+cReal.nAdj+(cReal.nAdj===1?' orçamento':' orçamentos'))
         +me('Mês com mais facturação (ano inteiro)',maxM.m,'· '+fe(maxM.venda),'var(--gnf)')
         +me('Mês com menos facturação (ano inteiro)',minM?minM.m:'—',minM?('· '+fe(minM.venda)):'','var(--amf)')
@@ -17472,21 +17559,19 @@ function rRel(){
 }
 function renderCfgSecs(c){
   var el=document.getElementById('cfg-secs');if(!el)return;
-  el.innerHTML='';
+  /* B83: o índice do PDF passa a tabela (Folha · O que leva · No PDF). Cada linha continua a
+     ligar e desligar a sua folha, no PDF e no ecrã. */
+  var h='<table class="mp-secs"><thead><tr><th>Folha</th><th>O que leva</th><th class="ar" style="width:90px;">No PDF</th></tr></thead><tbody>';
   REL_SECS.forEach(function(sec){
     var on=REL_CFG.secs[sec.k]!==false;
     var nota='';
     if(c){try{nota=sec.d(c)||'';}catch(e){nota='';}}
-    var d=document.createElement('div');
-    d.style.cssText='display:flex;align-items:center;gap:14px;padding:9px 0;'
-      +'border-bottom:1px solid var(--border);cursor:pointer;';
-    d.innerHTML='<span style="flex:0 0 220px;font-weight:600;font-size:13px;color:'
-      +(on?'var(--tp)':'var(--td)')+';">'+sec.l+'</span>'
-      +'<span style="flex:1;font-size:11.5px;color:var(--td);">'+nota+'</span>'
-      +'<span class="switch'+(on?' on':'')+'"></span>';
-    d.addEventListener('click',function(){toggleSec(sec.k);});
-    el.appendChild(d);
+    h+='<tr class="'+(on?'':'off')+'" onclick="toggleSec(\''+sec.k+'\')">'
+      +'<td style="font-weight:600;color:'+(on?'var(--tp)':'var(--td)')+';">'+sec.l+'</td>'
+      +'<td style="font-size:11.5px;color:var(--td);">'+nota+'</td>'
+      +'<td class="ar"><span class="switch'+(on?' on':'')+'"></span></td></tr>';
   });
+  el.innerHTML=h+'</tbody></table>';
 }
 function toggleSec(k){
   REL_CFG.secs[k]=!REL_CFG.secs[k];
@@ -17520,6 +17605,9 @@ function saveRelatorio(ano){
               rec:b.venda, mk:b.markup, custoSUD:b.custoSUD, ct:b.custoTec,
               resultado:b.resultado};
     }),
+    porEvento:(c.porEvento||[]).map(function(x){
+      return {nome:x.nome,n:x.n,venda:x.venda,custoSUD:x.custoSUD,resultado:x.resultado};
+    }),
     clientes:c.clientes.map(function(x){
       return {nome:x.nome,n:x.n,venda:x.venda,custoSUD:x.custoSUD,resultado:x.resultado};
     }),
@@ -17546,7 +17634,7 @@ function exportRelatorioPDF(ano){
   var feK=fmtEurK;
 
   // ---- dados ----
-  var orcs=DB_ORC.filter(function(o){return o.data&&parseInt(o.data.split('-')[0])===ano;});
+  var orcs=DB_ORC.filter(function(o){var _d=orcDataEvento(o);return _d&&parseInt(_d.split('-')[0])===ano;});
   var servs=DB_SERVICOS.filter(function(s){return s.data&&parseInt(s.data.split('-')[0])===ano;});
   var adj=orcs.filter(orcEntraNoAno);   // B48: sem os orçamentos com estatuto (a mesma lista do relContas)
   // Valor venda = so as linhas facturaveis, SEM markup (regra do Mike,
@@ -17554,7 +17642,7 @@ function exportRelatorioPDF(ano){
   /* UMA conta, a mesma do ecra e do arquivo (2026-09-15). Ate aqui esta funcao
      recalculava tudo por sua conta e divergia do ecra — chegaram a sair dois
      Custo SUD diferentes do mesmo ano, no mesmo documento. */
-  var C=relContas(ano), P_=relContas(ano-1);
+  var C=relContas(ano), P_=relContas(ano-1), CR_=relContas(ano,true);   // B83: CR_ = o já realizado
   var recMensal=C.byM.map(function(b){return {label:MES[b.i],val:b.venda};});
   var resMensal=C.byM.map(function(b){return {label:MES[b.i],val:b.resultado};});
   var recTotal=C.venda;
@@ -17724,8 +17812,11 @@ function exportRelatorioPDF(ano){
   fin+=kpi('Valor facturado',fe(recTotal),'receita de quem fornece',P.cl);
   fin+=kpi('Venda directa da casa',fe(C.vendaDirecta),'real, sem markup',P.gn);
   fin+=kpi('Custo SUD',fe(custoTotal),'equipamento alugado',P.rd);
-  fin+=kpi('Custo da equipa',fe(C.custoTec),'cachets e horas extra',P.am);
-  fin+=kpi('Eventos realizados',C.eventos,C.diarias+(C.diarias===1?' diária':' diárias'),P.bl);
+  fin+=kpi('Custo da equipa',fe(C.custoTec),'cachets e horas extra'
+    +(C.semEvento&&C.semEvento.n?' · inclui '+fe(C.semEvento.custo)+' sem evento ligado':''),P.am);
+  /* B83: «realizados» são os já feitos — «198 de 209». */
+  fin+=kpi('Eventos realizados',CR_.eventos<C.eventos?(CR_.eventos+' de '+C.eventos):C.eventos,
+    (CR_.diarias<C.diarias?CR_.diarias+' de '+C.diarias:C.diarias)+(C.diarias===1?' diária':' diárias'),P.bl);
   fin+=kpi('Adjudicação',taxaAdj+'%',C.nAdj+'/'+C.nOrc+' orçamentos',P.bl);
   fin+=kpi('Markup (est.)',fe(mkTotalRel),'estimado pelos escalões',P.am);
   fin+=kpi('Ticket médio',fe(ticketMedio),'por orçamento adjudicado',P.cl);
@@ -17738,14 +17829,15 @@ function exportRelatorioPDF(ano){
   /* O grafico «Resultado SUD por cliente» era markup puro, com os nomes cortados
      aos 9 caracteres e sem um unico numero real. Passou a tabela, com os factos
      a frente e a estimativa na ultima coluna, marcada (2026-09-15). */
-  if(C.clientes.length){
-    fin+='<div style="border:1px solid '+P.border+';border-radius:10px;padding:14px 16px;background:#fff;page-break-inside:avoid;">'
-      +'<div style="font-size:12px;font-weight:700;color:'+P.tp+';margin-bottom:2px;">Por cliente</div>'
-      +'<div style="font-size:10px;color:'+P.td+';margin-bottom:10px;">Ordenado pelo que facturou. As três primeiras colunas são factos; a última é estimativa.</div>'
-      +'<table><thead><tr>'+th('Cliente')+th('Orç.',1)+th('Valor facturado',1)+th('Custo SUD',1)
+  /* B83: «Por cliente» → «Por evento» (todos os eventos; a tabela pode correr de folha). */
+  if(C.porEvento.length){
+    fin+='<div style="border:1px solid '+P.border+';border-radius:10px;padding:14px 16px;background:#fff;">'
+      +'<div style="font-size:12px;font-weight:700;color:'+P.tp+';margin-bottom:2px;">Por evento</div>'
+      +'<div style="font-size:10px;color:'+P.td+';margin-bottom:10px;">Ordenado pelo que facturou, na data do evento. As três primeiras colunas são factos; a última é estimativa.</div>'
+      +'<table><thead><tr>'+th('Evento')+th('Orç.',1)+th('Valor facturado',1)+th('Custo SUD',1)
       +th('Resultado SUD (est.)',1)+'</tr></thead><tbody>'
-      +C.clientes.map(function(x){return '<tr>'
-        +'<td style="padding:8px;border-bottom:1px solid '+P.border+';font-size:11px;color:'+P.tp+';font-weight:600;">'+x.nome+'</td>'
+      +C.porEvento.map(function(x){return '<tr>'
+        +'<td style="padding:8px;border-bottom:1px solid '+P.border+';font-size:11px;color:'+P.tp+';font-weight:600;">'+_esc(x.nome)+'</td>'
         +'<td style="padding:8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;">'+x.n+'</td>'
         +'<td style="padding:8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;">'+fe(x.venda)+'</td>'
         +'<td style="padding:8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:'+P.rd+';">'+fe(x.custoSUD)+'</td>'
@@ -17760,7 +17852,7 @@ function exportRelatorioPDF(ano){
     var adjSorted=adj.slice().sort(function(a,b){return a.data<b.data?-1:1;});
     evp+='<table><thead><tr>'+th('Data')+th('Evento')+th('Valor venda',1)+th('Markup (est.)',1)+th('Custo SUD',1)+th('Resultado SUD (est.)',1)+'</tr></thead><tbody>';
     evp+=adjSorted.map(function(o){return '<tr>'
-      +'<td style="padding:9px 8px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:'+P.ts+';">'+fmtDate(o.data)+'</td>'
+      +'<td style="padding:9px 8px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:'+P.ts+';">'+fmtDate(orcDataEvento(o))+'</td>'
       +'<td style="padding:9px 8px;border-bottom:1px solid '+P.border+';font-size:11px;color:'+P.tp+';font-weight:600;">'+(o.cliente||o.evento||'—')+'</td>'
       +'<td style="padding:9px 8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;">'+fe(orcVenda(o))+'</td>'
       +'<td style="padding:9px 8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:'+P.am+';">'+fe(orcMarkup(o))+'</td>'
@@ -17906,7 +17998,9 @@ function exportRelatorioPDF(ano){
   /* ---- COMPARATIVO com o ano anterior (so existia no ecra) ---- */
   var cmpp=sec('Comparativo '+ano+' vs '+(ano-1));
   (function(){
-    var v=function(ag,an){ if(!an)return '<span style="color:'+P.td+';">sem '+(ano-1)+'</span>';
+    /* B83: sem dinheiro no ano anterior, «sem 2025» em todas as linhas (como no ecrã). */
+    var _semAnt=!P_.nAdj&&!P_.venda&&!P_.custoSUD&&!P_.custoTec;
+    var v=function(ag,an){ if(_semAnt||!an)return '<span style="color:'+P.td+';">sem '+(ano-1)+'</span>';
       var pc=Math.round((ag-an)/Math.abs(an)*100);
       return '<span style="color:'+(pc>=0?P.gn:P.rd)+';font-weight:700;">'+(pc>=0?'▲':'▼')+Math.abs(pc)+'%</span>'; };
     var lh=function(rot,ag,an,f){
@@ -17926,9 +18020,10 @@ function exportRelatorioPDF(ano){
       +'<tr><td style="padding:9px 8px;font-size:11px;color:'+P.tp+';">Taxa de adjudicação</td>'
       +'<td style="padding:9px 8px;text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;">'+C.taxa+'%</td>'
       +'<td style="padding:9px 8px;text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:'+P.ts+';">'+P_.taxa+'%</td>'
-      +'<td style="padding:9px 8px;text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;color:'+(C.taxa>=P_.taxa?P.gn:P.rd)+';font-weight:700;">'
-      +(C.taxa>=P_.taxa?'▲':'▼')+Math.abs(C.taxa-P_.taxa)+' pontos</td></tr>'
-      +'</tbody></table>';
+      +'<td style="padding:9px 8px;text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;color:'+(_semAnt?P.td:(C.taxa>=P_.taxa?P.gn:P.rd))+';font-weight:700;">'
+      +(_semAnt?'sem '+(ano-1):(C.taxa>=P_.taxa?'▲':'▼')+Math.abs(C.taxa-P_.taxa)+' pontos')+'</td></tr>'
+      +'</tbody></table>'
+      +(_semAnt?'<div style="font-size:10px;color:'+P.td+';margin-top:8px;">'+(ano-1)+' não tem orçamentos nem custos registados — as variações só aparecem quando os dois anos têm dados.</div>':'');
   })();
   cmpp+='</div>';
 
