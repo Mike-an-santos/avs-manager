@@ -2747,6 +2747,64 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #page-mapas table.mp-secs tr.off td{color:var(--td);}
 #page-mapas tr.mp-mais td{color:var(--td);font-size:11.5px;}
 #page-mapas .mp-nota{font-size:11px;color:var(--td);padding:8px 14px 12px;}
+/* ===== B84 (2026-12-02, decisão do Mike) — Definições na linguagem nova =====
+   Estado no título, uma linha por cartão, Recuar e Dados da empresa dentro do cartão, botões novos.
+   Âmbito: #page-settings e #page-calc. Nenhuma outra aba muda. */
+#page-settings .df-tt{margin-bottom:18px;}
+#page-settings .df-ds,#page-calc .df-ds{font-size:12px;color:var(--td);margin-top:4px;}
+#page-settings .df-conta,#page-calc .df-conta{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ts);margin-left:12px;}
+#page-settings .df-conta b,#page-calc .df-conta b{color:var(--gnf);font-weight:700;}
+#page-settings .df-conta b.c,#page-calc .df-conta b.c{color:var(--cl);}
+#page-settings .df-conta b.rd{color:var(--rdf);}
+#page-settings .df-sec{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cl);margin:22px 0 10px;}
+#page-settings .df-sec.df-perigo-t{color:var(--rdf);}
+#page-settings .df-card{background:var(--navy2);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;}
+#page-settings .df-card.df-perigo{border-color:rgba(217,96,96,.45);}
+#page-settings .df-row{display:flex;align-items:center;gap:15px;padding:15px 18px;}
+#page-settings .df-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;}
+#page-settings .df-tx{flex:1;min-width:0;}
+#page-settings .df-tx>b{display:block;font-size:14px;color:var(--tp);}
+#page-settings .df-tx small{display:block;color:var(--ts);font-size:12px;margin-top:3px;line-height:1.45;}
+#page-settings .df-est{display:block;font:11px var(--mono);margin-top:5px;color:var(--gnf);}
+#page-settings .df-est:empty{display:none;}
+#page-settings .df-ac{display:flex;gap:8px;flex:none;align-items:center;}
+#page-settings .df-pill{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-settings .df-pill:hover{color:var(--tp);background:rgba(255,255,255,.06);}
+#page-settings .df-pill.on{background:rgba(212,149,110,.16);color:var(--tp);}
+#page-settings .df-pill:disabled{opacity:.6;cursor:default;}
+#page-settings .df-prim{border:none;border-radius:10px;padding:8px 16px;background:var(--cl);color:var(--navy);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-settings .df-prim:hover{filter:brightness(1.08);}
+#page-settings .df-auto{border:none;border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;white-space:nowrap;min-width:84px;}
+#page-settings .df-auto.on{background:rgba(82,196,122,.13);color:var(--gnf);}
+#page-settings .df-verm{border:none;border-radius:10px;padding:8px 14px;background:rgba(217,96,96,.13);color:var(--rdf);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-settings .df-verm:hover{background:rgba(217,96,96,.2);}
+#page-settings .df-ab{border-top:1px solid var(--border);padding:8px 18px 14px 67px;}
+#page-settings .df-ab table{width:100%;border-collapse:collapse;}
+#page-settings .df-ab th{text-align:left;font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--td);padding:9px 10px 7px;border-bottom:1px solid var(--border);background:none;}
+#page-settings .df-ab td{padding:9px 10px;border-bottom:1px solid rgba(42,61,84,.55);color:var(--ts);font-size:12.5px;}
+#page-settings .df-ab tbody tr:last-child td{border-bottom:none;}
+#page-settings .df-ab td.n{color:var(--tp);font-weight:600;}#page-settings .df-ab td.m{font:11.5px var(--mono);}
+#page-settings .df-nota{font-size:11.5px;color:var(--td);margin-top:8px;line-height:1.55;}
+#page-settings .df-f{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:8px;}
+#page-settings .df-f .df-w{grid-column:1/-1;}
+#page-settings .df-f label{display:block;font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--td);margin-bottom:5px;}
+#page-settings .df-f input{width:100%;box-sizing:border-box;border:none;border-radius:9px;background:rgba(255,255,255,.05);color:var(--tp);font:13px var(--font);padding:9px 11px;outline:none;}
+#page-settings .df-f input:focus{background:rgba(255,255,255,.08);}
+/* ===== B85 (2026-12-02, pedido do Mike) — o estado da gravação na barra das abas =====
+   Centrado no espaço livre entre as setas e o relógio, com o contorno dos cartões das
+   Definições. Âmbito: .nav-wrap. */
+.nav-wrap .nav{flex:1;}
+.nav-wrap .gv{display:flex;align-items:center;gap:9px;margin:0 auto;align-self:center;padding:6px 14px;border:1px solid var(--border);border-radius:10px;background:var(--navy);font:11.5px var(--mono);color:var(--ts);white-space:nowrap;cursor:pointer;transition:border-color .15s;}
+.nav-wrap .gv .gv-pt{width:7px;height:7px;border-radius:50%;background:var(--gnf);box-shadow:0 0 0 3px rgba(82,196,122,.15);}
+.nav-wrap .gv b{font-weight:700;color:var(--tp);}
+.nav-wrap .gv .gv-ok{color:var(--gnf);font-weight:700;}
+.nav-wrap .gv .gv-sep{color:var(--td);}
+.nav-wrap .gv:hover{border-color:var(--cl);}
+.nav-wrap .gv:hover b{color:var(--cl);}
+.nav-wrap .gv.mal{border-color:rgba(217,96,96,.45);}
+.nav-wrap .gv.mal .gv-pt{background:var(--rdf);box-shadow:0 0 0 3px rgba(217,96,96,.15);}
+.nav-wrap .gv.mal .gv-ok{color:var(--rdf);}
+.nav-wrap .gv.off .gv-pt{background:var(--td);box-shadow:none;}
 </style>
 </head>
 <body>
@@ -2812,6 +2870,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <button id="nav-back" class="navnav navnav-flat" title="Recuar ao painel anterior" onclick="navBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
         <button id="nav-fwd" class="navnav navnav-flat" title="Avançar" onclick="navFwd()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
+      <!-- B85: o estado da gravação, centrado no espaço entre as setas e o relógio (gvRender). -->
+      <div class="gv" id="gv-estado" onclick="defGtNav('settings')" title="Abre as Definições" style="display:none;"></div>
 
     </div>
     <div class="dtbadge dt-left"><div class="dtd" id="dtd">—</div><div class="dtt" id="dtt">—</div></div>
@@ -2837,6 +2897,12 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <div class="snb" onclick="ivGt('manext',this,'sn-inventario')">Manutenção Externa <span class="snb-cnt" id="cnt-manext">0</span></div>
     <div class="snb" onclick="ivGt('inv',this,'sn-inventario')">Investimentos <span class="snb-cnt" id="cnt-inv">0</span></div>
     <div class="snb" onclick="ivGt('hist',this,'sn-inventario')">Histórico <span class="snb-cnt" id="cnt-hist">0</span></div>
+  </div>
+  <!-- B84: Definições · Cálculos · Mapa da aplicação passam a sub-abas (eram páginas com «‹ Definições»). -->
+  <div class="subnav" id="sn-settings" style="display:none;">
+    <div class="snb on" id="snb-def-settings" onclick="defGtNav('settings')">Definições</div>
+    <div class="snb" id="snb-def-calc" onclick="defGtNav('calc')">Cálculos</div>
+    <div class="snb" id="snb-def-mapaapp" onclick="defGtNav('mapaapp')">Mapa da aplicação</div>
   </div>
   <div class="subnav" id="sn-mapas" style="display:none;">
     <!-- De seis sub-abas para quatro (2026-09-03). "Análise" e "Orçamentos"
@@ -2887,114 +2953,74 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
     <!-- DEFINIÇÕES (SETTINGS) -->
     <div class="page" id="page-settings">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-        <div class="st">Definições</div>
-      </div>
-      <div style="height:16px;"></div>
+      <!-- B84 (2026-12-02, decisão do Mike): Definições na linguagem nova — estado no título,
+           uma linha de explicação por cartão, o Recuar e os Dados da empresa dentro do seu
+           cartão, botões novos. Os ids de sempre ficam (autosave-sw, snap-form, emp-*,
+           supa-estado, supa-ver-btn, backup-*, autosave-ts). -->
+      <div class="df-tt"><div class="st">Definições<span class="df-conta" id="def-conta"></span></div>
+        <div class="df-ds">Onde os teus dados estão guardados, como os trazes de volta, e como a ferramenta faz as contas</div></div>
 
-      <div class="scard">
-        <div class="sic" style="background:rgba(91,163,217,.13);color:var(--blf);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Cópia de segurança</div></div>
-        <div class="sact-row">
-          <button id="backup-nuvem-btn" onclick="backupDaNuvem()" class="sbtn ghost" title="Traz o estado completo que está na nuvem">Da nuvem</button>
-          <button onclick="document.getElementById('backup-file').click()" class="sbtn ghost">Importar</button>
+      <div class="df-sec">Os teus dados</div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--blf);background:color-mix(in srgb, var(--blf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div class="df-tx"><b>Cópia de segurança</b><small>Um ficheiro com tudo (eventos, orçamentos, equipa, equipamento, configuração). Trazer da nuvem ou importar substitui os dados deste computador — guarda-se antes uma cópia no «Recuar».</small></div>
+        <div class="df-ac">
+          <button id="backup-nuvem-btn" onclick="backupDaNuvem()" class="df-pill" title="Traz o estado completo que está na nuvem">Da nuvem</button>
+          <button onclick="document.getElementById('backup-file').click()" class="df-pill">Importar</button>
           <input id="backup-file" type="file" accept="application/json,.json" style="display:none;" onchange="backupImportarFicheiro(this)">
-          <button onclick="backupExportar()" class="sbtn">Exportar</button>
-        </div>
-      </div>
-      <div class="scard">
-        <div class="sic" style="background:rgba(82,196,122,.13);color:var(--gnf);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Gravação automática</div></div>
-        <div class="sact-row">
-          <button onclick="autosaveRecuarToggle()" class="sbtn ghost">Recuar</button>
-          <button id="autosave-sw" onclick="autosaveToggle(!autosaveLigado())" class="sbtoggle">Desligada</button>
-        </div>
-      </div>
-      <!-- Os instantâneos deixaram de ser 2 MB que ninguém podia repor: guarda-se
-           um por hora e podem ser repostos aqui. (2026-09-03) -->
-      <div id="snap-form" style="display:none;background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:-2px 0 8px;"></div>
-      <div class="scard">
-        <div class="sic" style="background:rgba(212,149,110,.13);color:var(--cl);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h.01M9 11h.01M9 15h.01M14 7h.01M14 11h.01M14 15h.01"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Dados da empresa</div></div>
-        <div class="sact-row">
-          <button onclick="empToggle()" class="sbtn">Editar</button>
-        </div>
-      </div>
-      <div id="emp-form" style="display:none;background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:-2px 0 11px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px 16px;">
-          <div style="grid-column:1/-1;"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Nome da empresa</label><input id="emp-nome" type="text" placeholder="SUD Lisboa" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-          <div><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Email</label><input id="emp-email" type="text" placeholder="geral@empresa.com" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-          <div><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Telefone</label><input id="emp-telefone" type="text" placeholder="+351 …" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-          <div><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">NIF</label><input id="emp-nif" type="text" placeholder="000000000" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-          <div><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Website</label><input id="emp-website" type="text" placeholder="www.empresa.com" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-          <div style="grid-column:1/-1;"><label style="display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Morada</label><input id="emp-morada" type="text" placeholder="Rua …, Lisboa" style="width:100%;padding:8px 11px;background:var(--navy3);border:1px solid var(--border);border-radius:6px;color:var(--tp);font-size:13px;font-family:var(--font);outline:none;"></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;margin-top:15px;">
-          <button onclick="empGuardar()" class="sbtn">Guardar</button>
-        </div>
-      </div>
-      <div class="scard">
-        <div class="sic" style="background:rgba(91,163,217,.13);color:var(--blf);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Ligação à nuvem</div><span id="supa-estado" class="sest">Pronto.</span></div>
-        <div class="sact-row">
-          <button id="supa-ver-btn" class="sbtn" onclick="supaVerificarLigacao()" title="Pergunta à nuvem se está lá">Verificar</button>
-        </div>
-      </div>
+          <button onclick="backupExportar()" class="df-prim">Exportar</button>
+        </div></div></div>
 
-      <!-- A barra "Recados (BEO)" saiu daqui a 2026-09-11, por decisao do Mike:
-           «nas definicoes nao e preciso ser feita essa gestao. Tem de ser em
-           tempo real, no plano de eventos.» Os recados chegam sozinhos (ver
-           beoDetectar) e tratam-se no painel "BEOs por associar", que se abre
-           pela pastilha flutuante ou pelo aviso do Plano de semana. Com a barra
-           saiu tambem o botao "Importar", o unico caminho que criava eventos em
-           LOTE — e o que provocou a importacao acidental de 2026-09-11. -->
-      <div class="scard">
-        <div class="sic" style="background:rgba(212,144,42,.13);color:var(--amf);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="19"/><line x1="8" y1="19" x2="12" y2="19"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Cálculos</div></div>
-        <div class="sact-row">
-          <button onclick="gp('calc')" class="sbtn">Abrir</button>
-        </div>
-      </div>
-      <div class="scard">
-        <div class="sic" style="background:rgba(120,150,190,.13);color:var(--cl);">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><line x1="10" y1="6.5" x2="14" y2="6.5"/><line x1="6.5" y1="10" x2="6.5" y2="14"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Mapa da aplicação</div></div>
-        <div class="sact-row">
-          <button onclick="gp('mapaapp')" class="sbtn">Abrir</button>
-        </div>
-      </div>
-      <div class="scard scard-perigo">
-        <div class="sic" style="background:rgba(217,96,96,.13);color:#d96060;">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <div class="stx"><div class="stt">Começar do zero</div></div>
-        <div class="sact-row">
-          <button onclick="comecarDoZeroPergunta()" class="sbtn perigo">Apagar tudo</button>
-        </div>
-      </div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--gnf);background:color-mix(in srgb, var(--gnf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+        <div class="df-tx"><b>Gravação automática</b><small>Grava neste browser de 5 em 5 segundos e envia para a nuvem só quando alguma coisa mudou.</small>
+          <span class="df-est" id="autosave-ts"></span></div>
+        <div class="df-ac">
+          <button id="df-recuar-btn" onclick="autosaveRecuarToggle()" class="df-pill">Recuar ▾</button>
+          <button id="autosave-sw" onclick="autosaveToggle(!autosaveLigado())" class="df-auto">Desligada</button>
+        </div></div>
+        <div id="snap-form" class="df-ab" style="display:none;"></div></div>
 
-      <!-- Rodape do painel: a ultima gravacao automatica, no lugar onde estava a
-           nota de obra do Supabase. Fica escondido quando nao ha nada a dizer
-           (gravacao desligada ou ainda sem gravacoes) — ver autosaveUI(). -->
-      <div id="autosave-ts" class="sfoot"></div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--blf);background:color-mix(in srgb, var(--blf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+        <div class="df-tx"><b>Ligação à nuvem</b><small>Guarda uma cópia dos teus dados fora deste computador. O director lê só esta cópia — vê exactamente o que tu vês.</small>
+          <span class="df-est" id="supa-estado" style="color:var(--ts);">Carrega em «Verificar» para perguntar à nuvem.</span></div>
+        <div class="df-ac"><button id="supa-ver-btn" class="df-pill" onclick="supaVerificarLigacao()" title="Pergunta à nuvem se está lá">Verificar</button></div></div></div>
+
+      <div class="df-sec">A empresa</div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--cl);background:color-mix(in srgb, var(--cl) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M9 7h.01M9 11h.01M9 15h.01M15 7h.01M15 11h.01M15 15h.01"/></svg></div>
+        <div class="df-tx"><b>Dados da empresa</b><small>Vão para o cabeçalho e o rodapé dos PDFs (orçamentos, relatório anual, plano de semana).</small>
+          <span class="df-est" id="emp-resumo" style="color:var(--ts);"></span></div>
+        <div class="df-ac"><button id="df-emp-btn" onclick="empToggle()" class="df-pill">Editar ▾</button></div></div>
+        <div id="emp-form" class="df-ab" style="display:none;">
+          <div class="df-f">
+            <div class="df-w"><label>Nome da empresa</label><input id="emp-nome" type="text" placeholder="SUD Lisboa"></div>
+            <div><label>Email</label><input id="emp-email" type="text" placeholder="geral@empresa.com"></div>
+            <div><label>Telefone</label><input id="emp-telefone" type="text" placeholder="+351 …"></div>
+            <div><label>NIF</label><input id="emp-nif" type="text" placeholder="000000000"></div>
+            <div><label>Website</label><input id="emp-website" type="text" placeholder="www.empresa.com"></div>
+            <div class="df-w"><label>Morada</label><input id="emp-morada" type="text" placeholder="Rua …, Lisboa"></div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px;"><button onclick="empGuardar()" class="df-prim">Guardar</button></div>
+        </div></div>
+
+      <!-- A barra "Recados (BEO)" saiu daqui a 2026-09-11, por decisao do Mike: os recados
+           tratam-se no painel "BEOs por associar" (ver beoDetectar). -->
+      <div class="df-sec">Consulta</div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--amf);background:color-mix(in srgb, var(--amf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="15"/></svg></div>
+        <div class="df-tx"><b>Cálculos</b><small>Como nasce cada número: resultado, custo por diária, escalões do ano, relatório — e as regras de ouro que os seguram.</small></div>
+        <div class="df-ac"><button onclick="defGtNav('calc')" class="df-pill">Abrir</button></div></div></div>
+      <div class="df-card"><div class="df-row"><div class="df-ic" style="color:var(--cl);background:color-mix(in srgb, var(--cl) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <div class="df-tx"><b>Mapa da aplicação</b><small>Os dois desenhos: como nasce um número a partir de um orçamento, e por onde circulam os dados.</small></div>
+        <div class="df-ac"><button onclick="defGtNav('mapaapp')" class="df-pill">Abrir</button></div></div></div>
+
+      <div class="df-sec df-perigo-t">Zona de perigo</div>
+      <div class="df-card df-perigo"><div class="df-row"><div class="df-ic" style="color:var(--rdf);background:color-mix(in srgb, var(--rdf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="df-tx"><b>Começar do zero</b><small>Apaga eventos, orçamentos, equipa, equipamento e notas, aqui e na nuvem. Mantém a configuração (empresa, IVA, escalões, fornecedores, técnicos). Exporta antes uma cópia.</small></div>
+        <div class="df-ac"><button onclick="comecarDoZeroPergunta()" class="df-verm">Apagar tudo</button></div></div></div>
     </div>
 
     <!-- CÁLCULOS -->
     <div class="page" id="page-calc">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
-        <div onclick="gp('settings',document.getElementById('nav-settings'))" title="Voltar às Definições" style="cursor:pointer;color:var(--td);font-size:13px;">‹ Definições</div>
-        <div class="st">Cálculos</div>
+        <div class="st">Cálculos<span class="df-conta" id="calc-conta"></span></div>
       </div>
       <div style="font-size:12px;color:var(--td);margin-bottom:22px;max-width:680px;line-height:1.6;">Como cada número da plataforma é obtido, e o que ela decide sozinha. Página de consulta — os valores ajustam-se nos sítios indicados em cada cartão.</div>
 
@@ -3004,15 +3030,15 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O que a SUD ganha num orçamento. A receita da SUD tem <strong style="color:var(--tp);">duas parcelas de natureza diferente</strong>: a <strong style="color:var(--gnf);">venda directa</strong> do teu próprio equipamento, que é um valor <u>real</u>, e o <strong style="color:var(--amf);">markup</strong> sobre o que os fornecedores entregam, que é uma <u>estimativa</u>. O Custo SUD é o equipamento extra que tens de alugar; os técnicos são sempre um custo teu.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Venda directa SUD = Σ linhas facturáveis do fornecedor SUD &nbsp;(<u>real</u>)<br>Markup = valor das linhas de OUTROS fornecedores × markup% &nbsp;(estimativa)<br>Receita SUD = Venda directa + Markup<br>Resultado SUD (equip.) = Receita SUD − Custo SUD<br>Resultado SUD (total) = Resultado SUD (equip.) − Técnicos</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Um orçamento de um fornecedor externo, base 1.000&nbsp;€ → escalão de 50% → markup = 500&nbsp;€. O cliente paga os 1.000&nbsp;€, que são <strong style="color:var(--tp);">receita do fornecedor</strong>; a parte da SUD são os 500&nbsp;€ de markup. Alugaste equipamento por 80&nbsp;€ (Custo SUD) e pagaste 300&nbsp;€ a técnicos. <strong style="color:var(--gnf);">Equip. = 500 − 80 = 420&nbsp;€</strong> · <strong style="color:var(--gnf);">Total = 420 − 300 = 120&nbsp;€</strong>. Se as mesmas 1.000&nbsp;€ fossem <strong style="color:var(--tp);">equipamento da casa</strong>, não haveria markup nenhum e a receita da SUD seriam os 1.000&nbsp;€ inteiros — e <u>reais</u>.</div></div>
-          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Nos <em>Mapas · O ano</em>, o seletor "Indicador mensal" troca o gráfico entre as quatro leituras. O <em>Custo SUD</em> define-se em cada orçamento; o <em>markup</em> é proposto pelo escalão do ano (ver o cartão seguinte).</div>
+          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Nos <em>Mapas · O ano</em>, passa o rato pelos caixotes para ver cada um mês a mês. O <em>Custo SUD</em> define-se em cada orçamento; o <em>markup</em> é proposto pelo escalão do ano (ver o cartão seguinte).</div>
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--blf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Custo AVS por diária</div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Quanto a SUD gasta, em média, para entregar <strong style="color:var(--tp);">um dia de evento</strong>. Junta o que pagas aos técnicos e o equipamento sublocado, a dividir pelo número de <strong style="color:var(--tp);">diárias</strong> — porque é à diária que os técnicos são pagos.</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Custo AVS / diária = (Σ custo técnicos + Σ Custo SUD do ano) ÷ nº de diárias realizadas no ano (até hoje)<br><br>Um evento de 1 dia = 1 diária.<br>Um evento de 3 dias = 1 evento, mas 3 diárias.</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Custo AVS / diária = (cachets + horas extra + Custo SUD) ÷ nº de diárias realizadas no ano (até hoje)<br><br>Um evento de 1 dia = 1 diária.<br>Um evento de 3 dias = 1 evento, mas 3 diárias.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Decorreram 3 eventos — uma gala de 1 dia e dois congressos de 2 dias, ou seja <strong style="color:var(--tp);">5 diárias</strong>. Técnicos: 2.400 €. Custo SUD: 600 €. <strong style="color:var(--gnf);">Custo AVS / diária = (2.400 + 600) ÷ 5 = 600 €.</strong> Por evento daria 1.000 €, e esconderia que dois deles duraram o dobro.<strong style="color:var(--gnf);"></strong></div></div>
-          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Contam as diárias já decorridas e não canceladas (montagens incluídas). O <em>Custo SUD</em> do ano também se reparte por diária: um congresso de 3 dias absorve três quinhões, uma gala de um dia absorve um — e a soma dá exactamente o Custo SUD do ano.</div>
+          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Só os eventos <strong style="color:var(--ts);">já realizados</strong> e <strong style="color:var(--ts);">não cancelados</strong> (regras V e X; montagens incluídas). O <em>Custo SUD</em> é o dos orçamentos adjudicados desses eventos, contado <strong style="color:var(--ts);">na data do evento</strong> — um orçamento de outubro para um evento de fevereiro conta em fevereiro (regra Y). Os serviços do Mapa de serviços sem evento ligado entram no custo da equipa, não aqui. É a mesma conta no Dashboard, em Mapas › O ano e no Relatório.</div>
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--gnf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
@@ -3034,7 +3060,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--gnf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Escalão de markup e taxas do ano</div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">A percentagem de markup <strong style="color:var(--tp);">não é escrita à mão</strong>: a plataforma propõe-a a partir do valor base, pelo escalão em vigor nesse ano. Escreves por cima se quiseres — a partir daí o orçamento passa a ser teu e a plataforma deixa de lhe mexer.</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Escalões em vigor</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor base até 1.000&nbsp;€ &nbsp;→&nbsp; 50%<br>Valor base acima de 1.000&nbsp;€ &nbsp;→&nbsp; 30%<br>IVA &nbsp;→&nbsp; 23%</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Escalões em vigor em <span id="calc-esc-ano"></span> <span style="color:var(--gnf);">· lidos do ano</span></div><div id="calc-escaloes" style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;"></div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Base 900&nbsp;€ → 50% → markup 450&nbsp;€. Acrescentas uma linha faturável de 200&nbsp;€: a base passa a 1.100&nbsp;€ e <strong style="color:var(--gnf);">o escalão muda sozinho para 30%</strong> enquanto escreves. Se já tinhas mudado a percentagem à mão, fica como a deixaste.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Um ano, umas taxas</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O IVA e os escalões são <strong style="color:var(--tp);">guardados por ano</strong> e cada orçamento usa os do ano da sua data — mudar as taxas hoje não reescreve o ano passado. Um ano sem taxas próprias <strong style="color:var(--tp);">herda as do último ano que as tenha</strong>: ao abrir 2027 sem tocar em nada, valem as regras de 2026 até as alterares.</div></div>
           <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Ajusta-se: nos <em>Orçamentos</em>, no botão de configurar IVA e markup. As taxas viajam na cópia de segurança.</div>
@@ -3042,7 +3068,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--puf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Relatório anual — como agrega</div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O relatório soma os orçamentos <strong style="color:var(--tp);">adjudicados</strong> do ano e cruza-os com os técnicos e o material sublocado.</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O relatório e os Mapas somam os orçamentos <strong style="color:var(--tp);">adjudicados</strong> (regra F), no mês e no ano <strong style="color:var(--tp);">do evento</strong> (regra Y), e cruzam-nos com os técnicos e o material sublocado. Saem os de eventos <strong style="color:var(--tp);">cancelados ou apagados</strong> (regra X). Os orçamentos com estatuto (Pool, Restaurante…) vão para «Outros fora dos eventos» (regra W). As médias contam só o já realizado (regra V); a média mensal divide pelos meses decorridos.</div></div>
           <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor venda = Σ linhas facturáveis (adjudicados) — <u>receita de quem fornece</u><br>Venda directa SUD = a parte dessas linhas marcada com o fornecedor SUD &nbsp;(real)<br>Markup = Σ markup dos mesmos &nbsp;(estimativa)<br>Receita SUD = Σ venda directa + Σ markup<br>Resultado SUD (equip.) = Receita SUD − Σ Custo SUD<br>Resultado SUD (total) = equip. − Σ técnicos</div></div>
         </div>
 
@@ -3059,7 +3085,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--blf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Rácios e médias</div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Indicadores rápidos que resumem a atividade. São rácios simples dos números explicados acima.</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmulas</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.7;">Taxa de adjudicação = adjudicados ÷ total de orçamentos<br>Ticket médio = receita ÷ nº de orçamentos adjudicados<br>Resultado SUD (%) = Resultado SUD ÷ receita<br>Média de horas extra = total de horas extra ÷ nº de técnicos</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmulas</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.7;">Taxa de adjudicação = adjudicados ÷ total de orçamentos do ano<br>Valor médio por orçamento = valor facturado ÷ nº de orçamentos adjudicados<br>Resultado SUD (%) = Resultado SUD ÷ receita<br>Média de horas extra = total de horas extra ÷ nº de técnicos</div></div>
           <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">De 5 orçamentos, 3 adjudicados → <strong style="color:var(--gnf);">taxa = 60%</strong>. Valor venda 3.750 € ÷ 3 adjudicados → <strong style="color:var(--gnf);">ticket médio = 1.250 €</strong>.</div></div>
         </div>
 
@@ -3070,7 +3096,6 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <!-- MAPA DA APLICAÇÃO -->
     <div class="page" id="page-mapaapp">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
-        <div onclick="gp('settings',document.getElementById('nav-settings'))" title="Voltar às Definições" style="cursor:pointer;color:var(--td);font-size:13px;">‹ Definições</div>
         <div class="st">Mapa da aplicação</div>
       </div>
       <div style="font-size:12px;color:var(--td);margin-bottom:20px;max-width:680px;line-height:1.6;">O esqueleto da ferramenta em infográficos de consulta. <strong style="color:var(--ts);">Mapa 1 — Fluxo de cálculo:</strong> como nasce cada número a partir de um orçamento. <strong style="color:var(--ts);">Mapa 2 — Circulação dos dados:</strong> como a informação passa dos módulos para as análises.</div>
@@ -3137,10 +3162,10 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <text x="140" y="533" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--amf)">①  Markup (est.)</tspan><tspan fill="var(--td)">    =  Base do fornecedor × markup%   ·   só a margem</tspan></text>
           <!-- J -->
           <rect x="120" y="558" width="600" height="44" rx="9" fill="var(--navy3)" stroke="var(--gnf)" stroke-width="1.4"/>
-          <text x="140" y="585" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--gnf)">②  Resultado SUD</tspan><tspan fill="var(--td)">    =  Markup − Custo SUD</tspan></text>
+          <text x="140" y="585" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--gnf)">②  Resultado SUD</tspan><tspan fill="var(--td)">    =  Venda directa + Markup − Custo SUD</tspan></text>
           <!-- K -->
           <rect x="120" y="610" width="600" height="44" rx="9" fill="var(--navy3)" stroke="var(--gnf)" stroke-width="1.4"/>
-          <text x="140" y="637" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--gnf)">③  Resultado SUD com técnicos</tspan><tspan fill="var(--td)">    =  Markup − Custo SUD − Técnicos</tspan></text>
+          <text x="140" y="637" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--gnf)">③  Resultado SUD com técnicos</tspan><tspan fill="var(--td)">    =  Venda directa + Markup − Custo SUD − Técnicos</tspan></text>
           <!-- L -->
           <rect x="120" y="662" width="600" height="44" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.4"/>
           <text x="140" y="689" font-size="12.5" fill="var(--ts)"><tspan font-weight="700" fill="var(--cl)">④  Receita SUD</tspan><tspan fill="var(--td)">    =  Venda directa SUD (real)  +  Markup (est.)</tspan></text>
@@ -3159,7 +3184,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div style="font-size:14px;font-weight:700;color:var(--tp);margin-bottom:4px;">Circulação dos dados — quem alimenta o quê</div>
         <div style="font-size:11.5px;color:var(--td);margin-bottom:14px;line-height:1.55;">Os módulos (à esquerda) alimentam a base de dados partilhada; o motor de cálculo transforma; os resultados saem nas análises (à direita).</div>
 
-        <svg viewBox="0 0 860 500" style="width:100%;height:auto;font-family:var(--mono),monospace;"><defs><marker id="mh-ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--td)"/></marker><marker id="mh-ah2b" markerWidth="9" markerHeight="9" refX="0" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--td)"/></marker></defs><path d="M206,102 L316,160" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,174 L316,180" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,246 L316,200" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,318 L316,220" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M111,58 L111,72" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M111,362 L111,348" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M346,214 L346,288" fill="none" stroke="var(--td)" stroke-width="1.6" marker-end="url(#mh-ah2)"/><path d="M516,168 L640,58" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,172 L640,114" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M640,134 L516,190" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,312 L640,196" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,318 L640,268" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,326 L640,340" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><rect x="16" y="16" width="190" height="42" rx="9" fill="var(--navy3)" stroke="var(--blf)" stroke-width="1.5"/><text x="111" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">PDF-SUD · BEOs</text><text x="111" y="56" text-anchor="middle" font-size="9" fill="var(--td)">app à parte · chega pela nuvem</text><rect x="16" y="74" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Calendário · Eventos</text><text x="111" y="114" text-anchor="middle" font-size="9" fill="var(--td)">datas · diárias · cancelados</text><rect x="16" y="146" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Recursos humanos</text><text x="111" y="186" text-anchor="middle" font-size="9" fill="var(--td)">cachets · serviços · horas extra</text><rect x="16" y="218" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Equipamento</text><text x="111" y="258" text-anchor="middle" font-size="9" fill="var(--td)">inventário · avarias · manutenção</text><rect x="16" y="290" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Orçamentos</text><text x="111" y="330" text-anchor="middle" font-size="9" fill="var(--td)">cada linha de custo → 1 fornecedor</text><rect x="16" y="362" width="190" height="42" rx="9" fill="var(--navy3)" stroke="var(--blf)" stroke-width="1.5"/><text x="111" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Fichas · Preçário SUD</text><text x="111" y="402" text-anchor="middle" font-size="9" fill="var(--td)">a fonte de verdade dos artigos</text><rect x="316" y="150" width="200" height="64" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="416" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Base de dados partilhada</text><text x="416" y="190" text-anchor="middle" font-size="9" fill="var(--td)">em memória, no browser</text><rect x="316" y="288" width="200" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="416" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Motor de cálculo</text><text x="416" y="328" text-anchor="middle" font-size="9" fill="var(--td)">orcCalc · relContas · avsCompute</text><text x="444" y="238" text-anchor="middle" font-size="8.5" fill="var(--td)" letter-spacing="1">GUARDADA EM</text><rect x="372" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="395" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">browser</text><rect x="422" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="445" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">nuvem</text><rect x="472" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="495" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">ficheiro</text><rect x="640" y="30" width="204" height="50" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Dashboard</text><text x="742" y="70" text-anchor="middle" font-size="9" fill="var(--td)">resumo do dia / mês</text><rect x="640" y="96" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Plano de semana</text><text x="742" y="136" text-anchor="middle" font-size="9" fill="var(--td)">PDF por diária · para a equipa</text><rect x="640" y="168" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Mapas · O ano</text><text x="742" y="208" text-anchor="middle" font-size="9" fill="var(--td)">KPIs · gráficos · RH/Técnicos</text><rect x="640" y="240" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Relatório anual</text><text x="742" y="280" text-anchor="middle" font-size="9" fill="var(--td)">agrega adjudicados do ano</text><rect x="640" y="312" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Documento ao cliente</text><text x="742" y="352" text-anchor="middle" font-size="9" fill="var(--td)">só faturável + markup</text><rect x="567" y="94" width="22" height="13" rx="3" fill="var(--navy2)"/><text x="578" y="104" text-anchor="middle" font-size="8" fill="var(--td)">lê</text><rect x="552" y="160" width="52" height="13" rx="3" fill="var(--navy2)"/><text x="578" y="170" text-anchor="middle" font-size="8" fill="var(--td)">escreve</text><rect x="16" y="424" width="828" height="70" rx="11" fill="none" stroke="var(--bl)" stroke-width="1.3" stroke-dasharray="6 5"/><rect x="30" y="438" width="190" height="42" rx="9" fill="var(--navy2)" stroke="var(--td)" stroke-width="1.5"/><text x="125" y="462" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Outros serviços</text><text x="125" y="478" text-anchor="middle" font-size="9" fill="var(--td)">formação · estúdio · avulso</text><path d="M220,459 L300,459" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)" stroke-dasharray="4 4"/><rect x="300" y="438" width="150" height="42" rx="9" fill="var(--navy2)" stroke="var(--td)" stroke-width="1.5"/><text x="375" y="463" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tp)">PDF próprio</text><text x="474" y="452" font-size="10" font-weight="700" fill="var(--cl)">São à parte, de propósito.</text><text x="474" y="468" font-size="9.5" fill="var(--td)">Não entram nos mapas finais nem são contabilizados nas diárias</text><text x="474" y="482" font-size="9.5" fill="var(--td)">dos eventos — regra do Mike, 2026-09-04.</text></svg>
+        <svg viewBox="0 0 860 500" style="width:100%;height:auto;font-family:var(--mono),monospace;"><defs><marker id="mh-ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--td)"/></marker><marker id="mh-ah2b" markerWidth="9" markerHeight="9" refX="0" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="var(--td)"/></marker></defs><path d="M206,102 L316,160" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,174 L316,180" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,246 L316,200" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M206,318 L316,220" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M111,58 L111,72" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M111,362 L111,348" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M346,214 L346,288" fill="none" stroke="var(--td)" stroke-width="1.6" marker-end="url(#mh-ah2)"/><path d="M516,168 L640,58" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,172 L640,114" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M640,134 L516,190" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,312 L640,196" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,318 L640,268" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><path d="M516,326 L640,340" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)"/><rect x="16" y="16" width="190" height="42" rx="9" fill="var(--navy3)" stroke="var(--blf)" stroke-width="1.5"/><text x="111" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">PDF-SUD · BEOs</text><text x="111" y="56" text-anchor="middle" font-size="9" fill="var(--td)">app à parte · chega pela nuvem</text><rect x="16" y="74" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Calendário · Eventos</text><text x="111" y="114" text-anchor="middle" font-size="9" fill="var(--td)">datas · diárias · cancelados</text><rect x="16" y="146" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Recursos humanos</text><text x="111" y="186" text-anchor="middle" font-size="9" fill="var(--td)">cachets · serviços · horas extra</text><rect x="16" y="218" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Equipamento</text><text x="111" y="258" text-anchor="middle" font-size="9" fill="var(--td)">inventário · avarias · manutenção</text><rect x="16" y="290" width="190" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="111" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Orçamentos</text><text x="111" y="330" text-anchor="middle" font-size="9" fill="var(--td)">cada linha de custo → 1 fornecedor</text><rect x="16" y="362" width="190" height="42" rx="9" fill="var(--navy3)" stroke="var(--blf)" stroke-width="1.5"/><text x="111" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Fichas · Preçário SUD</text><text x="111" y="402" text-anchor="middle" font-size="9" fill="var(--td)">a fonte de verdade dos artigos</text><rect x="316" y="150" width="200" height="64" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="416" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Base de dados partilhada</text><text x="416" y="190" text-anchor="middle" font-size="9" fill="var(--td)">em memória, no browser</text><rect x="316" y="288" width="200" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="416" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Motor de cálculo</text><text x="416" y="328" text-anchor="middle" font-size="9" fill="var(--td)">orcCalc · relContas · avsCompute</text><text x="444" y="238" text-anchor="middle" font-size="8.5" fill="var(--td)" letter-spacing="1">GUARDADA EM</text><rect x="372" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="395" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">browser</text><rect x="422" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="445" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">nuvem</text><rect x="472" y="246" width="46" height="22" rx="11" fill="var(--navy)" stroke="var(--bl)" stroke-width="1"/><text x="495" y="261" text-anchor="middle" font-size="8" fill="var(--ts)">ficheiro</text><rect x="640" y="30" width="204" height="50" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Dashboard</text><text x="742" y="70" text-anchor="middle" font-size="9" fill="var(--td)">resumo do dia / mês</text><rect x="640" y="96" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Plano de semana</text><text x="742" y="136" text-anchor="middle" font-size="9" fill="var(--td)">PDF por diária · para a equipa</text><rect x="640" y="168" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Mapas · O ano</text><text x="742" y="208" text-anchor="middle" font-size="9" fill="var(--td)">KPIs · gráficos · RH/Técnicos</text><rect x="640" y="240" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Relatório anual</text><text x="742" y="280" text-anchor="middle" font-size="9" fill="var(--td)">agrega adjudicados do ano</text><rect x="640" y="312" width="204" height="56" rx="9" fill="var(--navy3)" stroke="var(--cl)" stroke-width="1.5"/><text x="742" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Documento ao cliente</text><text x="742" y="352" text-anchor="middle" font-size="9" fill="var(--td)">só faturável + IVA · o markup nunca sai</text><rect x="567" y="94" width="22" height="13" rx="3" fill="var(--navy2)"/><text x="578" y="104" text-anchor="middle" font-size="8" fill="var(--td)">lê</text><rect x="552" y="160" width="52" height="13" rx="3" fill="var(--navy2)"/><text x="578" y="170" text-anchor="middle" font-size="8" fill="var(--td)">escreve</text><rect x="16" y="424" width="828" height="70" rx="11" fill="none" stroke="var(--bl)" stroke-width="1.3" stroke-dasharray="6 5"/><rect x="30" y="438" width="190" height="42" rx="9" fill="var(--navy2)" stroke="var(--td)" stroke-width="1.5"/><text x="125" y="462" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tp)">Outros serviços</text><text x="125" y="478" text-anchor="middle" font-size="9" fill="var(--td)">formação · estúdio · avulso</text><path d="M220,459 L300,459" fill="none" stroke="var(--td)" stroke-width="1.3" marker-end="url(#mh-ah2)" stroke-dasharray="4 4"/><rect x="300" y="438" width="150" height="42" rx="9" fill="var(--navy2)" stroke="var(--td)" stroke-width="1.5"/><text x="375" y="463" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tp)">PDF próprio</text><text x="474" y="452" font-size="10" font-weight="700" fill="var(--cl)">São à parte, de propósito.</text><text x="474" y="468" font-size="9.5" fill="var(--td)">Não contam nas diárias dos eventos; nos Mapas têm caixote</text><text x="474" y="482" font-size="9.5" fill="var(--td)">próprio, «Outros fora dos eventos» (B47).</text></svg>
 
         <div style="margin-top:12px;background:var(--navy3);border:1px solid var(--border);border-left:3px solid var(--cl);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ts);line-height:1.55;">A base de dados vive em memória enquanto a app está aberta, e é guardada em <b>três</b> sítios: no <b>browser</b> (gravação automática, de 5 em 5 segundos), na <b>nuvem</b> (Supabase) e num <b>ficheiro</b>, quando exportas uma cópia de segurança. A cópia leva também o IVA e as regras de markup.<br><br><b>Para trazer os dados de volta</b> — num computador novo, ou depois de uma avaria — há duas vias, lado a lado na barra <b>Cópia de segurança</b> destas Definições: <b>Da nuvem</b>, que traz o estado até aos últimos segundos, e <b>Importar</b>, que traz o ficheiro que exportaste. Qualquer das duas substitui os dados deste computador, e ambas guardam primeiro uma cópia do que cá está, que fica no <b>Recuar</b>.<br><br>Se a app estiver aberta em <b>duas janelas</b> ao mesmo tempo, só a mais recente grava na nuvem. As outras avisam-te no ecrã e continuam a gravar no browser.</div>
       </div>
@@ -4937,7 +4962,7 @@ function _entrarApp(){
      60s e uma verificacao imediata. (2026-09-11) */
   try{if(typeof beoPollIniciar==='function')beoPollIniciar();}catch(e){}
   try{if(typeof iniciarRenovacaoCracha==='function')iniciarRenovacaoCracha();}catch(e){}
-  try{reporModoNormal(); if(ehDiretor()){_modoDiretor=true;aplicarModoDiretor();try{supaAutoLerEstado(true);supaAutoLerEventos(true);supaAutoLerOrcamentos(true);}catch(e){}}else{_modoDiretor=false;try{supaReclamarEscrita();}catch(e){}}}catch(e){}
+  try{reporModoNormal(); if(ehDiretor()){_modoDiretor=true;aplicarModoDiretor();try{supaAutoLerEstado(true);}catch(e){}}else{_modoDiretor=false;try{supaReclamarEscrita();}catch(e){}}}catch(e){}
 }
 function logout(){_modoDiretor=false;if(_renovTimer){clearInterval(_renovTimer);_renovTimer=null;}try{reporModoNormal();}catch(e){}SUPA_TOKEN=null;try{localStorage.removeItem('sud_token');localStorage.removeItem('sud_refresh');}catch(e){}document.getElementById('ud').classList.remove('open');document.getElementById('app').style.display='none';document.getElementById('ls').style.display='flex';document.getElementById('lp').value='';document.getElementById('le').textContent='';}
 function startNotifCheck(){clearInterval(window._notifInt);window._notifInt=setInterval(checkNotifs,30000);checkNotifs();}
@@ -7827,7 +7852,14 @@ function gp(id,el){
   const pg=document.getElementById('page-'+id);
   if(pg)pg.classList.add('on');
   if(el)el.classList.add('on');
-  ['sn-cal','sn-rh','sn-orcamentos','sn-inventario','sn-mapas'].forEach(s=>{const e=document.getElementById(s);if(e)e.style.display='none';});
+  ['sn-cal','sn-rh','sn-orcamentos','sn-inventario','sn-mapas','sn-settings'].forEach(s=>{const e=document.getElementById(s);if(e)e.style.display='none';});
+  /* B84: Definições, Cálculos e Mapa da aplicação são três sub-abas da mesma aba. */
+  if(id==='settings'||id==='calc'||id==='mapaapp'){
+    const _sn=document.getElementById('sn-settings'); if(_sn)_sn.style.display='flex';
+    ['settings','calc','mapaapp'].forEach(function(k){const b=document.getElementById('snb-def-'+k);if(b)b.classList.toggle('on',k===id);});
+    if(!el){const _nb=document.getElementById('nav-settings');if(_nb)_nb.classList.add('on');}
+  }
+  if(id==='calc'){try{calcEscaloesRender();}catch(e){}}
   if(id==='calendario')document.getElementById('sn-cal').style.display='flex';
   if(id==='rh')document.getElementById('sn-rh').style.display='flex';
   if(id==='orcamentos'){document.getElementById('sn-orcamentos').style.display='flex';rOrcamentos();}
@@ -7835,7 +7867,7 @@ function gp(id,el){
   if(id==='mapas'){document.getElementById('sn-mapas').style.display='flex';rMapas();}
   if(id==='plano'){psInit();}
   if(id==='notas'){notasRender();}
-  if(id==='settings'){autosaveUI();}
+  if(id==='settings'){autosaveUI();try{empResumo();}catch(e){}}
   /* B72: entrar no Dashboard redesenha-o — um alerta resolvido noutra aba não fica no ecrã. */
   if(id==='dashboard'){try{rDash();}catch(e){}}
   /* A pastilha dos BEOs depende de onde se esta: no Plano de semana cala-se,
@@ -7843,19 +7875,46 @@ function gp(id,el){
   try{if(typeof beoAvisoRender==='function')beoAvisoRender();}catch(e){}
   if(typeof _navPush==='function')_navPush('pg:'+id,function(){gp(id,el);});
 }
+/* B84: as três sub-abas das Definições. */
+function defGtNav(id){gp(id,document.getElementById('nav-settings'));}
+/* B84: os escalões e o IVA da página Cálculos vêm da configuração do ano (regra J) — antes
+   estavam escritos à mão e não mudavam quando se mudavam as taxas. */
+function calcEscaloesRender(){
+  var el=document.getElementById('calc-escaloes'); if(!el)return;
+  var ano=new Date().getFullYear(), c=cfgDoAno(ano);
+  var sp=document.getElementById('calc-esc-ano'); if(sp)sp.textContent=ano;
+  var ct=document.getElementById('calc-conta'); if(ct)ct.innerHTML='página de consulta · taxas de <b class="c">'+ano+'</b>';
+  var eur=function(v){return String(Math.round(+v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'&nbsp;€';};
+  var rr=(c.markupRules||[]).slice().sort(function(a,b){return mkTecto(a)-mkTecto(b);});
+  var h=rr.map(function(r,i){
+    var ult=(i===rr.length-1);
+    var rot=rr.length===1?'Qualquer valor base':(ult?('Valor base acima de '+eur(mkTecto(rr[i-1]))):('Valor base até '+eur(mkTecto(r))));
+    return rot+' &nbsp;→&nbsp; '+r.pct+'%';
+  });
+  if(!h.length)h.push('Sem escalões definidos');
+  h.push('IVA &nbsp;→&nbsp; '+c.iva+'%');
+  el.innerHTML=h.join('<br>')+(c.herdadoDe?('<div style="color:var(--td);font-size:11px;margin-top:6px;">herdados de '+c.herdadoDe+'</div>'):'');
+}
 // ===== DADOS DA EMPRESA (alimentam os PDFs; guardados em localStorage) =====
 var DB_EMPRESA=(function(){try{return JSON.parse(localStorage.getItem('sud_empresa'))||{};}catch(e){return {};}})();
 function EMP(k,fb){return (DB_EMPRESA&&DB_EMPRESA[k])?DB_EMPRESA[k]:(fb||'');}
 function empRodape(){
   var parts=[EMP('email',''),EMP('telefone',''),(EMP('nif','')?('NIF '+EMP('nif','')):'')].filter(Boolean);
-  return parts.length?parts.join('  ·  '):'reggie@sudlisboa.com';
+  return parts.length?parts.join('  ·  '):EMP_EMAIL_BASE;
 }
 var EMP_CAMPOS=['nome','email','telefone','nif','morada','website'];
-function empCarregar(){EMP_CAMPOS.forEach(function(k){var el=document.getElementById('emp-'+k);if(el)el.value=DB_EMPRESA[k]||'';});}
-function empToggle(){var f=document.getElementById('emp-form');if(!f)return;if(f.style.display==='none'||!f.style.display){empCarregar();f.style.display='block';}else{f.style.display='none';}}
+/* B84 (Mike): o email abre com o da reggie quando está vazio — o mesmo que o rodapé dos PDFs já usava. */
+var EMP_EMAIL_BASE='reggie@sudlisboa.com';
+function empCarregar(){EMP_CAMPOS.forEach(function(k){var el=document.getElementById('emp-'+k);if(el)el.value=DB_EMPRESA[k]||(k==='email'?EMP_EMAIL_BASE:'');});}
+function empToggle(){var f=document.getElementById('emp-form');if(!f)return;var abrir=(f.style.display==='none'||!f.style.display);if(abrir)empCarregar();f.style.display=abrir?'block':'none';
+  var b=document.getElementById('df-emp-btn');if(b){b.classList.toggle('on',abrir);b.textContent=abrir?'Editar ▴':'Editar ▾';}}
+/* B84: a linha por baixo do cartão — o que vai para os PDFs. */
+function empResumo(){var el=document.getElementById('emp-resumo');if(!el)return;
+  el.textContent=[EMP('nome','SUD Lisboa'),EMP('email',EMP_EMAIL_BASE),EMP('telefone',''),(EMP('nif','')?('NIF '+EMP('nif','')):'')].filter(Boolean).join(' · ');}
 function empGuardar(){
   EMP_CAMPOS.forEach(function(k){var el=document.getElementById('emp-'+k);if(el)DB_EMPRESA[k]=el.value.trim();});
   try{guardarLocal('sud_empresa',JSON.stringify(DB_EMPRESA));}catch(e){}
+  try{empResumo();}catch(e){}
   showToast('Dados da empresa guardados. Aparecem nos próximos PDFs.','ok');
 }
 
@@ -8344,25 +8403,9 @@ async function supaVerificarLigacao(){
     supaEstadoUI(false,'Não foi possível chegar à nuvem — '+((e&&e.message)?e.message:e));
   }
 }
-async function supaAutoLerEventos(forcar){
-  if(!forcar&&(typeof autosaveLigado!=='function'||!autosaveLigado()))return;
-  try{
-    var r=await fetch(SUPA_URL+'/rest/v1/eventos?select=*&order=id.asc',{headers:supaHeaders()});
-    if(!r.ok)return;
-    var linhas=await r.json();
-    if(!Array.isArray(linhas)||!linhas.length)return;
-    var novos=linhas.map(function(row){
-      if(row.dados&&typeof row.dados==='object')return row.dados;
-      return {id:row.id,cliente:row.cliente,dataISO:row.data_iso,dataDisplay:row.data_display,piso:row.piso,tipo:row.tipo,pax:row.pax,contacto:row.contacto,empresa:row.empresa,obs:row.obs,cancelado:row.cancelado};
-    });
-    evs.length=0; novos.forEach(function(e){evs.push(e);});
-    evs.sort(function(a,b){return (a.dataISO||'9999').localeCompare(b.dataISO||'9999');});
-    religarEventos();
-    try{if(typeof sincronizarServicos==='function')sincronizarServicos();}catch(e){}
-    if(typeof rAll==='function')rAll(); else if(typeof rDash==='function')rDash();
-    if(typeof showToast==='function')showToast('Eventos sincronizados da nuvem ('+novos.length+')','ok');
-  }catch(e){}
-}
+/* B84: sairam supaAutoLerEventos e supaAutoLerOrcamentos. O director lia as tabelas eventos e
+   orcamentos da nuvem por cima do estado inteiro — e essas tabelas guardam o que ja se apagou
+   (orcamentos apagados, eventos agregados). Le so o estado_app, que e sempre o certo. */
 function supaNormalizarIds(){
   if(typeof evs==='undefined'||!evs.length)return 0;
   var maxId=0; evs.forEach(function(e){var n=parseInt(e.id,10); if(!isNaN(n)&&n>maxId)maxId=n;});
@@ -8525,21 +8568,6 @@ function supaSyncOrcamentos(){
     fetch(SUPA_URL+'/rest/v1/orcamentos',{method:'POST',headers:Object.assign({},supaHeaders(),{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify(lista)}).catch(function(){});
   }catch(e){}
 }
-async function supaAutoLerOrcamentos(forcar){
-  if(!forcar&&(typeof autosaveLigado!=='function'||!autosaveLigado()))return;
-  try{
-    var r=await fetch(SUPA_URL+'/rest/v1/orcamentos?select=*&order=id.asc',{headers:supaHeaders()});
-    if(!r.ok)return;
-    var linhas=await r.json();
-    if(!Array.isArray(linhas)||!linhas.length)return;
-    var novos=linhas.map(function(row){
-      if(row.dados&&typeof row.dados==='object')return row.dados;
-      return {id:row.id,num:row.num,cliente:row.cliente,evento:row.evento,evId:row.ev_id,data:row.data,estado:row.estado};
-    });
-    DB_ORC.length=0; novos.forEach(function(o){DB_ORC.push(o);});
-    if(typeof rAll==='function')rAll(); else if(typeof rDash==='function')rDash();
-  }catch(e){}
-}
 async function supaSessaoRestaurar(){
   var rt=null; try{rt=localStorage.getItem('sud_refresh');}catch(e){}
   if(!rt)return false;
@@ -8599,13 +8627,10 @@ function iniciarRenovacaoCracha(){
   _renovTimer=setInterval(function(){try{if(typeof supaSessaoRestaurar==='function')supaSessaoRestaurar();}catch(e){}},30*60*1000);
 }
 var _syncFalhou=false;
+/* B85: o aviso «Sincronização com a nuvem falhou» deixou de ser um cartão no canto — passa a
+   estar sempre no mesmo sítio, na caixa do estado da gravação, na barra das abas. */
 function _syncBadge(mostrar){
-  var b=document.getElementById('sync-badge');
-  if(mostrar){
-    if(!b){b=document.createElement('div');b.id='sync-badge';b.style.cssText='position:fixed;bottom:16px;right:16px;z-index:9998;background:#3a1620;border:1px solid var(--rdf,#d65a6a);color:#f0c0c8;padding:9px 14px;border-radius:9px;font-size:12px;font-family:var(--font,sans-serif);box-shadow:0 4px 16px rgba(0,0,0,.4);';document.body.appendChild(b);}
-    b.textContent='\u26a0 Sincroniza\u00e7\u00e3o com a nuvem falhou \u2014 a tentar de novo\u2026';
-    b.style.display='block';
-  }else if(b){b.style.display='none';}
+  try{gvRender();}catch(e){}
 }
 function marcarSync(ok){
   if(!ok){if(!_syncFalhou){_syncFalhou=true;_syncBadge(true);}}
@@ -8641,6 +8666,16 @@ function libertarEspaco(){
   try{if(localStorage.getItem('sud_backup_pre_zero')){localStorage.removeItem('sud_backup_pre_zero');return true;}}catch(e){}
   try{var pm=JSON.parse(localStorage.getItem('sud_pre_migracao')||'[]');
     if(pm.length){pm.pop();localStorage.setItem('sud_pre_migracao',JSON.stringify(pm));return true;}}catch(e){}
+  /* B84: as cópias da B79 (fusão do inventário, limpeza da demonstração) e a de antes do último
+     «Repor» também se libertam — sai sempre a mais antiga. Os dados de trabalho nunca. */
+  var _listas=['sud_pre_fusao_inv','sud_pre_limpeza_demo'];
+  for(var _q=0;_q<_listas.length;_q++){
+    try{var _l=JSON.parse(localStorage.getItem(_listas[_q])||'[]');
+      if(Array.isArray(_l)&&_l.length){_l.pop();
+        if(_l.length)localStorage.setItem(_listas[_q],JSON.stringify(_l));else localStorage.removeItem(_listas[_q]);
+        return true;}}catch(e){}
+  }
+  try{if(localStorage.getItem('sud_backup_pre_recuar')){localStorage.removeItem('sud_backup_pre_recuar');return true;}}catch(e){}
   try{if(localStorage.getItem('sud_autosave_snaps')){localStorage.removeItem('sud_autosave_snaps');return true;}}catch(e){}
   return false;
 }
@@ -8936,11 +8971,16 @@ async function comecarDoZeroExecutar(){
     try{if(typeof osAbrirAba==='function')osAbrirAba();}catch(e){}
     try{if(typeof autosaveGuardar==='function')autosaveGuardar();}catch(e){}
     try{ if(SUPA_TOKEN){ await fetch(SUPA_URL+'/rest/v1/eventos?id=not.is.null',{method:'DELETE',headers:Object.assign({},supaHeaders(),{'Prefer':'return=minimal'})}); } }catch(e){}
+    /* B84: a tabela dos orçamentos na nuvem também fica limpa (antes ficava com os de sempre). */
+    try{ if(SUPA_TOKEN){ await fetch(SUPA_URL+'/rest/v1/orcamentos?id=not.is.null',{method:'DELETE',headers:Object.assign({},supaHeaders(),{'Prefer':'return=minimal'})}); } }catch(e){}
     if(typeof showToast==='function')showToast('Pronto — começaste do zero. Configuração mantida.','ok');
   }catch(e){ console.error('comecarDoZero',e); if(typeof showToast==='function')showToast('Erro ao limpar (há cópia de segurança guardada).','err'); }
 }
 // ===== GRAVAÇÃO AUTOMÁTICA (interruptor; guarda tudo no navegador) =====
 var AUTOSAVE_MS=5000, _autosaveTimer=null;
+/* B84: o miolo do último estado enviado para a nuvem e a hora do envio (só em memória:
+   ao abrir a app o primeiro envio vai sempre). */
+var _nuvemMiolo='', _nuvemEnvio=null;
 function autosaveLigado(){return localStorage.getItem('sud_autosave')==='1';}
 function autosaveGuardar(){
   if(!autosaveLigado())return;
@@ -8954,18 +8994,22 @@ function autosaveGuardar(){
        &&typeof saveEditorValues==='function')saveEditorValues();
   }catch(e){}
   try{
-    guardarLocal('sud_autosave_data',JSON.stringify(backupColeta()));
+    var _txt=JSON.stringify(backupColeta());
+    guardarLocal('sud_autosave_data',_txt);
     guardarLocal('sud_autosave_ts',new Date().toISOString());
     autosaveInstantaneo(localStorage.getItem('sud_autosave_data'));
-    autosaveUI();
     if(SUPA_TOKEN && !(typeof ehDiretor==='function'&&ehDiretor())){
       try{supaVigiarDona();}catch(e){}
-      if(!_nuvemPerdida){
+      /* B84 (Mike, 2026-12-02): só se envia quando os dados mudaram — antes iam ~750 KB de
+         5 em 5 segundos, mudasse ou não. Se o último envio falhou, volta a enviar. */
+      var _mi=snapMiolo(_txt), _falhou=(typeof _syncFalhou!=='undefined'&&_syncFalhou);
+      if(!_nuvemPerdida){ if(_falhou||_mi!==_nuvemMiolo){ _nuvemMiolo=_mi; _nuvemEnvio=new Date().toISOString();
         supaSyncEventos();
         supaSyncOrcamentos();
         supaSyncEstado();
-      }
+      } }
     }
+    autosaveUI();
   }catch(e){}
 }
 /* ===== INSTANTANEOS: ESPACADOS NO TEMPO, E AGORA REPONIVEIS (2026-09-03) =====
@@ -9030,6 +9074,7 @@ function autosaveRecuarToggle(){
   var f=document.getElementById('snap-form');if(!f)return;
   var abrir=(f.style.display==='none'||!f.style.display);
   f.style.display=abrir?'block':'none';
+  var _b=document.getElementById('df-recuar-btn');if(_b){_b.classList.toggle('on',abrir);_b.textContent=abrir?'Recuar ▴':'Recuar ▾';}
   if(abrir)autosaveRecuarRender();
 }
 /* TODAS as copias de seguranca que a aplicacao ja tirava, num sitio so.
@@ -9054,6 +9099,9 @@ function recuarPontos(){
   um('sud_backup_pre_nuvem','Antes de trazer da nuvem');
   um('sud_backup_pre_zero','Antes de «Começar do zero»');
   varios('sud_pre_migracao','Antes de converter os Outros serviços');
+  /* B84: as cópias da B79 passam a poder repor-se. */
+  varios('sud_pre_fusao_inv','Antes da fusão do inventário');
+  varios('sud_pre_limpeza_demo','Antes da limpeza da demonstração do Equipamento');
   um('sud_backup_pre_recuar','Antes do último «Repor»');
   // do mais recente para o mais antigo; os que nao tem data ficam no fim
   pontos.sort(function(a,b){return (Date.parse(b.ts)||0)-(Date.parse(a.ts)||0);});
@@ -9063,26 +9111,22 @@ function autosaveRecuarRender(){
   var f=document.getElementById('snap-form');if(!f)return;
   var pts=recuarPontos();
   if(!pts.length){
-    f.innerHTML='<div style="font-size:12.5px;color:var(--ts);line-height:1.6;">Ainda não há cópias a que voltar.'
+    f.innerHTML='<div class="df-nota" style="margin:4px 0;">Ainda não há cópias a que voltar.'
       +' Guarda-se uma por hora enquanto a gravação automática estiver ligada, e uma antes de cada operação'
       +' que substitui os dados.</div>';
     return;
   }
-  f.innerHTML='<div style="font-size:12px;color:var(--td);line-height:1.6;margin-bottom:12px;max-width:660px;">'
-    +'Cópias que a aplicação tirou sozinha. Repor substitui <strong style="color:var(--tp);">tudo</strong> o que'
-    +' está agora pelo que estava nessa altura — e guarda antes uma cópia do estado actual, para poderes voltar atrás.'
-    +'</div>'
+  /* B84: uma tabela, dentro do cartão da Gravação automática. */
+  f.innerHTML='<table><thead><tr><th>Cópia</th><th>Quando</th><th>O que tem</th><th></th></tr></thead><tbody>'
     +pts.map(function(pt,i){
-      return '<div style="display:flex;align-items:center;gap:14px;padding:9px 0;'
-        +(i?'border-top:1px solid var(--border);':'')+'">'
-        +'<div style="flex:1;min-width:0;">'
-          +'<div style="font-size:13px;font-weight:700;color:var(--tp);">'+pt.titulo+'</div>'
-          +'<div style="font-size:11.5px;color:var(--td);font-family:var(--mono);margin-top:2px;">'
-            +(pt.ts?(snapQuando(pt.ts)+' · '):'')+snapResumo(pt.d)+'</div>'
-        +'</div>'
-        +'<button onclick="autosaveRecuar('+i+')" class="sbtn ghost">Repor</button>'
-      +'</div>';
-    }).join('');
+      return '<tr><td class="n">'+pt.titulo+'</td>'
+        +'<td class="m">'+(pt.ts?snapQuando(pt.ts):'—')+'</td>'
+        +'<td class="m">'+snapResumo(pt.d)+'</td>'
+        +'<td style="text-align:right;"><button onclick="autosaveRecuar('+i+')" class="df-pill">Repor</button></td></tr>';
+    }).join('')
+    +'</tbody></table>'
+    +'<div class="df-nota">Repor substitui <strong style="color:var(--tp);">tudo</strong> o que está agora pelo que estava nessa altura'
+    +' — e guarda antes uma cópia do estado actual, para poderes voltar atrás. Quando o browser fica sem espaço, saem primeiro as cópias mais antigas.</div>';
 }
 function autosaveRecuar(i){
   var pt=recuarPontos()[i];
@@ -9119,15 +9163,49 @@ function autosaveToggle(on){
   }
   autosaveUI();
 }
+/* B85: o estado da gravação na barra das abas. Lê o mesmo que o título das Definições. */
+function gvRender(){
+  var g=document.getElementById('gv-estado'); if(!g)return;
+  if((typeof _modoDiretor!=='undefined'&&_modoDiretor)||(typeof ehDiretor==='function'&&ehDiretor()&&typeof SUPA_TOKEN!=='undefined'&&SUPA_TOKEN)){g.style.display='none';return;}
+  var on=(typeof autosaveLigado==='function')&&autosaveLigado();
+  if(!on){g.className='gv off';g.innerHTML='<span class="gv-pt"></span><span>gravação automática <b>desligada</b></span>';g.style.display='';return;}
+  var t=null; try{t=localStorage.getItem('sud_autosave_ts');}catch(e){}
+  var d=t?new Date(t):null, quando='ainda não gravou';
+  if(d&&!isNaN(d)){var min=Math.round((Date.now()-d.getTime())/60000);
+    var p=function(n){return String(n).padStart(2,'0');};
+    quando=(min<1)?'agora mesmo':('às '+p(d.getHours())+':'+p(d.getMinutes()));}
+  var semSessao=(typeof SUPA_TOKEN==='undefined'||!SUPA_TOKEN);
+  var falhou=(typeof _syncFalhou!=='undefined'&&_syncFalhou), perdida=(typeof _nuvemPerdida!=='undefined'&&_nuvemPerdida);
+  var nuvem=semSessao?'sem sessão':falhou?'a falhar — a tentar de novo':perdida?'noutra janela':'ok';
+  g.className='gv'+((semSessao||falhou||perdida)?' mal':'');
+  g.innerHTML='<span class="gv-pt"></span><span>gravado <b>'+quando+'</b></span><span class="gv-sep">·</span>'
+    +'<span>nuvem <span class="gv-ok">'+nuvem+'</span></span>';
+  g.style.display='';
+}
 function autosaveUI(){
   var sw=document.getElementById('autosave-sw');
   if(sw){var on=autosaveLigado();sw.textContent=on?'Ligada':'Desligada';sw.classList.toggle('on',on);}
   var ts=document.getElementById('autosave-ts');
   // A caixa tem moldura propria, por isso desaparece quando nao ha texto —
   // senao ficava uma caixa verde vazia no fundo do painel. (2026-09-03)
-  if(ts){var t=localStorage.getItem('sud_autosave_ts');
-    var txt=(autosaveLigado()&&t)?('Última gravação automática: '+t.replace('T',' ').slice(0,16)):'';
+  /* B84: a hora em hora local (antes mostrava a de Greenwich) e o último envio à nuvem. */
+  var _hm=function(iso){var d=new Date(iso);if(isNaN(d))return '';var p=function(n){return String(n).padStart(2,'0');};
+    return p(d.getDate())+'/'+p(d.getMonth()+1)+' às '+p(d.getHours())+':'+p(d.getMinutes());};
+  var t=localStorage.getItem('sud_autosave_ts');
+  if(ts){
+    var txt=(autosaveLigado()&&t)?('última gravação: '+_hm(t)+(_nuvemEnvio?(' · último envio à nuvem: '+_hm(_nuvemEnvio).slice(-5)):'')):'';
     ts.textContent=txt; ts.style.display=txt?'':'none';}
+  try{gvRender();}catch(e){}
+  var dc=document.getElementById('def-conta');
+  if(dc){
+    var on=autosaveLigado(), h='gravação automática <b'+(on?'':' class="rd"')+'>'+(on?'ligada':'desligada')+'</b>';
+    if(on&&t){var min=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/60000));
+      h+=' · última <b class="c">'+(min<1?'agora mesmo':('há '+min+' min'))+'</b>';}
+    var semSessao=(typeof SUPA_TOKEN==='undefined'||!SUPA_TOKEN);
+    var falhou=(typeof _syncFalhou!=='undefined'&&_syncFalhou), perdida=(typeof _nuvemPerdida!=='undefined'&&_nuvemPerdida);
+    h+=' · nuvem '+(semSessao?'<b class="rd">sem sessão</b>':falhou?'<b class="rd">a falhar</b>':perdida?'<b class="c">noutra janela</b>':'<b>ok</b>');
+    dc.innerHTML=h;
+  }
 }
 
 // ===== NOTAS (post-its, guardadas em localStorage neste navegador) =====
@@ -14176,38 +14254,7 @@ function svgDonutThemed(data,opts,P){
    As duas contagens ganham nome proprio para nenhum calculo futuro voltar a
    confundi-las — foi essa confusao que fez desaparecer dois tercos do custo dos
    tecnicos de qualquer evento agregado. Quem contar tem de dizer o que conta. */
-/* ===== RELIGAR O MAPA DE TÉCNICOS AOS EVENTOS (2026-09-03) =====
-   O "Trazer eventos da nuvem" faz evs.length=0 e enche a lista com o que veio de
-   la. Se um evento foi criado noutro dispositivo, chega com OUTRO id — e as
-   linhas do mapa de tecnicos ficam a apontar para um id que ja nao existe.
-   Medido: o custo dos tecnicos desse evento caia de 175 EUR para ZERO, sem uma
-   palavra. Como o avsCompute passou a casar primeiro pelo evId, o estrago era
-   silencioso e sobrevivia a tudo.
-   Esta funcao volta a ligar cada linha ao evento pelo que nunca muda — o DIA e o
-   NOME. O que nao encontrar dono fica SOLTO (evId null) em vez de apontar para um
-   fantasma: solto, o avsCompute ainda o encontra pelo dia e pelo nome; a apontar
-   para um fantasma, desaparecia. */
-function religarEventos(){
-  if(typeof evs==='undefined'||typeof mapaRows==='undefined')return {religadas:0,soltas:0};
-  var norm=(typeof _mapNorm==='function')?_mapNorm:function(x){return (''+(x||'')).trim().toLowerCase();};
-  var vivos={}; evs.forEach(function(e){vivos[e.id]=e;});
-  var religadas=0,soltas=0;
-  mapaRows.forEach(function(r){
-    if(r.evId===null||r.evId===undefined||r.evId==='')return;   // ja estava solta
-    if(vivos[r.evId])return;                                     // o dono existe
-    var dono=evs.find(function(e){
-      var dias=(typeof evDias==='function')?evDias(e):[e.dataISO];
-      if(dias.indexOf(r.data)<0)return false;
-      if(norm(e.cliente)===norm(r.evento))return true;
-      // um evento agregado guarda o nome proprio de cada diaria
-      if(typeof diaNome==='function'&&norm(diaNome(e,r.data))===norm(r.evento))return true;
-      return false;
-    });
-    if(dono){r.evId=dono.id;religadas++;}
-    else {r.evId=null;soltas++;}
-  });
-  return {religadas:religadas,soltas:soltas};
-}
+/* B84: saiu o religarEventos — so servia o «trazer eventos da nuvem» (supaAutoLerEventos), que saiu. */
 /* Arrumado a 2026-09-14: filtrava os eventos de um ano pela data de
    inicio; so as duas contagens que sairam neste dia e chamavam. */
 /* Arrumado a 2026-09-14: contava os eventos de um ano inteiro; a app usa a versao que conta entre duas datas. */
