@@ -2702,6 +2702,29 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #page-plano .ps-h>div:first-child:hover{background:rgba(255,255,255,.035);}
 #page-plano .ps-h-corpo{padding:0 10px 10px 24px;}
 #page-plano .ps-h-corpo>div{border-top-color:rgba(255,255,255,.04)!important;}
+/* ===== B79 (2026-12-02, pedido do Mike) — Equipamento: tabelas como estão, botões novos =====
+   As tabelas ficam no grafismo de sempre (contorno, cabeçalho destacado). Mudam os
+   botões (como no RH e no Plano de semana) e entra a tabela «Fora de serviço».
+   Âmbito: #page-inventario. Nenhuma outra aba muda. */
+#page-inventario .eq-tit{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+#page-inventario .eq-conta{font-family:var(--mono);font-size:11.5px;color:var(--ts);}
+#page-inventario .eq-conta b{color:var(--cl);font-weight:700;}
+#page-inventario .eq-conta b.rd{color:var(--rdf);}
+#page-inventario .eq-seg{display:inline-flex;background:rgba(255,255,255,.035);border-radius:10px;padding:4px;gap:2px;}
+#page-inventario .eq-seg button{border:none;background:none;color:var(--ts);font:600 12px var(--font);padding:5px 11px;border-radius:7px;cursor:pointer;}
+#page-inventario .eq-seg button:hover{color:var(--tp);}
+#page-inventario .eq-seg button.on{background:rgba(91,163,217,.18);color:var(--tp);}
+#page-inventario .eq-pill{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;}
+#page-inventario .eq-pill:hover{color:var(--tp);background:rgba(255,255,255,.06);}
+#page-inventario .eq-novo{border:none;border-radius:10px;padding:8px 14px;background:rgba(82,196,122,.13);color:var(--gnf);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-inventario .eq-novo:hover{background:rgba(82,196,122,.2);}
+#page-inventario .ba-fora{background:rgba(217,96,96,.15);color:var(--rdf);}
+#page-inventario .card.eq-fora{border-color:rgba(217,96,96,.45);}
+#page-inventario .eq-prazo{display:inline-block;margin-left:8px;font:700 9.5px var(--mono);border-radius:9px;padding:2px 8px;color:var(--rdf);background:rgba(217,96,96,.13);white-space:nowrap;}
+#page-inventario td.eq-atr{color:var(--rdf)!important;}
+#page-inventario .eq-sub{display:block;font-weight:400;font-size:11px;color:var(--ts);margin-top:2px;}
+#page-inventario #tab-manext tbody tr,#page-inventario #tab-inv tbody tr,#page-inventario #tab-hist tbody tr{cursor:pointer;}
+#page-inventario #hist-tipo,#page-inventario #hist-area,#page-inventario #hist-ano{border:none!important;border-radius:20px!important;background:rgba(255,255,255,.035)!important;color:var(--ts)!important;padding:7px 12px!important;}
 </style>
 </head>
 <body>
@@ -2791,8 +2814,6 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   </div>
   <div class="subnav" id="sn-inventario" style="display:none;">
     <div class="snb on" onclick="ivGt('eq',this,'sn-inventario')">Inventário <span class="snb-cnt" id="cnt-eq">0</span></div>
-    <div class="snb" onclick="ivGt('av',this,'sn-inventario')">Avarias <span class="snb-cnt" id="cnt-av">0</span></div>
-    <div class="snb" onclick="ivGt('man',this,'sn-inventario')">Manutenção SUD <span class="snb-cnt" id="cnt-man">0</span></div>
     <div class="snb" onclick="ivGt('manext',this,'sn-inventario')">Manutenção Externa <span class="snb-cnt" id="cnt-manext">0</span></div>
     <div class="snb" onclick="ivGt('inv',this,'sn-inventario')">Investimentos <span class="snb-cnt" id="cnt-inv">0</span></div>
     <div class="snb" onclick="ivGt('hist',this,'sn-inventario')">Histórico <span class="snb-cnt" id="cnt-hist">0</span></div>
@@ -3521,50 +3542,34 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <!-- EQUIPAMENTO -->
     <div class="tab on" id="tab-eq">
       <div class="sh">
-        <div class="st">Equipamento</div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <select id="eq-filtro" onchange="rEq()" style="padding:6px 12px;background:var(--navy3);border:2px solid var(--bl);border-radius:6px;color:var(--tp);font-size:12px;font-weight:600;outline:none;font-family:var(--font);">
+        <div class="eq-tit"><div class="st">Equipamento</div><span class="eq-conta" id="eq-conta"></span></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="eq-seg" id="eq-seg"></div>
+          <!-- B79: o filtro de área passou a botões (#eq-seg); este seletor fica, escondido,
+               porque a exportação (_invLinhas) e a ficha (ivSF) lêem-no. -->
+          <select id="eq-filtro" onchange="rEq()" style="display:none;">
             <option value="">Todas as áreas</option>
             <option value="Luz">Luz</option>
             <option value="Audio">Áudio</option>
             <option value="Video">Vídeo</option>
             <option value="Diversos">Diversos</option>
           </select>
-          <button class="btn-ic" title="Exportar inventário em Excel" onclick="exportInventarioXLSX()">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          </button>
-          <button class="btn-ic" title="Exportar inventário em PDF" onclick="exportInventarioPDF()">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </button>
-          <button class="btn-ic" title="Novo equipamento" onclick="ivNovoEq()" style="width:30px;height:30px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+          <button class="eq-pill" title="Exportar inventário em Excel" onclick="exportInventarioXLSX()">Excel</button>
+          <button class="eq-pill" title="Exportar inventário em PDF" onclick="exportInventarioPDF()">PDF</button>
+          <button class="eq-novo" title="Novo artigo" onclick="ivNovoEq()">+ Novo artigo</button>
         </div>
       </div>
       <div id="eq-body"></div>
     </div>
 
-    <!-- AVARIAS -->
-    <div class="tab" id="tab-av">
-      <div class="sh">
-        <div class="st">Avarias</div>
-        <select id="av-ano" onchange="rAv()" style="padding:6px 12px;background:var(--navy3);border:2px solid var(--bl);border-radius:6px;color:var(--tp);font-size:12px;font-weight:600;outline:none;font-family:var(--font);min-width:90px;"></select>
-      </div>
-      <div id="av-body"></div>
-    </div>
-
-    <!-- MANUTENÇÃO -->
-    <div class="tab" id="tab-man">
-      <div class="sh">
-        <div class="st">Manutenção SUD</div>
-        <select id="man-ano" onchange="rMan()" style="padding:6px 12px;background:var(--navy3);border:2px solid var(--bl);border-radius:6px;color:var(--tp);font-size:12px;font-weight:600;outline:none;font-family:var(--font);min-width:90px;"></select>
-      </div>
-      <div id="man-body"></div>
-    </div>
+    <!-- B79: as sub-abas Avarias e Manutenção SUD saíram. Os artigos fora de serviço
+         aparecem no topo do Inventário; o processo edita-se na ficha do artigo. -->
 
     <!-- MANUTENÇÃO EXTERNA -->
     <div class="tab" id="tab-manext">
       <div class="sh">
-        <div class="st">Manutenção Externa</div>
-        <button class="btn-ic" title="Novo serviço externo" onclick="meNovo()" style="width:30px;height:30px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+        <div class="eq-tit"><div class="st">Manutenção Externa</div><span class="eq-conta" id="me-conta"></span></div>
+        <button class="eq-novo" title="Novo serviço externo" onclick="meNovo()">+ Novo serviço externo</button>
       </div>
       <div id="manext-body"></div>
     </div>
@@ -3572,8 +3577,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <!-- INVESTIMENTOS -->
     <div class="tab" id="tab-inv">
       <div class="sh">
-        <div class="st">Investimentos</div>
-        <button class="btn-ic" title="Novo investimento" onclick="invNovo()" style="width:30px;height:30px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+        <div class="eq-tit"><div class="st">Investimentos</div><span class="eq-conta" id="inv-conta"></span></div>
+        <button class="eq-novo" title="Novo investimento" onclick="invNovo()">+ Novo investimento</button>
       </div>
       <div id="inv-body"></div>
     </div>
@@ -3581,7 +3586,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <!-- HISTÓRICO -->
     <div class="tab" id="tab-hist">
       <div class="sh">
-        <div class="st">Histórico</div>
+        <div class="eq-tit"><div class="st">Histórico</div><span class="eq-conta" id="hist-conta"></span></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <select id="hist-tipo" onchange="rHist()" style="padding:6px 12px;background:var(--navy3);border:2px solid var(--bl);border-radius:6px;color:var(--tp);font-size:12px;font-weight:600;outline:none;font-family:var(--font);">
           <option value="">Avarias e manutenções</option>
@@ -8979,6 +8984,12 @@ function backupAplicar(d){
     if(_nf&&typeof showToast==='function')
       showToast(_nf+(_nf===1?' artigo veio':' artigos vieram')+' da lista de equipamento antiga.','ok');
   }catch(e){console.error('invFundir:',e);}
+  /* B79 — depois da fusão: tira os registos de demonstração do Equipamento. */
+  try{
+    var _nl=(typeof eqLimparDemo==='function')?eqLimparDemo():0;
+    if(_nl&&typeof showToast==='function')
+      showToast('Equipamento: saíram '+_nl+(_nl===1?' registo':' registos')+' de demonstração.','ok');
+  }catch(e){console.error('eqLimparDemo:',e);}
   if(d.mapaRows)arr(mapaRows,d.mapaRows);
   if(d.mapaRemovidos)arr(mapaRemovidos,d.mapaRemovidos);
   if(d.manI){arr(manI,d.manI);manILimparTiposOrfaos();}
@@ -10572,14 +10583,10 @@ const AREAS=['Luz','Audio','Video','Diversos'];
 const AREA_LBL={Luz:'Luz',Audio:'Áudio',Video:'Vídeo',Diversos:'Diversos'};
 const AREA_CLS={Luz:'ba-luz',Audio:'ba-audio',Video:'ba-video',Diversos:'ba-div'};
 function areaBadge(a){return `<span class="ba ${AREA_CLS[a]||'ba-div'}">${AREA_LBL[a]||a}</span>`;}
-function ebAv(e){const m={['Em análise']:'eb-an',['Em reparação']:'eb-rep',['Reparado']:'eb-ok'};return `<span class="eb ${m[e]||'eb-an'}">${e}</span>`;}
-function ebMan(e){const m={['Agendado']:'eb-ag',['Em curso']:'eb-cur',['Concluído']:'eb-con'};return `<span class="eb ${m[e]||'eb-ag'}">${e}</span>`;}
 function statusCls(s){return s==='Operacional'?'st-op':s==='Avariado'?'st-av':'st-mn';}
 
 function updateCounts(){
   document.getElementById('cnt-eq').textContent=ivEQ.length;
-  document.getElementById('cnt-av').textContent=ivEQ.filter(x=>x.status==='Avariado').length;
-  document.getElementById('cnt-man').textContent=ivEQ.filter(x=>x.status==='Manutenção').length;
   document.getElementById('cnt-hist').textContent=DB_HIST.length;
 }
 
@@ -10981,6 +10988,56 @@ function invFundir(){
   Object.keys(DB_INV).forEach(function(k){DB_INV[k]=[];});
   return trazidos;
 }
+/* ===== B79 — LIMPEZA DOS DADOS DE DEMONSTRAÇÃO (2026-12-02, decisão do Mike) =====
+   Os artigos inventados saíram do código a 2026-09-13 (regra M), mas ficaram nos dados
+   guardados: 14 artigos, 3 processos no Histórico (dois de teste) e uma avaria órfã.
+   Tira-se só o que tem a assinatura exata deles — número, área E nome. O nome vai
+   como impressão digital, não por extenso, para os nomes inventados não voltarem ao
+   código. Um artigo novo com o mesmo nome tem outro número e não é tocado.
+   Também saem os processos (DB_AV/DB_MAN) cujo artigo já não existe.
+   Corre sempre que os dados se carregam; depois da primeira vez não encontra nada. */
+var EQ_DEMO={
+  iv:{500:'Audio|8efwo8',501:'Video|luduuo',502:'Luz|13nzya5',503:'Luz|1nvk3hu',504:'Audio|11houjk',
+      505:'Diversos|e6jk4o',4440:'Luz|1uex5bs',4441:'Luz|jnffqm',4442:'Luz|16u2wjv',4443:'Audio|1t9jsxe',
+      4444:'Audio|x71qdz',4445:'Audio|191invp',4446:'Video|srgw90',4447:'Video|upnfbf'},
+  hist:{603:'Audio|8efwo8',3408:'Diversos|e6jk4o',4453:'Luz|jnffqm'}
+};
+function eqImpressao(s){
+  s=String(s===null||s===undefined?'':s).trim().toLowerCase();
+  var x=5381;
+  for(var i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>>>0;
+  return x.toString(36);
+}
+function eqLimparDemo(){
+  function bate(tab,x){
+    if(!x||typeof x!=='object')return false;
+    var a=tab[x.id];
+    return !!a&&a===(x.area+'|'+eqImpressao(x.nome));
+  }
+  var vivos={};
+  ivEQ.forEach(function(x){if(x&&!bate(EQ_DEMO.iv,x))vivos[String(x.id)]=1;});
+  var nIv=ivEQ.filter(function(x){return bate(EQ_DEMO.iv,x);}).length;
+  var nH=DB_HIST.filter(function(x){return bate(EQ_DEMO.hist,x);}).length;
+  var orfAv=Object.keys(DB_AV).filter(function(k){return !vivos[k];});
+  var orfMan=Object.keys(DB_MAN).filter(function(k){return !vivos[k];});
+  var total=nIv+nH+orfAv.length+orfMan.length;
+  if(!total)return 0;
+  /* Uma cópia antes de mexer, como na fusão do inventário. */
+  try{
+    if(typeof backupColeta==='function'){
+      var snaps=[];
+      try{snaps=JSON.parse(localStorage.getItem('sud_pre_limpeza_demo')||'[]');}catch(e){}
+      snaps.unshift({ts:new Date().toISOString(),motivo:'Limpeza da demonstração do Equipamento',
+                     d:JSON.stringify(backupColeta())});
+      guardarLocal('sud_pre_limpeza_demo',JSON.stringify(snaps.slice(0,3)));
+    }
+  }catch(e){console.warn('limpeza da demonstração — não foi possível guardar antes:',e);}
+  for(var i=ivEQ.length-1;i>=0;i--)if(bate(EQ_DEMO.iv,ivEQ[i]))ivEQ.splice(i,1);
+  for(var j=DB_HIST.length-1;j>=0;j--)if(bate(EQ_DEMO.hist,DB_HIST[j]))DB_HIST.splice(j,1);
+  orfAv.forEach(function(k){delete DB_AV[k];});
+  orfMan.forEach(function(k){delete DB_MAN[k];});
+  return total;
+}
 /* ARQUIVAR UM PROCESSO NO HISTORICO. (revisto a 2026-09-13)
    Duas mudancas:
    1) Guarda o `eqId` — o numero da ficha do artigo. Ate aqui guardava so o nome
@@ -11018,30 +11075,45 @@ const MANEXT_EST=['Adjudicado','Em curso','Concluído'];
 const MANEXT_EST_C={'Adjudicado':'var(--amf)','Em curso':'var(--blf)','Concluído':'var(--gnf)'};
 let meSel=null;
 
+/* B79 — o prazo passou e o serviço ainda não está concluído. */
+function mePrazoPassou(m,hoje){
+  return !!(m&&m.fim&&m.estado!=='Concluído'&&m.fim<(hoje||localDate(new Date())));
+}
+/* B79 — de cartões a tabela, no grafismo das tabelas do Inventário. */
 function meRender(){
   var body=document.getElementById('manext-body');
   var cnt=document.getElementById('cnt-manext');
   if(cnt)cnt.textContent=DB_MANEXT.length;
+  var ct=document.getElementById('me-conta');
+  if(ct){
+    var _tot=DB_MANEXT.reduce(function(s,m){return s+(+m.custo||0);},0);
+    ct.innerHTML=DB_MANEXT.length?'<b>'+DB_MANEXT.length+'</b> '+(DB_MANEXT.length===1?'serviço':'serviços')+' · <b>'+fmtEur(_tot)+'</b>':'';
+  }
   if(!body)return;
   if(!DB_MANEXT.length){
-    body.innerHTML='<div class="empty"><div class="empty-icon">🔧</div><div class="empty-title">Sem serviços externos</div><div class="empty-sub">Clica em "+ Novo serviço" para adicionar.</div></div>';
+    body.innerHTML='<div class="empty"><div class="empty-icon">🔧</div><div class="empty-title">Sem serviços externos</div><div class="empty-sub">Clica em "+ Novo serviço externo" para adicionar.</div></div>';
     return;
   }
-  body.innerHTML=DB_MANEXT.map(function(m){
-    var ini=m.inicio?m.inicio.split('-').reverse().join('/'):'—';
-    var fim=m.fim?m.fim.split('-').reverse().join('/'):'(em aberto)';
-    var ec=MANEXT_EST_C[m.estado]||'var(--ts)';
-    return '<div class="me-card" onclick="meAbrir('+m.id+')" style="cursor:pointer;background:var(--navy2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;transition:border-color .15s;">'
-      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">'
-      +'<div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--cl);margin-bottom:4px;">'+m.servico+'</div>'
-      +'<div style="font-size:12px;color:var(--ts);">'+m.empresa+'</div></div>'
-      +'<span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);padding:4px 10px;border-radius:20px;background:rgba(184,115,85,.14);color:'+ec+';white-space:nowrap;">'+m.estado+'</span>'
-      +'</div>'
-      +'<div style="display:flex;gap:24px;margin-top:12px;font-family:var(--mono);font-size:12px;">'
-      +'<div><span style="color:var(--td);font-size:9px;text-transform:uppercase;letter-spacing:.1em;">Prazo</span><br><span style="color:var(--ts);">'+ini+'</span> <span style="color:var(--cl);">→</span> <span style="color:var(--tp);">'+fim+'</span></div>'
-      +(m.custo?'<div><span style="color:var(--td);font-size:9px;text-transform:uppercase;letter-spacing:.1em;">Custo</span><br><span style="color:var(--cl);font-weight:700;">'+fmtEur(m.custo)+'</span></div>':'')
-      +'</div></div>';
-  }).join('');
+  var hoje=localDate(new Date());
+  var mono='font-family:var(--mono);font-size:11px;';
+  body.innerHTML='<div class="card" style="padding:0;overflow-x:auto;"><table><thead><tr>'
+    +'<th>Serviço</th><th>Empresa</th><th>Início</th><th>Fim</th><th>Estado</th><th style="text-align:right;">Custo</th>'
+    +'</tr></thead><tbody>'
+    +DB_MANEXT.map(function(m){
+      var ini=m.inicio?m.inicio.split('-').reverse().join('/'):'—';
+      var fim=m.fim?m.fim.split('-').reverse().join('/'):'(em aberto)';
+      var ec=MANEXT_EST_C[m.estado]||'var(--ts)';
+      var atr=mePrazoPassou(m,hoje);
+      return '<tr onclick="meAbrir('+m.id+')">'
+        +'<td style="font-weight:600;color:var(--tp);">'+psEsc(m.servico)+(m.obs?'<span class="eq-sub">'+psEsc(m.obs)+'</span>':'')+'</td>'
+        +'<td style="color:var(--ts);">'+psEsc(m.empresa)+'</td>'
+        +'<td style="'+mono+'color:var(--ts);">'+ini+'</td>'
+        +'<td class="'+(atr?'eq-atr':'')+'" style="'+mono+'color:var(--ts);white-space:nowrap;">'+fim+(atr?'<span class="eq-prazo">prazo ultrapassado</span>':'')+'</td>'
+        +'<td><span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);padding:3px 9px;border-radius:20px;background:rgba(184,115,85,.14);color:'+ec+';white-space:nowrap;">'+psEsc(m.estado)+'</span></td>'
+        +'<td style="text-align:right;font-family:var(--mono);font-weight:700;color:var(--cl);white-space:nowrap;">'+(m.custo?fmtEur(m.custo):'—')+'</td>'
+        +'</tr>';
+    }).join('')
+    +'</tbody></table></div>';
 }
 function meNovo(){
   meSel=null;
@@ -11094,26 +11166,30 @@ function meDel(){
 
 let DB_INVEST=[];
 let invSel=null;
+/* B79 — de cartões a tabela. Só registo: sem total nem estado (decisão do Mike). */
 function invRender(){
   var body=document.getElementById('inv-body');
   var cnt=document.getElementById('cnt-inv');
   if(cnt)cnt.textContent=DB_INVEST.length;
+  var ct=document.getElementById('inv-conta');
+  if(ct)ct.innerHTML=DB_INVEST.length?'<b>'+DB_INVEST.length+'</b> '+(DB_INVEST.length===1?'registo':'registos'):'';
   if(!body)return;
   if(!DB_INVEST.length){
-    body.innerHTML='<div class="empty"><div class="empty-icon">\u{1F6D2}</div><div class="empty-title">Sem artigos registados</div><div class="empty-sub">Clica em "+ Novo artigo" para adicionar material a comprar.</div></div>';
+    body.innerHTML='<div class="empty"><div class="empty-icon">\u{1F6D2}</div><div class="empty-title">Sem artigos registados</div><div class="empty-sub">Clica em "+ Novo investimento" para adicionar material a comprar.</div></div>';
     return;
   }
-  body.innerHTML=DB_INVEST.map(function(m){
-    return '<div class="me-card" onclick="invAbrir('+m.id+')" style="cursor:pointer;background:var(--navy2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;transition:border-color .15s;">'
-      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">'
-      +'<div style="flex:1;"><div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:4px;">'+psEsc(m.artigo)+'</div>'
-      +(m.ref?'<div style="font-size:12px;color:var(--ts);font-family:var(--mono);">'+psEsc(m.ref)+'</div>':'')+'</div>'
-      +(m.preco?'<span style="font-size:15px;font-weight:700;color:var(--cl);font-family:var(--mono);white-space:nowrap;">'+fmtEur(m.preco)+'</span>':'')
-      +'</div>'
-      +(m.link?'<div style="margin-top:10px;"><a href="'+psEsc(m.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="font-size:11px;color:var(--blf);font-family:var(--mono);text-decoration:none;">\u{1F517} Ver artigo no site</a></div>':'')
-      +(m.obs?'<div style="margin-top:8px;font-size:12px;color:var(--ts);line-height:1.5;white-space:pre-wrap;">'+psEsc(m.obs)+'</div>':'')
-      +'</div>';
-  }).join('');
+  body.innerHTML='<div class="card" style="padding:0;overflow-x:auto;"><table><thead><tr>'
+    +'<th>Artigo</th><th>Referência</th><th>Observações</th><th>Link</th>'
+    +'</tr></thead><tbody>'
+    +DB_INVEST.map(function(m){
+      return '<tr onclick="invAbrir('+m.id+')">'
+        +'<td style="font-weight:600;color:var(--tp);">'+psEsc(m.artigo)+'</td>'
+        +'<td style="font-family:var(--mono);font-size:11px;color:var(--ts);">'+(m.ref?psEsc(m.ref):'—')+'</td>'
+        +'<td style="color:var(--ts);white-space:pre-wrap;">'+(m.obs?psEsc(m.obs):'—')+'</td>'
+        +'<td>'+(m.link?'<a href="'+psEsc(m.link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation();" style="font-size:11px;color:var(--blf);font-family:var(--mono);text-decoration:none;white-space:nowrap;">↗ Ver no site</a>':'—')+'</td>'
+        +'</tr>';
+    }).join('')
+    +'</tbody></table></div>';
 }
 function invNovo(){
   invSel=null;
@@ -11160,26 +11236,76 @@ function invDel(){
   });
 }
 
-function ivRAll(){updateCounts();rEq();rAv();rMan();rHist();meRender();invRender();}
+function ivRAll(){updateCounts();rEq();rHist();meRender();invRender();}
 
+/* B79 — o filtro de área em botões. O seletor #eq-filtro fica (escondido) como a
+   fonte do filtro: a exportação e a ficha já o lêem. */
+function eqFiltrar(a){
+  var f=document.getElementById('eq-filtro');
+  if(f)f.value=a||'';
+  rEq();
+}
+/* B79 — Inventário: no topo, a tabela «Fora de serviço» (o que antes eram as
+   sub-abas Avarias e Manutenção SUD); por baixo, uma tabela por área, como sempre.
+   «Fora de serviço» não é uma lista guardada: calcula-se do estado de cada artigo
+   (regra O). Só aparece em «Todas»; com uma área escolhida, o artigo avariado
+   continua na tabela da área, a vermelho. */
 function rEq(){
   const filtro=document.getElementById('eq-filtro')?.value||'';
   const items=filtro?ivEQ.filter(x=>x.area===filtro):ivEQ;
   const body=document.getElementById('eq-body');if(!body)return;
-  if(!items.length){body.innerHTML=`<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">Sem equipamento registado</div><div class="empty-sub">Clica em "+ Novo equipamento" para adicionar.</div></div>`;return;}
+  const fora=ivEQ.filter(x=>x.status==='Avariado'||x.status==='Manutenção');
+  const uni=l=>l.reduce((s,x)=>s+(parseInt(x.qty,10)||0),0);
+  const un=uni(ivEQ);
+  const ct=document.getElementById('eq-conta');
+  if(ct)ct.innerHTML=ivEQ.length
+    ?`<b>${ivEQ.length}</b> ${ivEQ.length===1?'artigo':'artigos'} · <b>${un}</b> ${un===1?'unidade':'unidades'}${fora.length?` · <b class="rd">${fora.length}</b> fora de serviço`:''}`
+    :'';
+  const sg=document.getElementById('eq-seg');
+  if(sg)sg.innerHTML=[''].concat(AREAS).map(a=>`<button class="${a===filtro?'on':''}" onclick="eqFiltrar('${a}')">${a?(AREA_LBL[a]||a):'Todas'}</button>`).join('');
+  if(!items.length){body.innerHTML=`<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">Sem equipamento registado</div><div class="empty-sub">Clica em "+ Novo artigo" para adicionar.</div></div>`;return;}
+  const linhaHdr=`<div style="flex:1;height:1px;background:var(--border);"></div>`;
+  let html='';
+  if(!filtro&&fora.length){
+    html+=`<div class="area-sec eq-fora-sec">
+      <div class="area-hdr">
+        <span class="ba ba-fora">Fora de serviço</span>
+        <span style="font-size:11px;color:var(--td);font-family:var(--mono);">${fora.length} artigo${fora.length!==1?'s':''}</span>
+        ${linhaHdr}
+      </div>
+      <div class="card eq-fora" style="padding:0;overflow-x:auto;">
+        <table><thead><tr>
+          <th>Referência</th><th>Nome</th><th>Área</th><th>Processo</th><th>Desde</th><th>Estado</th>
+        </tr></thead>
+        <tbody>${fora.map(eq=>{
+          const p=(eq.status==='Avariado'?DB_AV:DB_MAN)[eq.id]||null;
+          return `
+          <tr onclick="abrirFicha(${eq.id})">
+            <td style="font-family:var(--mono);font-size:11px;color:var(--ts);">${eq.ref||'—'}</td>
+            <td style="font-weight:600;">${eq.nome}</td>
+            <td>${areaBadge(eq.area)}</td>
+            <td style="color:var(--ts);">${p&&p.estado?p.estado:'<span style="color:var(--td);">sem registo</span>'}</td>
+            <td style="font-family:var(--mono);font-size:11px;color:var(--ts);">${p&&p.data?fmtDate(p.data):'—'}</td>
+            <td><span class="${statusCls(eq.status)}">● ${eq.status}</span></td>
+          </tr>`;}).join('')}
+        </tbody></table>
+      </div>
+    </div>`;
+  }
   const areas=filtro?[filtro]:AREAS.filter(a=>items.some(x=>x.area===a));
-  body.innerHTML=areas.map(area=>{
+  html+=areas.map(area=>{
     const aItems=items.filter(x=>x.area===area);if(!aItems.length)return '';
+    const u=uni(aItems);
     return `<div class="area-sec">
       <div class="area-hdr">
         ${areaBadge(area)}
-        <span style="font-size:11px;color:var(--td);font-family:var(--mono);">${aItems.length} artigo${aItems.length!==1?'s':''}</span>
-        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="font-size:11px;color:var(--td);font-family:var(--mono);">${aItems.length} artigo${aItems.length!==1?'s':''} · ${u} ${u===1?'unidade':'unidades'}</span>
+        ${linhaHdr}
       </div>
       <div class="card" style="padding:0;overflow-x:auto;">
-        <table><thead><tr>
-          <th>Referência</th><th>Nome</th><th>Marca / Modelo</th>
-          <th style="text-align:center;">Qtd</th><th>Estado</th>
+        <table style="table-layout:fixed;"><thead><tr>
+          <th style="width:140px;">Referência</th><th style="width:34%;">Nome</th><th>Marca / Modelo</th>
+          <th style="text-align:center;width:70px;">Qtd</th><th style="width:150px;">Estado</th>
         </tr></thead>
         <tbody>${aItems.map(eq=>`
           <tr onclick="abrirFicha(${eq.id})">
@@ -11193,54 +11319,7 @@ function rEq(){
       </div>
     </div>`;
   }).join('');
-}
-
-function rAv(){
-  const items=ivEQ.filter(x=>x.status==='Avariado');
-  const body=document.getElementById('av-body');if(!body)return;
-  if(!items.length){body.innerHTML=`<div class="empty"><div class="empty-icon" style="color:var(--gnf);">✓</div><div class="empty-title" style="color:var(--gnf);">Sem avarias registadas</div><div class="empty-sub">Todos os equipamentos estão operacionais ou em manutenção.</div></div>`;return;}
-  body.innerHTML=items.map(eq=>{
-    const av=DB_AV[eq.id]||{};
-    return `<div class="av-card" onclick="abrirFicha(${eq.id})">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-        <div style="flex:1;">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            ${areaBadge(eq.area)}
-            ${av.estado?ebAv(av.estado):'<span class="eb eb-an">Sem registo</span>'}
-          </div>
-          <div style="font-size:15px;font-weight:700;">${eq.nome}</div>
-          <div style="font-size:11px;color:var(--td);font-family:var(--mono);margin-top:2px;">${eq.ref||'—'}${eq.marca?' · '+eq.marca:''}${eq.modelo?' '+eq.modelo:''}</div>
-          ${av.diag?`<div style="font-size:12px;color:var(--ts);margin-top:8px;"><span style="color:var(--td);">Diagnóstico: </span>${av.diag}</div>`:''}
-          ${av.data?`<div style="font-size:11px;color:var(--td);margin-top:4px;font-family:var(--mono);">Entrada: ${fmtDate(av.data)}${av.forn?' · '+av.forn:''}</div>`:''}
-        </div>
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:var(--td);flex-shrink:0;margin-top:4px;"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function rMan(){
-  const items=ivEQ.filter(x=>x.status==='Manutenção');
-  const body=document.getElementById('man-body');if(!body)return;
-  if(!items.length){body.innerHTML=`<div class="empty"><div class="empty-icon">🔧</div><div class="empty-title">Sem equipamento em manutenção</div><div class="empty-sub">Marca o estado de um artigo como "Manutenção" para aparecer aqui.</div></div>`;return;}
-  body.innerHTML=items.map(eq=>{
-    const mn=DB_MAN[eq.id]||{};
-    return `<div class="av-card" onclick="abrirFicha(${eq.id})">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
-        <div style="flex:1;">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            ${areaBadge(eq.area)}
-            ${mn.estado?ebMan(mn.estado):'<span class="eb eb-ag">Sem registo</span>'}
-          </div>
-          <div style="font-size:15px;font-weight:700;">${eq.nome}</div>
-          <div style="font-size:11px;color:var(--td);font-family:var(--mono);margin-top:2px;">${eq.ref||'—'}${eq.marca?' · '+eq.marca:''}${eq.modelo?' '+eq.modelo:''}</div>
-          ${mn.desc?`<div style="font-size:12px;color:var(--ts);margin-top:8px;"><span style="color:var(--td);">Trabalho: </span>${mn.desc}</div>`:''}
-          ${mn.data?`<div style="font-size:11px;color:var(--td);margin-top:4px;font-family:var(--mono);">Entrada: ${fmtDate(mn.data)}${mn.forn?' · '+mn.forn:''}</div>`:''}
-        </div>
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:var(--td);flex-shrink:0;margin-top:4px;"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-    </div>`;
-  }).join('');
+  body.innerHTML=html;
 }
 
 
@@ -11309,35 +11388,32 @@ function histFiltrados(){
 }
 function rHist(){
   const el=document.getElementById('hist-body');if(!el)return;
-  if(!DB_HIST.length){el.innerHTML=`<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Sem histórico</div><div class="empty-sub">O histórico é preenchido automaticamente quando um artigo volta a Operacional.</div></div>`;return;}
+  const ct=document.getElementById('hist-conta');
+  if(!DB_HIST.length){if(ct)ct.innerHTML='';el.innerHTML=`<div class="empty"><div class="empty-icon">📋</div><div class="empty-title">Sem histórico</div><div class="empty-sub">O histórico é preenchido automaticamente quando um artigo volta a Operacional.</div></div>`;return;}
   const vistos=histFiltrados();
+  /* B79 — o título conta o que está à vista (com os filtros) e soma o custo. */
+  if(ct){const _t=vistos.reduce((s,h)=>s+(+h.custo||0),0);ct.innerHTML=vistos.length?`<b>${vistos.length}</b> ${vistos.length===1?'processo':'processos'} · <b>${fmtEur(_t)}</b>`:'';}
   if(!vistos.length){
     el.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">Nada com estes filtros</div><div class="empty-sub">Há ${DB_HIST.length} ${DB_HIST.length===1?'processo arquivado':'processos arquivados'}, nenhum com o que está escolhido aqui em cima.</div></div>`;
     return;
   }
   const sorted=[...vistos].reverse();
-  el.innerHTML=`<div class="card">${sorted.map((h,i)=>`
-    <div class="hist-entry" onclick="abrirHist(${h.id})" style="cursor:pointer;">
-      <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:14px;">
-        <div class="hist-dot" style="background:${h.tipo==='Avaria'?'var(--gnf)':'var(--amf)'};"></div>
-        ${i<sorted.length-1?'<div class="hist-line-v"></div>':''}
-      </div>
-      <div style="flex:1;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
-          <span style="font-size:13px;font-weight:700;">${h.nome}</span>
-          ${areaBadge(h.area)}
-          <span class="eb ${h.tipo==='Avaria'?'eb-ok':'eb-con'}">${h.tipo}</span>
-          ${h.ref?`<span style="font-size:10px;color:var(--td);font-family:var(--mono);">${h.ref}</span>`:''}
-        </div>
-        <div style="font-size:12px;color:var(--ts);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:4px;">
-          <span>Entrada: <b style="color:var(--tp);">${fmtDate(h.dataEntrada)}</b></span>
-          <span>Saída: <b style="color:var(--tp);">${fmtDate(h.dataSaida)}</b></span>
-          ${h.forn?`<span>Técnico: <b style="color:var(--tp);">${h.forn}</b></span>`:''}
-          ${h.custo?`<span>Custo: <b style="color:var(--cl);font-family:var(--mono);">${fmtEur(h.custo)}</b></span>`:''}
-        </div>
-        ${h.desc?`<div style="font-size:12px;color:var(--td);">${h.tipo==='Avaria'?'Diagnóstico':'Trabalho'}: <span style="color:var(--ts);">${h.desc}</span></div>`:''}
-      </div>
-    </div>`).join('')}</div>`;
+  /* B79 — de linha do tempo a tabela, no grafismo das tabelas do Inventário. */
+  const mono='font-family:var(--mono);font-size:11px;color:var(--ts);white-space:nowrap;';
+  el.innerHTML=`<div class="card" style="padding:0;overflow-x:auto;"><table><thead><tr>
+      <th>Artigo</th><th>Área</th><th>Tipo</th><th>Entrada</th><th>Saída</th><th>Diagnóstico / trabalho</th><th>Técnico</th><th style="text-align:right;">Custo</th>
+    </tr></thead><tbody>${sorted.map(h=>`
+    <tr onclick="abrirHist(${h.id})">
+      <td style="font-weight:600;color:var(--tp);">${h.nome}${h.ref?`<span class="eq-sub" style="font-family:var(--mono);">${h.ref}</span>`:''}</td>
+      <td>${areaBadge(h.area)}</td>
+      <td><span class="eb ${h.tipo==='Avaria'?'eb-ok':'eb-con'}">${h.tipo}</span></td>
+      <td style="${mono}">${fmtDate(h.dataEntrada)}</td>
+      <td style="${mono}">${fmtDate(h.dataSaida)}</td>
+      <td style="color:var(--ts);">${h.desc||'—'}</td>
+      <td style="color:var(--ts);">${h.forn||'—'}</td>
+      <td style="text-align:right;font-family:var(--mono);font-weight:700;color:var(--cl);white-space:nowrap;">${h.custo?fmtEur(h.custo):'—'}</td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
 }
 
 /* ===== DADOS DE EXEMPLO — SAIRAM A 2026-09-13 =====
@@ -17754,10 +17830,17 @@ function exportRelatorioPDF(ano){
   var sublocTotal=FC.custoSUD;
 
   // ---- manutenção / avarias ----
-  var avariasArea={};(DB_HIST||[]).forEach(function(hh){if(hh.area)avariasArea[hh.area]=(avariasArea[hh.area]||0)+1;});
+  /* B79 — só os processos do ano do relatório. Somava todos os anos: um custo de
+     2025 aparecia no relatório de 2026. O Histórico conta pela data de saída (é
+     quando o processo fechou); a Manutenção Externa pela data de fim, ou de início
+     se ainda não tiver fim. */
+  var _anoDe=function(d){var a=parseInt(String(d||'').slice(0,4),10);return isNaN(a)?0:a;};
+  var histAno=(DB_HIST||[]).filter(function(hh){return hh&&_anoDe(hh.dataSaida||hh.dataEntrada)===ano;});
+  var meAno=((typeof DB_MANEXT!=='undefined')?DB_MANEXT:[]).filter(function(m){return m&&_anoDe(m.fim||m.inicio)===ano;});
+  var avariasArea={};histAno.forEach(function(hh){if(hh.area)avariasArea[hh.area]=(avariasArea[hh.area]||0)+1;});
   var avariaData=Object.keys(avariasArea).map(function(k){return {label:k,val:avariasArea[k]};});
-  var custoManSUD=(DB_HIST||[]).reduce(function(s,hh){return s+(hh.custo||0);},0);
-  var custoManExt=(typeof DB_MANEXT!=='undefined')?DB_MANEXT.reduce(function(s,m){return s+(m.custo||0);},0):0;
+  var custoManSUD=histAno.reduce(function(s,hh){return s+(+hh.custo||0);},0);
+  var custoManExt=meAno.reduce(function(s,m){return s+(+m.custo||0);},0);
 
   // ---- paleta + helpers de impressão (folha-tipo) ----
   var P={tp:'#1a1a2e',ts:'#5a5248',td:'#9a8a7a',border:'#e8e0d8',borderS:'#d4c8bc',copper:'#b87355',cl:'#d4956e',gn:'#52c47a',rd:'#d96060',am:'#d4902a',bl:'#5ba3d9'};
@@ -17973,8 +18056,8 @@ function exportRelatorioPDF(ano){
   // ---- EQUIPAMENTO & MANUTENÇÃO ----
   var manp=sec('Equipamento & manutenção');
   manp+='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px;">';
-  manp+=kpi('Manutenção SUD',fe(custoManSUD),(DB_HIST||[]).length+' processos',P.rd);
-  manp+=kpi('Manutenção externa',fe(custoManExt),(typeof DB_MANEXT!=='undefined'?DB_MANEXT.length:0)+' serviços',P.am);
+  manp+=kpi('Manutenção SUD',fe(custoManSUD),histAno.length+' processos',P.rd);
+  manp+=kpi('Manutenção externa',fe(custoManExt),meAno.length+' serviços',P.am);
   manp+=kpi('Total manutenção',fe(custoManSUD+custoManExt),'SUD + externa',P.copper);
   manp+='</div>';
   manp+='<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;">';
