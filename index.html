@@ -1420,39 +1420,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   .os-novo-id .fi{flex:1 1 100%;}
 }
 
-/* ===== NOVO DOC — quem encolhe e a pre-visualizacao (2026-09-10) =============
-   A grelha era `1fr 1fr`. Mas `1fr` e `minmax(auto,1fr)`: uma coluna nunca
-   encolhe abaixo do conteudo que la esta dentro. E o `#nd-folha` continua a
-   ocupar 794px no fluxo — o `transform:scale` muda o que se ve, nao o espaco
-   ocupado. Logo a coluna da direita estava PRESA nos 794px e o formulario
-   absorvia sozinho cada pixel que o zoom tirava: 570 -> 496 -> 410 -> 253px.
-   Aos 253px as etiquetas partiam-se em duas linhas ("TIPO DE DOCUMENTO
-   (BANDA)" em cima de um campo de 62px, "DATA" ao lado num de 138px) e os
-   campos emparelhados deixavam de bater certo — porque um `input[type=date]`
-   nao encolhe abaixo dos ~138px e roubava o espaco ao vizinho.
-   Agora cede a pre-visualizacao, que e a unica das duas que pode encolher sem
-   perder nada: ja se desenha em escala. A largura maxima do formulario e
-   exactamente a de hoje (570px), por isso a ecra cheio nada muda.
-   Aditivo: classes novas `.nd-grelha` e `.nd-par`. */
-.nd-grelha{display:grid;grid-template-columns:minmax(460px,570px) minmax(0,1fr);
-           gap:24px;align-items:start;}
-/* Os pares levam `minmax(0,1fr)` nos dois lados: com `1fr` seco, o campo de data
-   impunha a sua largura minima a uma das colunas e a outra encolhia — as duas
-   metades deixavam de ser metades (a 175% de zoom, 61px contra 138px).
-   HONESTIDADE: com o piso de 460px do formulario acima, isto ja nao chega a
-   acontecer em largura nenhuma — sabotei-o de proposito e nenhuma verificacao
-   falhou. Fica como guarda: se alguem baixar esse piso, o `1fr` seco voltaria a
-   desalinhar os pares em silencio, e o `minmax(0,1fr)` nao deixa. */
-.nd-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
-@media(max-width:1000px){
-  /* Daqui para baixo a pre-visualizacao ficaria estreita demais para se ler:
-     passa para debaixo do formulario, a largura toda. */
-  .nd-grelha{grid-template-columns:minmax(0,1fr);}
-}
-@media(max-width:620px){
-  /* Mais vale um campo por linha do que dois cortados. */
-  .nd-par{grid-template-columns:minmax(0,1fr);}
-}
+/* B81: saiu o CSS do Novo doc (.nd-grelha, .nd-par). */
 
 /* ===== O QUE E FACTO E O QUE E ESTIMATIVA (2026-09-10) ======================
    O markup e o unico numero da app que NAO e um facto: os escaloes existem
@@ -2820,7 +2788,6 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <div class="nb" onclick="gp('plano',this)">Plano de semana</div>
       <div class="nb" onclick="gp('inventario',this)">Equipamento</div>
       <div class="nb" onclick="gp('orcamentos',this)">Orçamentos</div>
-      <div class="nb" onclick="gp('novodoc',this)">Novo doc</div>
       <div class="nb" onclick="gp('mapas',this)">Mapas</div>
       <div class="nb" id="nav-settings" onclick="gp('settings',this)">Definições</div>
       <div class="navnav-group">
@@ -3626,50 +3593,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     </div>
   </div>
 
-  <div class="page" id="page-novodoc">
-    <div class="sh" style="margin-bottom:18px;">
-      <div class="st">Criador de documentos</div>
-      <button class="btn btn-sm btn-cu" onclick="ndExportPDF()">Exportar PDF</button>
-    </div>
-    <!-- A grelha vive numa classe, nao num `style=`: um `style=` no elemento
-         ganha a qualquer regra da folha de estilos, e esta precisa de mudar nas
-         larguras pequenas. Ja custou tempo nas Definicoes. -->
-    <div class="nd-grelha">
-      <!-- EDITOR -->
-      <div style="background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:20px;">
-        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin-bottom:16px;">Cabeçalho</div>
-        <div class="nd-par">
-          <div class="fi"><label>Tipo de documento (banda)</label><input id="nd-tipo" placeholder="Ex: DECLARAÇÃO" oninput="ndPreview()"></div>
-          <div class="fi"><label>Data</label><input type="date" id="nd-data" oninput="ndPreview()"></div>
-        </div>
-        <div class="fi"><label>Título</label><input id="nd-titulo" placeholder="Ex: Declaração de Presença" oninput="ndPreview()"></div>
-        <div class="fi"><label>Assunto <span style="color:var(--td);font-weight:400;">(opcional)</span></label><input id="nd-assunto" placeholder="Ex: Comprovativo de prestação de serviço" oninput="ndPreview()"></div>
-
-        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin:20px 0 14px;">Destinatário <span style="color:var(--td);font-weight:400;text-transform:none;letter-spacing:0;">(opcional)</span></div>
-        <div class="fi"><label>Nome / a quem se dirige</label><input id="nd-dest" placeholder="Ex: A quem possa interessar" oninput="ndPreview()"></div>
-        <div class="nd-par">
-          <div class="fi"><label>Empresa / entidade</label><input id="nd-empresa" placeholder="Ex: Hotel Ritz Lisboa" oninput="ndPreview()"></div>
-          <div class="fi"><label>Morada</label><input id="nd-morada" placeholder="Ex: Rua..., Lisboa" oninput="ndPreview()"></div>
-        </div>
-
-        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin:20px 0 14px;">Conteúdo</div>
-        <div class="fi"><label>Corpo do documento</label><textarea id="nd-corpo" rows="9" placeholder="Escreve aqui o conteúdo do documento…" oninput="ndPreview()"></textarea></div>
-
-        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin:20px 0 14px;">Fecho</div>
-        <div class="nd-par">
-          <div class="fi"><label>Local <span style="color:var(--td);font-weight:400;">(opcional)</span></label><input id="nd-local" placeholder="Ex: Lisboa" oninput="ndPreview()"></div>
-          <div class="fi"><label>Cargo de quem assina</label><input id="nd-cargo" placeholder="Ex: Coordenador de Audiovisuais" oninput="ndPreview()"></div>
-        </div>
-        <div class="fi"><label>Assinatura</label><textarea id="nd-assin" rows="2" placeholder="Ex: Miguel Santos" oninput="ndPreview()"></textarea></div>
-      </div>
-      <!-- PREVIEW -->
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin-bottom:16px;">Pré-visualização</div>
-        <div id="nd-preview" style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3);min-height:500px;"></div>
-      </div>
-    </div>
-  </div>
-
+  <!-- B81 (2026-12-02): a aba Novo doc saiu (Mike: «nada acrescenta»). -->
   <div class="page" id="page-mapas">
 
   <!-- Ano unico dos Mapas (2026-09-03). Antes cada sub-aba tinha o seu selector e
@@ -7736,7 +7660,7 @@ function doSearch(q){
   if(typeof DB_PREC!=='undefined'){
     prr=DB_PREC.filter(function(x){return buscaEm(ql,[x.desc,x.dep,x.uni,x.origem]);});
   }
-  const PAGS=[['Dashboard','dashboard',0],['Calendário','calendario',1],['Recursos humanos','rh',2],['Plano de semana','plano',3],['Equipamento','inventario',4],['Orçamentos','orcamentos',5],['Novo doc','novodoc',6],['Mapas','mapas',7],['Definições','settings',8],['Notas','notas',-1],['Cálculos','calc',-1],['Mapa da aplicação','mapaapp',-1]];
+  const PAGS=[['Dashboard','dashboard',0],['Calendário','calendario',1],['Recursos humanos','rh',2],['Plano de semana','plano',3],['Equipamento','inventario',4],['Orçamentos','orcamentos',5],['Mapas','mapas',6],['Definições','settings',7],['Notas','notas',-1],['Cálculos','calc',-1],['Mapa da aplicação','mapaapp',-1]];
   const pr=PAGS.filter(p=>buscaNorm(p[0]).indexOf(ql)>=0);
 
   if(!er.length&&!tr.length&&!or.length&&!fr.length&&!eqr.length&&!osr.length&&!prr.length&&!pr.length){
@@ -7798,18 +7722,6 @@ function tsd(o){const d=document.getElementById('sd');if(o&&document.getElementB
 
 /* NAV */
 
-// ===== PONTO EXTRA: CRIADOR DE DOCUMENTOS =====
-var _ndInited=false;
-function ndInit(){
-  if(!_ndInited){
-    document.getElementById('nd-data').value=localDate(new Date());
-    document.getElementById('nd-local').value='Lisboa';
-    document.getElementById('nd-cargo').value='Coordenador de Audiovisuais';
-    document.getElementById('nd-assin').value='Miguel Santos';
-    _ndInited=true;
-  }
-  ndPreview();
-}
 /* ===== MARCAS NO TEXTO LIVRE (2026-09-07) ===================================
    Pedido antigo do Mike: dar destaque aos riscos nas observações do plano.
    Decisão: MARCAS NO INÍCIO DA LINHA, e não botões de formatação.
@@ -7877,189 +7789,10 @@ function txtMarcado(txt, opcoes){
   return saida.join('');
 }
 function _esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function _escBr(s){return _esc(s).replace(/\n/g,'<br>');}
 /* Para texto que vai dentro de um atributo HTML (value="..."): alem do & e do <,
    as aspas tambem tem de sair, senao um apostrofo tipografico ou umas aspas na
    nota partem a etiqueta e a linha da tabela desaparece. */
 function _escA(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-/* Recolhe os campos do formulario uma so vez, para o ecra e para o PDF verem
-   exactamente o mesmo. */
-function ndCampos(){
-  var g=function(id){var e=document.getElementById(id);return e?String(e.value||'').trim():'';};
-  var dataV=g('nd-data');
-  return {
-    tipo:g('nd-tipo'), titulo:g('nd-titulo'), assunto:g('nd-assunto'),
-    dataF:dataV?dataV.split('-').reverse().join('/'):'',
-    dest:g('nd-dest'), empresa:g('nd-empresa'), morada:g('nd-morada'),
-    corpo:g('nd-corpo'), local:g('nd-local'), cargo:g('nd-cargo'), assin:g('nd-assin'),
-    logo:(typeof LOGO_GRAD!=='undefined')?LOGO_GRAD:''
-  };
-}
-/* O miolo do documento — igual no ecra e no papel. So a moldura a volta e que
-   muda: no ecra e um cartao, no papel e a moldura de pagina que se repete. */
-function ndMiolo(c){
-  var h='';
-  if(c.titulo)h+='<div style="font-size:22px;font-weight:700;color:#1c1c1c;margin-bottom:18px;">'+_esc(c.titulo)+'</div>';
-  if(c.dest||c.empresa||c.morada){
-    h+='<div style="font-size:13px;color:#444;margin-bottom:20px;line-height:1.5;break-inside:avoid;page-break-inside:avoid;">';
-    h+='<span style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b87355;font-family:\'IBM Plex Mono\',monospace;">Para</span><br>';
-    if(c.dest)h+=_esc(c.dest)+'<br>';
-    if(c.empresa)h+='<b>'+_esc(c.empresa)+'</b><br>';
-    if(c.morada)h+=_esc(c.morada);
-    h+='</div>';
-  }
-  if(c.assunto)h+='<div style="font-size:13px;margin-bottom:20px;break-inside:avoid;page-break-inside:avoid;"><b>Assunto:</b> '+_esc(c.assunto)+'</div>';
-  /* O corpo passa pelas MESMAS marcas do plano tecnico — uma so funcao para os
-     dois sitios, decidido com o Mike a 2026-09-07. Diferenca unica: aqui o `!`
-     sai a NEGRITO e nao a vermelho; isto imprime declaracoes e comprovativos,
-     onde uma linha vermelha nao tem lugar.
-     O `white-space:pre-wrap` saiu: as mudancas de linha passaram a ser marcacao
-     e, com ele ligado, cada uma contava duas vezes. */
-  h+='<div style="font-size:13px;line-height:1.8;color:#222;">'+(c.corpo?txtMarcado(c.corpo,{riscoCor:null}):'<span style="color:#bbb;">(corpo do documento)</span>')+'</div>';
-  return h;
-}
-/* Local, data e assinatura. Nunca se parte entre folhas — a mesma regra dos
-   totais e das observacoes no PDF do orcamento. */
-function ndAssinatura(c){
-  var h='<div style="padding-top:40px;break-inside:avoid;page-break-inside:avoid;">';
-  if(c.local&&c.dataF)h+='<div style="font-size:13px;color:#444;">'+_esc(c.local)+', '+c.dataF+'</div>';
-  else if(c.dataF)h+='<div style="font-size:13px;color:#444;">'+c.dataF+'</div>';
-  if(c.assin||c.cargo){
-    h+='<div style="font-size:13px;color:#222;margin-top:42px;line-height:1.5;">';
-    h+='<div style="width:200px;border-top:1px solid #999;padding-top:6px;">';
-    if(c.assin)h+='<div style="font-weight:600;">'+_escBr(c.assin)+'</div>';
-    if(c.cargo)h+='<div style="color:#666;font-size:12px;">'+_esc(c.cargo)+'</div>';
-    h+='<div style="color:#666;font-size:12px;">SUD Lisboa</div>';
-    h+='</div></div>';
-  }
-  return h+'</div>';
-}
-/* O cabecalho normalizado: logo a esquerda e a caixa cor de cobre de 300x92 a
-   direita, com as MESMAS medidas do Plano de semana e do Mapa de tecnicos
-   (pdfCaixaCSS). A caixa antiga do Novo doc nao tinha medida fixa — crescia com
-   o texto do tipo de documento, e por isso nunca batia certo com os outros.
-   `classes` liga as regras partilhadas (so no PDF); no ecra vai tudo em estilo
-   directo, para nao chocar com o CSS da app. */
-function ndCabecalho(c,classes){
-  var estCaixa=classes?'':'background:#b87355;color:#fff;padding:16px 30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;width:300px;max-width:300px;flex:0 0 300px;min-width:0;height:92px;min-height:92px;max-height:92px;box-sizing:border-box;overflow:hidden;';
-  var estTipo =classes?'':'font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.92;font-family:\'IBM Plex Mono\',monospace;margin-bottom:6px;text-align:right;white-space:nowrap;';
-  var estNome =classes?'':'font-size:'+pdfTamTitulo(c.tipo||'DOCUMENTO')+'px;font-weight:700;font-family:\'IBM Plex Sans\',Arial,sans-serif;letter-spacing:.01em;text-align:right;line-height:1.2;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
-  var h='<div class="doc-header" style="display:flex;align-items:stretch;justify-content:space-between;margin:0;">';
-  h+='<div style="display:flex;align-items:center;padding:18px 0 18px 40px;">';
-  if(c.logo)h+='<img src="'+c.logo+'" style="height:64px;object-fit:contain;" alt="SUD Lisboa">';
-  else h+='<div style="font-size:20px;font-weight:700;color:#b87355;">SUD Lisboa</div>';
-  h+='</div>';
-  h+='<div'+(classes?' class="hdr-r"':'')+(estCaixa?' style="'+estCaixa+'"':'')+'>';
-  h+='<div'+(classes?' class="doc-type"':'')+(estTipo?' style="'+estTipo+'"':'')+'>'+(c.dataF?_esc(c.dataF.replace(/\//g,' / ')):'—')+'</div>';
-  h+='<div'+(classes?' class="doc-date"':'')+(estNome?' style="'+estNome+'"':'')+'>'+(c.tipo?_esc(c.tipo):'DOCUMENTO')+'</div>';
-  h+='</div></div>';
-  return h;
-}
-/* O documento inteiro.
-   forPrint=false -> cartao de pre-visualizacao, uma folha, como sempre foi.
-   forPrint=true  -> documento a serio, com a moldura de pagina do Plano de
-                     semana: uma tabela cujo thead (26px) e tfoot (40px) o
-                     browser REPETE em cada folha, reservando o espaco. E a
-                     unica forma de ter margem no topo de TODAS as paginas — o
-                     padding so vale na primeira. O rodape com o email fica
-                     `position:fixed`, por isso aparece no fundo de todas. */
-function ndBuildHTML(forPrint){
-  var c=ndCampos();
-  if(forPrint){
-    var h=ndCabecalho(c,true);
-    h+='<div class="divider-strong"></div>';
-    h+='<div class="page">';
-    h+='<table class="pw"><thead><tr><td><div class="pw-h"></div></td></tr></thead><tbody><tr><td>';
-    h+=ndMiolo(c);
-    h+=ndAssinatura(c);
-    h+='</td></tr></tbody><tfoot><tr><td><div class="pw-f"></div></td></tr></tfoot></table>';
-    h+='<div class="footer">'+empRodape()+'</div>';
-    h+='</div>';
-    return h;
-  }
-  var h2='<div style="width:100%;aspect-ratio:210/297;background:#fff;color:#1c1c1c;font-family:\'IBM Plex Sans\',Arial,sans-serif;font-size:14px;display:flex;flex-direction:column;overflow:hidden;">';
-  h2+='<div style="flex:0 0 auto;">'+ndCabecalho(c,false)+'<div style="height:2px;background:#e0d8d0;margin:0 0 14px 40px;"></div></div>';
-  h2+='<div style="flex:1 1 auto;padding:12px 40px 0;display:flex;flex-direction:column;overflow:hidden;">';
-  h2+=ndMiolo(c);
-  h2+='<div style="margin-top:auto;">'+ndAssinatura(c)+'</div>';
-  h2+='</div>';
-  h2+='<div style="flex:0 0 auto;text-align:center;font-size:9px;color:#9a8a7a;font-family:\'IBM Plex Mono\',monospace;letter-spacing:.08em;padding:12px 40px;border-top:1px solid #e8e0d8;margin:0 40px;">'+empRodape()+'</div>';
-  h2+='</div>';
-  return h2;
-}
-/* A pre-visualizacao e uma folha A4 A SERIO, reduzida.
-   Ate 2026-09-02 o documento era desenhado a largura do painel (~682px) enquanto
-   as medidas fixas — a caixa de 300px, as margens de 40px, o logotipo de 64px —
-   ficavam nos seus pixeis. Resultado: a caixa cor de cobre ocupava 44% da folha
-   no ecra e 37,8% no papel. Parecia maior do que a do Plano de semana, e era —
-   no ecra. O papel sempre esteve certo.
-   Agora desenha-se sempre a 794px (A4 a 96dpi) e encolhe-se com transform:scale,
-   por isso TUDO reduz na mesma proporcao e o que se ve e o que sai. */
-var ND_A4_W=794, ND_A4_H=1123;
-function ndPreview(){
-  var el=document.getElementById('nd-preview');
-  if(!el)return;
-  el.innerHTML='<div id="nd-folha" style="width:'+ND_A4_W+'px;height:'+ND_A4_H+'px;'
-    +'transform-origin:top left;background:#fff;">'+ndBuildHTML(false)+'</div>';
-  ndPreviewEscala();
-}
-function ndPreviewEscala(){
-  var el=document.getElementById('nd-preview');
-  var f=document.getElementById('nd-folha');
-  if(!el||!f)return;
-  var larg=el.clientWidth||el.getBoundingClientRect().width;
-  if(!larg)return;
-  // Nunca AMPLIAR. Com a folha empilhada por baixo do formulario (ecras
-  // estreitos) a coluna pode ficar mais larga do que um A4, e ampliar so faria o
-  // documento mentir sobre o tamanho a que sai no papel — que e precisamente o
-  // que esta pre-visualizacao existe para nao fazer.
-  var k=Math.min(1,larg/ND_A4_W);
-  f.style.transform='scale('+k+')';
-  // Sobrando largura, a folha fica ao meio em vez de encostada a esquerda.
-  var sobra=Math.max(0,larg-ND_A4_W*k);
-  f.style.marginLeft=Math.round(sobra/2)+'px';
-  // o elemento continua a ocupar 794x1123 no fluxo, por isso a altura do painel
-  // tem de ser corrigida a mao — senao sobra o espaco todo por baixo
-  el.style.height=Math.round(ND_A4_H*k)+'px';
-}
-try{window.addEventListener('resize',function(){if(typeof ndPreviewEscala==='function')ndPreviewEscala();});}catch(e){}
-/* O PDF do Novo doc segue as MESMAS regras dos outros documentos (Mike, 2026-09-02):
-   a caixa cor de cobre tem as medidas do Plano de semana (pdfCaixaCSS, 300x92),
-   a margem do topo repete-se em TODAS as folhas (moldura .pw), e o email da
-   empresa fica no rodape de todas elas (.footer position:fixed).
-   ATENCAO: nada de `tbody tr{break-inside:avoid}` generico aqui. A moldura .pw e
-   uma tabela de UMA linha que contem o documento inteiro; uma regra dessas apanha
-   essa linha e a primeira folha sai so com o cabecalho. Ja aconteceu no PDF dos
-   orcamentos — as regras de nao partir vao nos blocos, nunca no tbody. */
-function ndExportPDF(){
-  var inner=ndBuildHTML(true);
-  var tipo=(document.getElementById('nd-tipo')||{}).value||'DOCUMENTO';
-  var ph='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+_esc(tipo||'Documento SUD')+'</title>';
-  ph+='<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">';
-  ph+='<style>';
-  ph+='*{box-sizing:border-box;margin:0;padding:0;}';
-  ph+='body{background:#fff;color:#1c1c1c;font-family:"IBM Plex Sans",Arial,sans-serif;font-size:12px;padding:0;}';
-  ph+='.page{padding:0 40px 0;}';
-  // moldura de pagina: o browser repete o thead e o tfoot em cada folha
-  ph+='.pw{width:100%;border-collapse:collapse;}';
-  ph+='.pw>thead>tr>td,.pw>tbody>tr>td,.pw>tfoot>tr>td{padding:0;border:none;}';
-  ph+='.pw-h{height:26px;}';
-  ph+='.pw-f{height:40px;}';
-  ph+='.doc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0;padding-bottom:0;}';
-  ph+=pdfCaixaCSS();
-  ph+=pdfTituloCSS(tipo);
-  ph+='.divider-strong{height:2px;background:#e0d8d0;margin:0 0 14px 40px;}';
-  ph+='.footer{position:fixed;bottom:0;left:40px;right:40px;background:#fff;padding-top:10px;padding-bottom:12px;border-top:1px solid #e8e0d8;text-align:center;font-size:9px;color:#9a8a7a;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;}';
-  ph+='@media print{body{padding:0;}@page{margin:0;size:A4 portrait;}}';
-  ph+='</style></head><body>'+inner;
-  ph+=pdfAjusteTituloJS();   // encolhe o tipo de documento ate caber na caixa
-  ph+='</body></html>';
-  var w=window.open('','_blank');
-  if(!w){showAlert('Pop-up bloqueado','Permite pop-ups para gerar o PDF, ou usa Ctrl+P.');return;}
-  w.document.write(ph);w.document.close();
-  setTimeout(function(){w.print();},500);
-}
-
 var _navHist=[],_navPos=-1,_navLock=false;
 function _navPush(label,go){
   if(_navLock)return;
@@ -8083,7 +7816,6 @@ function gp(id,el){
   if(id==='inventario'){document.getElementById('sn-inventario').style.display='flex';rInventario();}
   if(id==='mapas'){document.getElementById('sn-mapas').style.display='flex';rMapas();}
   if(id==='plano'){psInit();}
-  if(id==='novodoc'){ndInit();}
   if(id==='notas'){notasRender();}
   if(id==='settings'){autosaveUI();}
   /* B72: entrar no Dashboard redesenha-o — um alerta resolvido noutra aba não fica no ecrã. */
