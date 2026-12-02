@@ -2725,6 +2725,42 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #page-inventario .eq-sub{display:block;font-weight:400;font-size:11px;color:var(--ts);margin-top:2px;}
 #page-inventario #tab-manext tbody tr,#page-inventario #tab-inv tbody tr,#page-inventario #tab-hist tbody tr{cursor:pointer;}
 #page-inventario #hist-tipo,#page-inventario #hist-area,#page-inventario #hist-ano{border:none!important;border-radius:20px!important;background:rgba(255,255,255,.035)!important;color:var(--ts)!important;padding:7px 12px!important;}
+/* ===== B80 (2026-12-02, pedido do Mike) — Orçamentos: 4 sub-abas, botões novos, tabelas com contornos =====
+   O Tracking entrou na lista de Orçamentos; os caixotes foram para o Mapa.
+   As tabelas e os caixotes do Mapa ficam como estão (com contornos). Mudam os botões.
+   Âmbito: #page-orcamentos. Nenhuma outra aba muda. */
+#page-orcamentos .oc-tit{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+#page-orcamentos .oc-conta{font-family:var(--mono);font-size:11.5px;color:var(--ts);}
+#page-orcamentos .oc-conta b{color:var(--cl);font-weight:700;}
+#page-orcamentos .oc-pill{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;}
+#page-orcamentos .oc-pill:hover{color:var(--tp);background:rgba(255,255,255,.06);}
+#page-orcamentos .oc-novo{border:none;border-radius:10px;padding:8px 14px;background:rgba(82,196,122,.13);color:var(--gnf);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-orcamentos .oc-novo:hover{background:rgba(82,196,122,.2);}
+#page-orcamentos .year-sel{border:none!important;border-radius:10px!important;background:rgba(255,255,255,.035)!important;color:var(--ts)!important;font-weight:700!important;padding:8px 12px!important;}
+#page-orcamentos #sem-btn-orc{border:none;border-radius:10px;background:rgba(255,255,255,.035);color:var(--ts);font-weight:700;padding:8px 13px;}
+#page-orcamentos .osz-chip{border:none;border-radius:10px;background:rgba(255,255,255,.035);}
+#page-orcamentos .osz-chip.on{background:rgba(212,149,110,.16);}
+#page-orcamentos .osz-chip-l{color:var(--ts);font-weight:700;}
+#page-orcamentos .osz-chip.on .osz-chip-l{color:var(--tp);}
+#page-orcamentos .oc-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;}
+#page-orcamentos .oc-chip{border:none;border-radius:20px;padding:6px 12px;background:rgba(255,255,255,.035);color:var(--ts);font:600 12px var(--font);cursor:pointer;}
+#page-orcamentos .oc-chip i{font-style:normal;font:700 10px var(--mono);margin-left:6px;color:var(--td);}
+#page-orcamentos .oc-chip.on{background:rgba(212,149,110,.16);color:var(--tp);}
+#page-orcamentos .oc-esel{background:var(--navy3);border:1px solid var(--border);border-radius:8px;font:700 11px var(--font);padding:5px 8px;outline:none;cursor:pointer;}
+#page-orcamentos .oc-obs{background:var(--navy3);border:1px solid var(--border);border-radius:8px;color:var(--ts);font:12px var(--font);padding:5px 8px;width:170px;outline:none;}
+#page-orcamentos .oc-obs:focus{border-color:var(--cl);color:var(--tp);}
+#page-orcamentos .oc-ac{display:flex;gap:4px;justify-content:flex-end;opacity:.4;transition:opacity .15s;}
+#page-orcamentos tr:hover .oc-ac{opacity:1;}
+#page-orcamentos .oc-ac button{border:none;background:rgba(255,255,255,.05);color:var(--ts);border-radius:7px;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+#page-orcamentos .oc-ac button:hover{color:var(--tp);background:rgba(255,255,255,.1);}
+#page-orcamentos .oc-ac button.x:hover{color:var(--rdf);}
+#page-orcamentos .oc-sc{display:inline-block;font:700 9.5px var(--mono);border-radius:9px;padding:2px 8px;color:#f0a0a0;background:rgba(217,96,96,.12);white-space:nowrap;}
+#page-orcamentos .oc-semev{color:var(--rdf);font-size:12px;}
+#page-orcamentos .oc-solto{color:var(--amf);font-size:12px;}
+#page-orcamentos .oc-lnk{border:none;border-radius:8px;padding:5px 10px;background:rgba(255,255,255,.05);color:var(--ts);font:700 11px var(--font);cursor:pointer;}
+#page-orcamentos .oc-lnk:hover{color:var(--tp);background:rgba(255,255,255,.1);}
+#page-orcamentos .oc-fora{font:11.5px var(--mono);color:var(--ts);margin:-6px 0 14px;}
+#page-orcamentos .metric .ms b{font-weight:700;}
 </style>
 </head>
 <body>
@@ -2808,7 +2844,6 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   <div class="subnav" id="sn-orcamentos" style="display:none;">
     <div class="snb on" onclick="ocGtNav('forn',this)">Fornecedores <span class="snb-cnt" id="cnt-forn">0</span></div>
     <div class="snb" onclick="ocGtNav('prec',this)">Preçário SUD</div>
-    <div class="snb" onclick="ocGtNav('track',this)">Tracking <span class="snb-cnt" id="cnt-track">0</span></div>
     <div class="snb" onclick="ocGtNav('orc',this)">Orçamentos <span class="snb-cnt" id="cnt-orc">0</span></div>
     <div class="snb" onclick="ocGtNav('mapa',this)">Mapa</div>
   </div>
@@ -3398,8 +3433,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 <div class="tab on" id="tab-forn">
       <div id="forn-list-section">
         <div class="sh">
-          <div class="st">Fornecedores</div>
-          <button class="btn-ic" title="Novo fornecedor" onclick="oc_novoForn()" style="width:30px;height:30px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+          <div class="oc-tit"><div class="st">Fornecedores</div><span class="oc-conta" id="forn-conta"></span></div>
+          <button class="oc-novo" title="Novo fornecedor" onclick="oc_novoForn()">+ Novo fornecedor</button>
         </div>
         <div id="forn-body"></div>
       </div>
@@ -3410,11 +3445,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <!-- PREÇÁRIO SUD -->
     <div class="tab" id="tab-prec">
       <div class="sh">
-        <div>
-          <div class="st">Preçário SUD</div>
-          
-        </div>
-        <button class="btn-ic" title="Novo artigo" onclick="oc_novoPrec()" style="width:30px;height:30px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+        <div class="oc-tit"><div class="st">Preçário SUD</div><span class="oc-conta" id="prec-conta"></span></div>
+        <button class="oc-novo" title="Novo artigo do Preçário SUD" onclick="oc_novoPrec()">+ Novo artigo</button>
       </div>
       <div class="card" style="padding:0;overflow-x:auto;">
         <table>
@@ -3424,33 +3456,19 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       </div>
     </div>
 
-    <!-- TRACKING -->
-    <div class="tab" id="tab-track">
-      <div class="sh">
-        <div class="st">Tracking</div>
-        <select class="year-sel" id="track-ano" onchange="rTrack()"></select>
-      </div>
-      <div class="metrics" id="track-metrics"></div>
-      <div class="card" style="padding:0;overflow-x:auto;">
-        <table>
-          <thead><tr><th>Nº</th><th>Data</th><th>Fornecedor</th><th>Evento</th><th>Total s/ IVA</th><th>Estado</th><th>Observações</th><th></th></tr></thead>
-          <tbody id="track-tbody"></tbody>
-        </table>
-      </div>
-    </div>
+    <!-- B80: o Tracking entrou na sub-aba Orçamentos (estado e observação em cada linha,
+         filtro por estado); os seus números foram para o Mapa. -->
 
     <!-- ORÇAMENTOS -->
     <div class="tab" id="tab-orc">
       <div id="orc-list-section">
         <div class="sh">
-          <div class="st">Orçamentos</div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <select class="year-sel" id="orc-sort" title="Organizar orçamentos" onchange="orcSetSort(this.value)"><option value="recente">Mais recente</option><option value="fornecedor">Por fornecedor</option><option value="mes">Por mês</option></select>
+          <div class="oc-tit"><div class="st">Orçamentos</div><span class="oc-conta" id="orc-conta"></span></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select class="year-sel" id="orc-ano" onchange="oc_rOrcList()"></select>
-            <button class="icon-btn" title="Configurar IVA e markup" onclick="openIvaPanel(event)">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><line x1="5" y1="19" x2="19" y2="5"/></svg>
-            </button>
-            <button class="btn-ic" title="Novo orçamento" onclick="oc_novoOrc()" style="width:34px;height:34px;padding:0;font-size:16px;font-weight:700;line-height:1;">+</button>
+            <select class="year-sel" id="orc-sort" title="Organizar orçamentos" onchange="orcSetSort(this.value)"><option value="recente">Mais recente</option><option value="fornecedor">Por fornecedor</option><option value="mes">Por mês</option></select>
+            <button class="oc-pill" title="Configurar IVA e markup" onclick="openIvaPanel(event)">IVA e markup</button>
+            <button class="oc-novo" title="Novo orçamento" onclick="oc_novoOrc()">+ Novo orçamento</button>
           </div>
         </div>
         <div id="orc-list-body"></div>
@@ -3483,6 +3501,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <select class="year-sel" id="mapa-ano" onchange="mapaAnoMudou()"></select>
       </div>
       <div class="metrics" id="mapa-metrics"></div>
+      <div class="oc-fora" id="mapa-fora"></div>
       <div class="card" style="padding:0;overflow-x:auto;margin-bottom:20px;">
         <table>
           <thead><tr>
@@ -5852,7 +5871,9 @@ async function apagarEvento(id){
     if(typeof mapaRows!=='undefined'){ for(var k=mapaRows.length-1;k>=0;k--){ if(mapaRows[k].evId===id)mapaRows.splice(k,1); } }
     /* B76 (Mike): «um evento apagado deixa de existir sem qualquer rasto» — o
        orçamento associado fica (é um documento à parte), mas perde a ligação. */
-    if(typeof DB_ORC!=='undefined')DB_ORC.forEach(function(o){if(o&&o.evId===id)o.evId=null;});
+    if(typeof DB_ORC!=='undefined')DB_ORC.forEach(function(o){if(o&&o.evId===id){o.evId=null;
+      /* B80 (Mike): marca-se o desligado — deixa de contar nos mapas e a lista avisa. */
+      o.evDesligado=localDate(new Date());}});
     syncAll();
     if(typeof showToast==='function')showToast('Evento apagado','ok');
     if(typeof SUPA_TOKEN!=='undefined'&&SUPA_TOKEN){ try{ await fetch(SUPA_URL+'/rest/v1/eventos?id=eq.'+id,{method:'DELETE',headers:Object.assign({},supaHeaders(),{'Prefer':'return=minimal'})}); }catch(e){} }
@@ -7135,6 +7156,8 @@ function mapaEvEscolher(evId){
       if(typeof saveEditorValues==='function')saveEditorValues();
       if(e){
         orcSel.evId=e.id; orcSel.evento=e.cliente;
+        /* B80: voltou a ter evento — volta a contar nos mapas. */
+        if(orcSel.evDesligado)delete orcSel.evDesligado;
         // a data do evento acompanha — deixa de ser preciso escrevê-la à mão
         if(e.dataISO)orcSel.dataEvento=e.dataISO;
       }
@@ -9541,7 +9564,6 @@ function rOrcamentos(){
   if(typeof oc_updateCounts==='function')oc_updateCounts();
   if(typeof oc_rForn==='function')oc_rForn();
   if(typeof oc_rPrec==='function')oc_rPrec();
-  if(typeof rTrack==='function')rTrack();
   if(typeof oc_rOrcList==='function')oc_rOrcList();
   if(typeof rMapa==='function')rMapa();
   // Reset to first sub-tab LAST so nothing overrides it
@@ -11551,7 +11573,6 @@ function orcNum(){
 
 function oc_updateCounts(){
   document.getElementById('cnt-forn').textContent=DB_FORN.length;
-  document.getElementById('cnt-track').textContent=DB_ORC.length;
   document.getElementById('cnt-orc').textContent=DB_ORC.length;
 }
 
@@ -11582,24 +11603,34 @@ function sBadge(s){const c=S_CFG[s]||S_CFG['Em aberto'];return`<span class="sb $
 function oc_rForn(){
   oc_updateCounts();
   const el=document.getElementById('forn-body');
+  /* B80: o título conta os fornecedores e quantos têm orçamentos. */
+  const _ct=document.getElementById('forn-conta');
+  const _comOrc=DB_FORN.filter(function(f){return mapaFornContagem(f.nome)>0;}).length;
+  if(_ct)_ct.innerHTML=DB_FORN.length?'<b>'+DB_FORN.length+'</b> '+(DB_FORN.length===1?'fornecedor':'fornecedores')+' · <b>'+_comOrc+'</b> com orçamentos':'';
   if(!DB_FORN.length){el.innerHTML=`<div class="empty"><div class="empty-icon">🏢</div><div class="empty-title">Sem fornecedores</div><div class="empty-sub">Clica em "+ Novo fornecedor" para adicionar.</div></div>`;return;}
-  // A barra mostra so o nome da empresa (decisao do Mike, 2026-08-31). Contacto, email, NIF,
-  // observacoes e tabela de precos aparecem ao abrir a ficha. O nome passa pelo _esc porque
-  // um "&" ou um "<" no nome partia a lista inteira.
-  el.innerHTML=DB_FORN.map(f=>`
-    <div class="orc-card" onclick="oc_abrirForn(${f.id})">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-        <div style="font-size:14px;font-weight:700;color:var(--gnf);">${_esc(f.nome)}</div>
-        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-          <button class="btn-ic" title="Artigos e preços" onclick="event.stopPropagation();faAbrir(${f.id})" style="width:26px;height:26px;padding:0;">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          </button>
-          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:var(--td);"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-      </div>
-    </div>`).join('');
+  /* B80 (Mike): de barras a tabela, com contornos — contacto, email, NIF, quantos preços
+     e quantos orçamentos tem cada um. A linha abre a ficha; «Preços» abre os artigos.
+     O nome passa pelo _esc porque um "&" ou um "<" no nome partia a lista inteira. */
+  const tdM='font-family:var(--mono);font-size:11px;color:var(--ts);';
+  const num=function(n){return n?'<b style="color:var(--tp);font-family:var(--mono);">'+n+'</b>':'<span style="color:var(--td);">—</span>';};
+  el.innerHTML='<div class="card" style="padding:0;overflow-x:auto;"><table><thead><tr>'
+    +'<th>Fornecedor</th><th>Contacto</th><th>Email</th><th>NIF</th><th style="text-align:center;">Preços</th><th style="text-align:center;">Orçamentos</th><th></th>'
+    +'</tr></thead><tbody>'
+    +DB_FORN.map(function(f){
+      return '<tr onclick="oc_abrirForn('+f.id+')" style="cursor:pointer;">'
+        +'<td style="font-weight:700;color:var(--gnf);">'+_esc(f.nome)+'</td>'
+        +'<td style="color:var(--ts);">'+(f.cont?_esc(f.cont):'—')+'</td>'
+        +'<td style="color:var(--ts);">'+(f.email?_esc(f.email):'—')+'</td>'
+        +'<td style="'+tdM+'">'+(f.nif?_esc(f.nif):'—')+'</td>'
+        +'<td style="text-align:center;">'+num((f.precos||[]).length)+'</td>'
+        +'<td style="text-align:center;">'+num(mapaFornContagem(f.nome))+'</td>'
+        +'<td style="text-align:right;white-space:nowrap;">'
+          +'<button class="oc-lnk" title="Artigos e preços" onclick="event.stopPropagation();faAbrir('+f.id+')">Preços</button> '
+          +'<button class="oc-lnk" title="Ficha do fornecedor" onclick="event.stopPropagation();oc_abrirForn('+f.id+')">Ficha ›</button>'
+        +'</td></tr>';
+    }).join('')
+    +'</tbody></table></div>';
 }
-
 function oc_novoForn(){
   fornSel=null;
   document.getElementById('m-forn-tt').textContent='Novo fornecedor';
@@ -11787,6 +11818,9 @@ function depBadge(d){const c=DEP_CFG[d]||DEP_CFG.Geral;const cor=DEP_COR[d]||'va
   return`<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono);background:rgba(255,255,255,.05);color:${cor};">${c.lbl||d}</span>`;}
 
 function oc_rPrec(){
+  /* B80: o título conta os artigos. */
+  const _ct=document.getElementById('prec-conta');
+  if(_ct)_ct.innerHTML=DB_PREC.length?'<b>'+DB_PREC.length+'</b> '+(DB_PREC.length===1?'artigo':'artigos'):'';
   const el=document.getElementById('prec-tbody');if(!el)return;
   el.innerHTML=DB_PREC.map(function(p){
     var orig=p.origem||'Manual';
@@ -11840,50 +11874,10 @@ function delPrec(){
 // ============================================================
 // TRACKING
 // ============================================================
-function rTrack(){
-  const ano=getYearSel('track-ano',DB_ORC,'data');
-  const orcs=DB_ORC.filter(o=>parseInt(o.data.split('-')[0])===ano);
-  oc_updateCounts();
-  const met=document.getElementById('track-metrics');
-  if(met){
-    const tot=orcs.length;const adj=orcs.filter(o=>o.estado==='Adjudicado');
-    const totalAdj=adj.reduce((s,o)=>s+orcVenda(o),0);
-    // "Em aberto" = ainda por enviar, na nossa mao. Substituiu o "Valor enviado"
-    // (soma dos que estavam no estado Enviado) a pedido do Mike, 2026-08-31.
-    const emAberto=orcs.filter(o=>o.estado==='Em aberto').length;
-    met.innerHTML=`
-      <div class="metric"><div class="ml">Orçamentos ${ano}</div><div class="mv">${tot}</div></div>
-      <div class="metric"><div class="ml">Adjudicados</div><div class="mv" style="color:var(--gnf);">${adj.length}</div></div>
-      <div class="metric"><div class="ml">Valor adjudicado</div><div class="mv">${fmtEur(totalAdj)}</div></div>
-      <div class="metric"><div class="ml">Em aberto</div><div class="mv" style="color:var(--amf);">${emAberto}</div></div>
-      <div class="metric"><div class="ml">Taxa de adjudicação</div><div class="mv">${tot?Math.round(adj.length/tot*100):0}%</div></div>`;
-  }
-  const el=document.getElementById('track-tbody');if(!el)return;
-  if(!orcs.length){el.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--td);">Sem orçamentos em ${ano}.</td></tr>`;return;}
-  // Mais recente no topo (decisao do Mike, 2026-09-01). Empate na data: o numero
-  // mais alto primeiro, que e o mais recentemente criado.
-  const orcsOrd=orcs.slice().sort(function(a,b){
-    var d=(b.data||'').localeCompare(a.data||'');
-    return d!==0?d:((b.num||'').localeCompare(a.num||''));
-  });
-  el.innerHTML=orcsOrd.map(o=>`
-    <tr onclick="abrirEditor(${o.id})" style="cursor:pointer;">
-      <td class="val-c" style="font-size:12px;">${_esc(o.num)}</td>
-      <td style="color:var(--ts);font-family:var(--mono);font-size:12px;">${fmtDate(o.data)}</td>
-      <td style="font-weight:600;">${_esc(orcFornecedor(o))}</td>
-      <td style="color:var(--ts);">${_esc(o.evento)||'—'}</td>
-      <td class="val-c">${fmtEur(orcVenda(o))}</td>
-      <td>
-        <select onchange="event.stopPropagation();oc_setEstadoOrc(${o.id},this.value)" style="background:var(--navy3);border:2px solid var(--bl);border-radius:4px;color:${(S_CFG[o.estado]||{}).col||'var(--tp)'};font-size:11px;padding:4px 8px;outline:none;font-family:var(--font);font-weight:700;">
-          ${ESTADOS.map(e=>`<option value="${e}"${e===o.estado?' selected':''}>${e}</option>`).join('')}
-        </select>
-      </td>
-      <td>
-        <input value="${_escA(o.obs)}" onclick="event.stopPropagation()" onchange="trackObs(${o.id},this.value)" placeholder="Ex: resposta até dia 8" style="background:var(--navy3);border:2px solid var(--bl);border-radius:4px;color:var(--ts);font-size:12px;padding:4px 8px;outline:none;width:180px;font-family:var(--font);">
-      </td>
-    </tr>`).join('');
-}
-function oc_setEstadoOrc(id,est){const o=DB_ORC.find(x=>x.id===id);if(o){o.estado=est;rTrack();rMapa();}}
+function oc_setEstadoOrc(id,est){const o=DB_ORC.find(x=>x.id===id);if(o){o.estado=est;
+  /* B80: o estado muda-se na lista de Orçamentos (era no Tracking) e grava-se logo. */
+  if(typeof autosaveLigado==='function'&&autosaveLigado()&&typeof autosaveGuardar==='function'){try{autosaveGuardar();}catch(e){}}
+  oc_rOrcList();rMapa();}}
 /* Observacoes do Tracking. Nota de acompanhamento, autonoma por decisao do Mike
    (2026-08-31): vive so nesta coluna, nao entra no editor nem no PDF. Fica guardada
    no proprio orcamento (o.obs), por isso viaja na copia de seguranca e na nuvem —
@@ -12073,38 +12067,88 @@ function orcVerificacoesHTML(){
    de orcamento — um campo que NINGUEM le: servia o markup por evento, removido a
    2026-09-01. So era alimentado pela importacao de Excel, que saiu a 2026-09-03.
    Sairam as duas: a barra das Definicoes primeiro, o codigo depois. (ponto 11) */
+/* B80 — o orçamento perdeu o evento?
+   'desligado': o evento foi apagado (o apagarEvento marca evDesligado) ou o número
+                aponta para um evento que já não existe. NÃO conta nos mapas.
+   'solto':     ainda não foi ligado a nenhum evento. Conta pela data escrita (regra Y),
+                mas avisa-se.
+   '':          ligado a um evento que existe. */
+function orcSemEvento(o){
+  if(!o)return '';
+  if(o.evDesligado)return 'desligado';
+  if(o.evId===null||o.evId===undefined||o.evId==='')return 'solto';
+  var _evs=(typeof evs!=='undefined'&&Array.isArray(evs))?evs:[];
+  return _evs.some(function(e){return e&&e.id===o.evId;})?'':'desligado';
+}
+/* B80 — filtro por estado na lista (o que era o Tracking). '' = todos. */
+var orcEstFiltro='';
+function orcFiltrarEstado(e){orcEstFiltro=e||'';oc_rOrcList();}
 function oc_rOrcList(){
   const ano=getYearSel('orc-ano',DB_ORC,'data');
   oc_updateCounts();
-  const orcs=DB_ORC.filter(function(o){return parseInt(o.data.split('-')[0])===ano;});
+  const todos=DB_ORC.filter(function(o){return parseInt(o.data.split('-')[0])===ano;});
+  const orcs=orcEstFiltro?todos.filter(function(o){return o.estado===orcEstFiltro;}):todos;
   const el=document.getElementById('orc-list-body');if(!el)return;
+  /* B80: o título conta os orçamentos do ano. */
+  const _ct=document.getElementById('orc-conta');
+  if(_ct)_ct.innerHTML=todos.length?'<b>'+todos.length+'</b> '+(todos.length===1?'orçamento':'orçamentos')+' · '+ano:'';
+  /* B80: os estados em botões, com a contagem de cada um (o que os caixotes do Tracking
+     repetiam). Usa os cinco estados do Mike. */
+  const chips='<div class="oc-chips">'+[''].concat(TRACK_ESTADOS).map(function(e){
+    var n=e?todos.filter(function(o){return o.estado===e;}).length:todos.length;
+    return '<button class="oc-chip'+(e===orcEstFiltro?' on':'')+'" onclick="orcFiltrarEstado(\''+e+'\')">'+(e||'Todos')+'<i>'+n+'</i></button>';
+  }).join('')+'</div>';
+  /* B80: os orçamentos sem evento ficam à vista no topo. */
+  const _desl=todos.filter(function(o){return orcSemEvento(o)==='desligado';});
+  const _solt=todos.filter(function(o){return orcSemEvento(o)==='solto';});
+  const avisoEv=(_desl.length||_solt.length)
+    ?'<div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--rdf);border-radius:10px;padding:9px 14px;margin-bottom:14px;font-size:12px;color:var(--ts);">'
+      +(_desl.length?'<div><b style="color:var(--rdf);">⚠ '+_desl.length+' '+(_desl.length===1?'orçamento perdeu o evento':'orçamentos perderam o evento')+'</b> (evento apagado) — não '+(_desl.length===1?'conta':'contam')+' nos mapas: '+_desl.slice(0,6).map(function(o){return _esc(o.num||'');}).join(', ')+(_desl.length>6?'…':'')+'</div>':'')
+      +(_solt.length?'<div style="margin-top:'+(_desl.length?'3px':'0')+';"><b style="color:var(--amf);">'+_solt.length+' sem evento ligado</b> — '+(_solt.length===1?'conta':'contam')+' pela data escrita; liga-'+(_solt.length===1?'o':'os')+' no editor: '+_solt.slice(0,6).map(function(o){return _esc(o.num||'');}).join(', ')+(_solt.length>6?'…':'')+'</div>':'')
+      +'</div>'
+    :'';
   if(!orcs.length){
-    el.innerHTML=orcVerificacoesHTML()+'<div class="empty"><div class="empty-icon">📄</div><div class="empty-title">Sem orçamentos em '+ano+'</div><div class="empty-sub">Clica em "+ Novo orçamento" para criar.</div></div>';
+    el.innerHTML=chips+orcVerificacoesHTML()+avisoEv+'<div class="empty"><div class="empty-icon">📄</div><div class="empty-title">'+(orcEstFiltro?'Sem orçamentos «'+orcEstFiltro+'» em '+ano:'Sem orçamentos em '+ano)+'</div><div class="empty-sub">Clica em "+ Novo orçamento" para criar.</div></div>';
     return;
   }
-  var svgP='<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
-  var svgD='<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>';
-  var svgX='<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+  var svgP='<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+  var svgD='<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>';
+  var svgX='<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   var rows=orcOrdenar(orcs).map(function(o){
+    var sev=orcSemEvento(o);
+    var evCel=sev==='desligado'
+      ?'<span class="oc-semev">⚠ evento apagado — não conta nos mapas</span>'+(o.evento?'<div style="font-size:11px;color:var(--td);">'+_esc(o.evento)+'</div>':'')
+      :(sev==='solto'
+        ?(o.evento?_esc(o.evento)+' ':'')+'<span class="oc-solto">· sem evento ligado</span>'
+        :_esc(o.evento||'—'));
+    /* B80: um orçamento só com linhas de Custo SUD tem venda zero — diz-se o que é e
+       quanto custou, em vez de «€0,00». */
+    var venda=orcVenda(o), custo=orcCustoSUDReal(o);
+    var totCel=(!venda&&custo>0)
+      ?'<span class="oc-sc" title="Só tem linhas de Custo SUD: material alugado que a SUD absorve, sem venda ao cliente">só Custo SUD · '+fmtEur(custo)+'</span>'
+      :fmtEur(venda);
+    var col=(S_CFG[o.estado]||{}).col||'var(--tp)';
     return '<tr onclick="abrirEditor('+o.id+')" style="cursor:pointer;">'
-      +'<td class="val-c" style="font-size:12px;">'+o.num+'</td>'
+      +'<td class="val-c" style="font-size:12px;">'+_esc(o.num)+'</td>'
       +'<td style="color:var(--ts);font-family:var(--mono);font-size:12px;white-space:nowrap;">'+fmtDate(o.data)+'</td>'
-      +'<td>'+sBadge(o.estado)+'</td>'
       +'<td style="font-weight:700;">'+_esc(orcFornecedor(o))+'</td>'
-      +'<td style="color:var(--ts);">'+_esc(o.evento||'—')+'</td>'
-      +'<td class="val-c">'+fmtEur(orcVenda(o))+'</td>'
-      +'<td style="color:var(--td);font-size:11px;text-align:center;">'+o.linhas.length+'</td>'
-      +'<td style="white-space:nowrap;">'
-        +'<button class="btn-ic" title="Imprimir" onclick="event.stopPropagation();printOrc('+o.id+',&quot;print&quot;)" style="width:28px;height:28px;padding:0;">'+svgP+'</button>'
-        +'<button class="btn-ic" title="Exportar PDF" onclick="event.stopPropagation();printOrc('+o.id+',&quot;pdf&quot;)" style="width:28px;height:28px;padding:0;margin-left:6px;">'+svgD+'</button>'
-        +'<button class="oc-del" title="Remover orçamento" onclick="event.stopPropagation();oc_delOrcLista('+o.id+')">'+svgX+'</button>'
-      +'</td>'
+      +'<td style="color:var(--ts);">'+evCel+'</td>'
+      +'<td class="val-c" style="text-align:right;white-space:nowrap;">'+totCel+'</td>'
+      +'<td><select class="oc-esel" onclick="event.stopPropagation()" onchange="event.stopPropagation();oc_setEstadoOrc('+o.id+',this.value)" style="color:'+col+';">'
+        +ESTADOS.map(function(e){return '<option value="'+e+'"'+(e===o.estado?' selected':'')+'>'+e+'</option>';}).join('')
+      +'</select></td>'
+      +'<td><input class="oc-obs" value="'+_escA(o.obs)+'" onclick="event.stopPropagation()" onchange="trackObs('+o.id+',this.value)" placeholder="Ex: resposta até dia 8"></td>'
+      +'<td><div class="oc-ac">'
+        +'<button title="Imprimir" onclick="event.stopPropagation();printOrc('+o.id+',&quot;print&quot;)">'+svgP+'</button>'
+        +'<button title="Exportar PDF" onclick="event.stopPropagation();printOrc('+o.id+',&quot;pdf&quot;)">'+svgD+'</button>'
+        +'<button class="x" title="Remover orçamento" onclick="event.stopPropagation();oc_delOrcLista('+o.id+')">'+svgX+'</button>'
+      +'</div></td>'
       +'</tr>';
   }).join('');
-  el.innerHTML=orcVerificacoesHTML()
+  el.innerHTML=chips+orcVerificacoesHTML()+avisoEv
     +'<div class="card" style="padding:0;overflow-x:auto;">'
     +'<table><thead><tr>'
-    +'<th>Nº</th><th>Data</th><th>Estado</th><th>Fornecedor</th><th>Evento</th><th>Total s/ IVA</th><th>Linhas</th><th></th>'
+    +'<th>Nº</th><th>Data</th><th>Fornecedor</th><th>Evento</th><th style="text-align:right;">Total s/ IVA</th><th>Estado</th><th>Observações</th><th></th>'
     +'</tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
@@ -12228,7 +12272,7 @@ function _fecharEditorEcra(){
   orcSnapshot=null;
   document.getElementById('orc-editor-section').style.display='none';
   document.getElementById('orc-list-section').style.display='block';
-  oc_rOrcList();rTrack();rMapa();
+  oc_rOrcList();rMapa();
 }
 /* Repoe um orcamento a partir da fotografia, SEM trocar o objeto: o DB_ORC e o
    orcSel apontam para este mesmo objeto, por isso tem de ser alterado no sitio. */
@@ -12724,7 +12768,17 @@ function orcCalc(o){
    comparação escrita à mão, de propósito — não têm razão nenhuma, por agora,
    para saber que estatutos existem. */
 function orcEntraNosMapas(o){
-  return !!(o && o.estado==='Adjudicado');
+  if(!(o && o.estado==='Adjudicado'))return false;
+  /* B80 (Mike, 2026-12-02): um orçamento cujo evento foi apagado deixa de contar nos
+     mapas — em todos, porque todos passam por aqui. Um orçamento ainda NÃO ligado a
+     nenhum evento continua a contar pela data escrita (regra Y), só com aviso.
+     «Desligado» = o apagarEvento marcou-o, ou o número aponta para um evento que já
+     não existe (só se verifica quando a lista de eventos está carregada). */
+  if(o.evDesligado)return false;
+  if(o.evId!==null&&o.evId!==undefined&&o.evId!==''
+     &&typeof evs!=='undefined'&&Array.isArray(evs)&&evs.length
+     &&!evs.some(function(e){return e&&e.id===o.evId;}))return false;
+  return true;
 }
 /* B48 (2026-10-05, pedido do Mike) — ORÇAMENTOS COM ESTATUTO FORA DO «ANO».
    Os orçamentos adjudicados com estatuto diferente de «Normal» (Pool,
@@ -12964,7 +13018,7 @@ function oc_delOrcLista(id){
     var i=DB_ORC.findIndex(function(x){return x.id===id;});
     if(i>=0)DB_ORC.splice(i,1);
     if(typeof orcGravar==='function')orcGravar();
-    oc_rOrcList();if(typeof rTrack==='function')rTrack();if(typeof rMapa==='function')rMapa();
+    oc_rOrcList();if(typeof rMapa==='function')rMapa();
     if(typeof showToast==='function')showToast((o.num||'Orçamento')+' removido.','ok');
   });
 }
@@ -13095,6 +13149,10 @@ function rMapa(){
   // momento em que um valor deixa de ser hipotese. Os que estao em aberto ou
   // enviados contam-se no Tracking; aqui misturavam real com hipotetico na mesma soma.
   let orcs=DB_ORC.filter(o=>parseInt(o.data.split('-')[0])===ano&&orcEntraNosMapas(o));
+  /* B80: todos os do ano (qualquer estado) e os adjudicados — para a taxa de adjudicação
+     e para o «Fora destes números» (o que o Tracking mostrava). */
+  const _todosAno=DB_ORC.filter(function(o){return o.data&&parseInt(o.data.split('-')[0])===ano;});
+  const _adjAno=_todosAno.filter(function(o){return o.estado==='Adjudicado';});
   // O filtro actua so nas barras da tabela; as metricas e o historico por ano
   // continuam a cobrir o ano inteiro.
   let orcsBarras=mapaFornFiltro?orcs.filter(function(o){return fornIgual(orcFornecedor(o),mapaFornFiltro);}):orcs;
@@ -13131,8 +13189,11 @@ function rMapa(){
       '<div class="metric"><div class="ml">Peso no ano</div>'
       +'<div class="mv">'+(vendaAno?Math.round(tv/vendaAno*100)+'%':'—')+'</div>'
       +'<div class="ms">de '+fmtEur(vendaAno)+' adjudicados em '+ano+'</div></div>';
+    /* B80 — o 1.º cartão junta o que era o Tracking: quantos orçamentos entram no mapa,
+       de quantos do ano (em qualquer estado), e a taxa de adjudicação. */
+    const _taxa=_todosAno.length?Math.round(_adjAno.length/_todosAno.length*100):0;
     met.innerHTML=`
-      <div class="metric"><div class="ml">Orçamentos</div><div class="mv">${orcsBarras.length}</div></div>
+      <div class="metric"><div class="ml">Orçamentos no mapa</div><div class="mv">${orcsBarras.length}</div><div class="ms">de ${_todosAno.length} · <b style="color:var(--gnf);">${_taxa}%</b> adjudicados</div></div>
       <div class="metric real"><div class="ml">Valor venda</div><div class="mv">${fmtEur(tv)}</div></div>
       <div class="metric"><div class="ml">Markup ${EST}</div><div class="mv" style="color:var(--amf);">${fmtEur(tmk)}</div></div>
       <div class="metric"><div class="ml">Custo SUD</div><div class="mv" style="color:var(--rdf);">${fmtEur(tc)}</div></div>
@@ -13144,7 +13205,19 @@ function rMapa(){
      — e a poder mudá-lo. Fica-lhe a parte que os chips não dizem e que vale a
      pena repetir: este ecrã só conta orçamentos adjudicados. */
   const ambEl=document.getElementById('mapa-ambito');
-  if(ambEl)ambEl.textContent='Só adjudicados';
+  if(ambEl)ambEl.textContent='Só adjudicados com evento';
+  /* B80 — o que fica de fora dos números de cima: os outros estados e os adjudicados
+     que perderam o evento (o Em aberto do Tracking passou para aqui). */
+  const foraEl=document.getElementById('mapa-fora');
+  if(foraEl){
+    const _partes=TRACK_ESTADOS.filter(function(e){return e!=='Adjudicado';}).map(function(e){
+      var n=_todosAno.filter(function(o){return o.estado===e;}).length;
+      return '<b style="color:'+((S_CFG[e]||{}).col||'var(--tp)')+';">'+n+'</b> '+e.toLowerCase();
+    });
+    const _nDesl=_adjAno.filter(function(o){return orcSemEvento(o)==='desligado';}).length;
+    _partes.push('<b style="color:var(--rdf);">'+_nDesl+'</b> '+(_nDesl===1?'adjudicado':'adjudicados')+' sem evento');
+    foraEl.innerHTML='Fora destes números: '+_partes.join(' · ');
+  }
   mapaRenderFiltros();
   const el=document.getElementById('mapa-tbody');if(!el)return;
   if(!orcsBarras.length){el.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--td);">${mapaFornFiltro?'Sem orçamentos adjudicados de '+_esc(mapaFornFiltro)+' em '+ano+'.':'Sem orçamentos adjudicados em '+ano+'.'}</td></tr>`;return;}
@@ -13690,7 +13763,6 @@ function ocGtNav(id,el){
   // um fornecedor — mesma regra que os Orcamentos ja seguem para o editor.
   if(id==='forn'){faForn=null;var _fa=document.getElementById('forn-artigos-section');if(_fa)_fa.style.display='none';var _fl=document.getElementById('forn-list-section');if(_fl)_fl.style.display='';oc_rForn();}
   if(id==='prec')oc_rPrec();
-  if(id==='track')rTrack();
   if(id==='orc'){var _ls=document.getElementById('orc-list-section');if(_ls)_ls.style.display='';var _es=document.getElementById('orc-editor-section');if(_es)_es.style.display='none';oc_rOrcList();}
   if(id==='mapa')rMapa();
   if(typeof _navPush==='function')_navPush('oc:'+id,function(){ocGtNav(id,el);});
