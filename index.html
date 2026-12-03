@@ -2790,6 +2790,90 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #page-settings .df-f label{display:block;font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--td);margin-bottom:5px;}
 #page-settings .df-f input{width:100%;box-sizing:border-box;border:none;border-radius:9px;background:rgba(255,255,255,.05);color:var(--tp);font:13px var(--font);padding:9px 11px;outline:none;}
 #page-settings .df-f input:focus{background:rgba(255,255,255,.08);}
+/* ===== B86 (2026-12-03, decisão do Mike) — Definições › Regras do ano =====
+   A mesma linguagem dos cartões das Definições. Âmbito: #page-regras. */
+#page-regras .rg-cab{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px;}
+#page-regras .rg-ds{font-size:12px;color:var(--td);margin-top:4px;max-width:820px;line-height:1.5;}
+#page-regras .rg-ds b{color:var(--ts);}
+#page-regras .df-conta{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--ts);margin-left:12px;}
+#page-regras .df-conta b{color:var(--gnf);font-weight:700;}
+#page-regras .df-conta b.c{color:var(--amf);}
+#page-regras .rg-ano{display:flex;align-items:center;gap:6px;flex:none;}
+#page-regras .rg-ano select{border:none;border-radius:10px;background:rgba(255,255,255,.035);color:var(--tp);font:700 13px var(--mono);padding:7px 10px;}
+#page-regras .rg-heranca{font-size:12px;color:var(--amf);margin:8px 0 0;}
+#page-regras .rg-heranca b{color:var(--tp);}
+#page-regras .rg-sec{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cl);margin:22px 0 10px;}
+#page-regras .rg-card{background:var(--navy2);border:1px solid var(--border);border-radius:12px;margin-bottom:10px;}
+#page-regras .rg-row{display:flex;align-items:flex-start;gap:15px;padding:15px 18px;}
+#page-regras .rg-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;}
+#page-regras .rg-tx{flex:1;min-width:0;}
+#page-regras .rg-tx>b{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tp);}
+#page-regras .rg-tx small{display:block;color:var(--ts);font-size:12px;margin-top:3px;line-height:1.45;}
+#page-regras .rg-ac{flex:none;align-self:center;}
+#page-regras .rg-pill{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);color:var(--ts);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#page-regras .rg-pill:hover{color:var(--tp);background:rgba(255,255,255,.06);}
+#page-regras .rg-prim{border:none;border-radius:10px;padding:9px 18px;background:var(--cl);color:var(--navy);font:700 12.5px var(--font);cursor:pointer;white-space:nowrap;}
+#page-regras .rg-prim:hover{filter:brightness(1.08);}
+#page-regras .rg-dois{display:grid;grid-template-columns:220px 1fr;gap:14px;margin-top:12px;}
+#page-regras .rg-dois .cfz{margin:0;}
+#page-regras .rg-l{font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ts);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+#page-regras .rg-esc{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;color:var(--ts);}
+#page-regras .rg-esc .k{width:62px;}
+#page-regras .rg-esc .u{color:var(--td);font-family:var(--mono);font-size:12px;}
+#page-regras .rg-esc .seta{color:var(--cl);font-weight:700;margin:0 6px;}
+#page-regras .rg-esc .lim{width:96px;text-align:right;font:700 13px var(--mono);color:var(--tp);padding:7px 9px;}
+#page-regras .rg-esc input{border:none;border-radius:9px;background:rgba(255,255,255,.05);color:var(--tp);font:13px var(--mono);padding:7px 9px;outline:none;text-align:right;width:110px;}
+#page-regras .rg-esc input:focus{background:rgba(255,255,255,.08);}
+#page-regras .rg-esc .rg-lim{width:96px;}
+#page-regras .rg-esc .rg-pc{width:64px;}
+#page-regras .rg-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:12px;}
+#page-regras .rg-f label{display:block;font:700 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--td);margin-bottom:2px;}
+#page-regras .rg-nota{font:10.5px var(--mono);color:var(--td);}
+#page-regras .rg-tab{width:100%;border-collapse:collapse;margin-top:10px;}
+#page-regras .rg-tab th{text-align:left;font:700 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--td);padding:8px 10px 6px;border-bottom:1px solid var(--border);background:none;}
+#page-regras .rg-tab td{padding:6px 10px;border-bottom:1px solid rgba(42,61,84,.55);color:var(--ts);font-size:12.5px;}
+#page-regras .rg-tab tbody tr:last-child td{border-bottom:none;}
+#page-regras .rg-tab td.n{color:var(--tp);font-weight:600;}
+#page-regras .rg-tab td.m{font-family:var(--mono);font-size:11.5px;}
+#page-regras .rg-tab .ar{text-align:right;}
+#page-regras .rg-tab input{width:110px;border:none;border-radius:8px;background:rgba(255,255,255,.05);color:var(--tp);font:12px var(--mono);padding:5px 8px;text-align:right;outline:none;}
+#page-regras .rg-fim{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px;}
+#page-regras .rg-fim span{font-size:12px;color:var(--amf);}
+/* ===== B86b — passagem de ano: o aviso e o assistente. Âmbito: .pa-aviso e #m-pa. */
+.pa-aviso{position:fixed;right:22px;bottom:22px;z-index:700;display:flex;align-items:center;gap:12px;max-width:520px;
+  background:var(--navy2);border:1px solid var(--cl);border-radius:12px;padding:13px 15px;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+.pa-aviso .pa-av-tx{flex:1;min-width:0;font-size:12px;color:var(--ts);line-height:1.45;}
+.pa-aviso .pa-av-tx b{display:block;font-size:14px;color:var(--tp);}
+.pa-aviso .pa-b1,#m-pa .pa-b1{border:none;border-radius:10px;padding:8px 15px;background:var(--cl);color:var(--navy);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+.pa-aviso .pa-b2,#m-pa .pa-b2{border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.05);color:var(--ts);font:700 12px var(--font);cursor:pointer;white-space:nowrap;}
+#m-pa .pa-modal{width:640px;max-width:95vw;}
+#m-pa .pa-cab{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+#m-pa .pa-eye{font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cl);}
+#m-pa .pa-tit{font-size:20px;font-weight:700;color:var(--tp);font-family:var(--mono);}
+#m-pa .pa-passos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+#m-pa .pa-ps{border:none;border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.03);color:var(--td);font:600 11.5px var(--font);cursor:pointer;display:flex;align-items:center;gap:7px;}
+#m-pa .pa-ps span{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);font:700 10px var(--mono);}
+#m-pa .pa-ps.on{color:var(--tp);background:rgba(255,255,255,.07);}
+#m-pa .pa-ps.on span{background:var(--cl);color:var(--navy);}
+#m-pa .pa-ps.feito span{background:rgba(82,196,122,.2);color:var(--gnf);}
+#m-pa .pa-corpo{min-height:190px;font-size:13px;color:var(--ts);line-height:1.55;}
+#m-pa .pa-corpo p{margin:0 0 12px;}
+#m-pa .pa-corpo b{color:var(--tp);}
+#m-pa .pa-ac{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px;}
+#m-pa .pa-nota{font-size:11.5px;color:var(--td);margin-top:8px;}
+#m-pa .pa-tab{width:100%;border-collapse:collapse;}
+#m-pa .pa-tab td{padding:7px 8px;border-bottom:1px solid rgba(42,61,84,.55);font-size:12.5px;vertical-align:middle;}
+#m-pa .pa-tab td:first-child{color:var(--ts);}
+#m-pa .pa-tab td:last-child{color:var(--tp);font-family:var(--mono);font-size:12px;text-align:right;}
+#m-pa .pa-tab small{color:var(--td);font-family:var(--mono);}
+#m-pa .pa-seg{white-space:nowrap;}
+#m-pa .pa-seg button{border:none;padding:6px 10px;background:rgba(255,255,255,.04);color:var(--td);font:700 11px var(--font);cursor:pointer;}
+#m-pa .pa-seg button:first-child{border-radius:8px 0 0 8px;}
+#m-pa .pa-seg button:last-child{border-radius:0 8px 8px 0;}
+#m-pa .pa-seg button.on{background:var(--cl);color:var(--navy);}
+#m-pa .pa-lst{margin:0;padding-left:4px;list-style:none;}
+#m-pa .pa-lst li{margin:4px 0;}
+#m-pa .pa-pe{display:flex;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
 /* ===== B85 (2026-12-02, pedido do Mike) — o estado da gravação na barra das abas =====
    Centrado no espaço livre entre as setas e o relógio, com o contorno dos cartões das
    Definições. Âmbito: .nav-wrap. */
@@ -2882,7 +2966,6 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   </div>
   <div class="subnav" id="sn-rh" style="display:none;">
     <div class="snb on" onclick="gt('rh-eq',this,'sn-rh')">Equipa técnica</div>
-    <div class="snb" onclick="gt('rh-ts',this,'sn-rh')">Tabela de serviços</div>
     <div class="snb" id="snb-rh-ms" onclick="gt('rh-ms',this,'sn-rh')">Mapa de serviços</div>
     <div class="snb" onclick="gt('rh-os',this,'sn-rh');osAbrirAba();">Outros serviços</div>
   </div>
@@ -2901,6 +2984,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   <!-- B84: Definições · Cálculos · Mapa da aplicação passam a sub-abas (eram páginas com «‹ Definições»). -->
   <div class="subnav" id="sn-settings" style="display:none;">
     <div class="snb on" id="snb-def-settings" onclick="defGtNav('settings')">Definições</div>
+    <div class="snb" id="snb-def-regras" onclick="defGtNav('regras')">Regras do ano</div>
     <div class="snb" id="snb-def-calc" onclick="defGtNav('calc')">Cálculos</div>
     <div class="snb" id="snb-def-mapaapp" onclick="defGtNav('mapaapp')">Mapa da aplicação</div>
   </div>
@@ -3018,6 +3102,51 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     </div>
 
     <!-- CÁLCULOS -->
+    <!-- REGRAS DO ANO — B86 (2026-12-03, decisão do Mike): tudo o que muda de um ano para o outro,
+         num só sítio. Veio para aqui o painel «IVA e markup» dos Orçamentos e a «Tabela de serviços»
+         dos Recursos humanos (os ids de sempre ficam: cfg-iva, markup-rules, ts-luz…). -->
+    <div class="page" id="page-regras">
+      <div class="rg-cab"><div style="margin-right:auto;min-width:0;">
+        <div class="st">Regras do ano<span class="df-conta" id="rg-conta"></span></div>
+        <div class="rg-ds">Tudo o que pode mudar de um ano para o outro. Mudar um ano não mexe nos outros. Um orçamento usa as regras do ano da <b>sua data</b>; um serviço da equipa, as do ano <b>do serviço</b>.</div></div>
+        <div class="rg-ano"><button class="rg-pill" title="Abrir o assistente da passagem de ano" onclick="paAbrir()" style="margin-right:8px;">Passagem de ano…</button>
+          <button class="rg-pill" title="Ano anterior" onclick="rgPassoAno(-1)">‹</button>
+          <select id="rg-ano" title="Ano das regras" onchange="rgMudarAno(this.value)"></select>
+          <button class="rg-pill" title="Ano seguinte" onclick="rgPassoAno(1)">›</button></div></div>
+      <div id="cfg-heranca" class="rg-heranca"></div>
+
+      <div class="rg-sec">Orçamentos</div>
+      <div class="rg-card"><div class="rg-row"><div class="rg-ic" style="color:var(--cl);background:color-mix(in srgb, var(--cl) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+        <div class="rg-tx"><b>IVA e estimativa de markup</b><small>O markup é uma estimativa por escalão do valor base de cada orçamento.</small>
+          <div class="rg-dois">
+            <div class="cfz zdoc"><div class="rg-l">IVA <span class="cfz-pin zdoc">vai no orçamento</span></div>
+              <div class="rg-esc"><input type="number" id="cfg-iva" min="0" max="100" class="rg-pc"><span class="u">%</span></div></div>
+            <div class="cfz zint"><div class="rg-l">Estimativa de markup <span class="cfz-pin zint">não sai do SUD</span></div>
+              <div id="markup-rules"></div>
+              <button class="cfz-add" onclick="addMarkupRule()">+ Escalão</button></div>
+          </div></div></div></div>
+      <div class="rg-card"><div class="rg-row"><div class="rg-ic" style="color:var(--blf);background:color-mix(in srgb, var(--blf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+        <div class="rg-tx"><b>Preçário SUD</b><small>Os preços não são por ano: cada orçamento guarda os preços das suas linhas, por isso mudar o preçário nunca muda um orçamento já feito.</small></div>
+        <div class="rg-ac"><button class="rg-pill" onclick="rgAbrirPrecario()">Abrir o Preçário ›</button></div></div></div>
+
+      <div class="rg-sec">Equipa técnica</div>
+      <div class="rg-card"><div class="rg-row"><div class="rg-ic" style="color:var(--gnf);background:color-mix(in srgb, var(--gnf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 7a7 7 0 1 0 0 10"/><line x1="4" y1="10" x2="14" y2="10"/><line x1="4" y1="14" x2="14" y2="14"/></svg></div>
+        <div class="rg-tx"><b>Tabela de serviços <span class="tsn-eti herd" id="ts-estado"></span></b><small>O que custa cada serviço e as horas extra.</small>
+          <div class="rg-tres">
+            <div class="rg-f"><label>Luz · por serviço</label><div class="rg-esc"><span class="u">€</span><input id="ts-luz" type="number" step="0.01"></div></div>
+            <div class="rg-f"><label>Áudio · por serviço</label><div class="rg-esc"><span class="u">€</span><input id="ts-audio" type="number" step="0.01"></div></div>
+            <div class="rg-f"><label>Vídeo · por serviço</label><div class="rg-esc"><span class="u">€</span><input id="ts-video" type="number" step="0.01"></div></div>
+            <div class="rg-f"><label>Hora extra conta a partir de</label><div class="rg-esc"><input id="ts-hlim" type="number" step="0.5" min="0"><span class="u">horas</span></div><div class="rg-nota" id="ts-hlim-nota"></div></div>
+            <div class="rg-f"><label>Hora extra · 60 minutos</label><div class="rg-esc"><span class="u">€</span><input id="ts-hex" type="number" step="0.01"></div></div>
+            <div class="rg-f"><label>Meia hora extra · 30 minutos</label><div class="rg-esc"><span class="u">€</span><input id="ts-h30" type="number" step="0.01"></div><div class="rg-nota">abaixo de 30 minutos não conta</div></div>
+          </div></div></div></div>
+      <div class="rg-card"><div class="rg-row"><div class="rg-ic" style="color:var(--puf);background:color-mix(in srgb, var(--puf) 14%, transparent);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="rg-tx"><b>Cachets próprios dos técnicos</b><small>Só para quem não segue a Tabela — sobrepõem-se a ela (regra K). Vazio = Tabela de serviços. Também se mudam na ficha de cada técnico.</small>
+          <div id="rg-cachets"></div></div></div></div>
+
+      <div class="rg-fim"><span id="rg-fim-nota"></span><button class="rg-prim" id="rg-guardar" onclick="rgGuardar()">Guardar</button></div>
+    </div>
+
     <div class="page" id="page-calc">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px;">
         <div class="st">Cálculos<span class="df-conta" id="calc-conta"></span></div>
@@ -3063,7 +3192,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Escalões em vigor em <span id="calc-esc-ano"></span> <span style="color:var(--gnf);">· lidos do ano</span></div><div id="calc-escaloes" style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;"></div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Base 900&nbsp;€ → 50% → markup 450&nbsp;€. Acrescentas uma linha faturável de 200&nbsp;€: a base passa a 1.100&nbsp;€ e <strong style="color:var(--gnf);">o escalão muda sozinho para 30%</strong> enquanto escreves. Se já tinhas mudado a percentagem à mão, fica como a deixaste.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Um ano, umas taxas</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O IVA e os escalões são <strong style="color:var(--tp);">guardados por ano</strong> e cada orçamento usa os do ano da sua data — mudar as taxas hoje não reescreve o ano passado. Um ano sem taxas próprias <strong style="color:var(--tp);">herda as do último ano que as tenha</strong>: ao abrir 2027 sem tocar em nada, valem as regras de 2026 até as alterares.</div></div>
-          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Ajusta-se: nos <em>Orçamentos</em>, no botão de configurar IVA e markup. As taxas viajam na cópia de segurança.</div>
+          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Ajusta-se: em <em>Definições › Regras do ano</em>. As taxas viajam na cópia de segurança.</div>
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--puf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
@@ -3254,58 +3383,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         </div>
       </div>
 
-      <div class="tab" id="tab-rh-ts">
-        <!-- Um painel só, em vez de dois com pesos diferentes. O ANO passa a ser
-             um controlo com nome, e o estado (herdado / próprio) diz-se por
-             extenso em vez do "·". A linha da consequência é a única coisa no
-             ecrã que explica porque é que estes cinco números importam. -->
-        <div class="tsn-cab">
-          <div>
-            <div class="tsn-tit">
-              <div class="st" style="margin:0;">Tabela de serviços</div>
-              <span class="tsn-eti herd" id="ts-estado">herdado de base</span>
-            </div>
-          </div>
-          <div class="tsn-ctl">
-            <!-- Os valores são POR ANO, como o IVA e os escalões de markup. (2026-09-03) -->
-            <div class="tsn-ano"><span class="tsn-ano-l">Ano</span>
-              <select id="ts-ano" title="Ano dos valores" onchange="tsMudarAno(this.value)"></select></div>
-            <button class="tsn-bsv" title="Guardar os valores deste ano" onclick="saveTS()">Guardar</button>
-          </div>
-        </div>
-
-        <div class="tsn-cx">
-          <div class="tsn-gr"><span>Valor base por departamento</span><span class="l"></span></div>
-          <div class="tsn-lin" style="--mk:var(--dep-luz);">
-            <span class="tsn-pt"></span>
-            <span class="tsn-nm"><span class="n">Operador de Luz</span></span>
-            <span class="tsn-in"><span class="e">€</span><input id="ts-luz" type="number" step="0.01" value="175"></span>
-            <span class="tsn-un">/ serviço</span></div>
-          <div class="tsn-lin" style="--mk:var(--dep-aud);">
-            <span class="tsn-pt"></span>
-            <span class="tsn-nm"><span class="n">Operador de Áudio</span></span>
-            <span class="tsn-in"><span class="e">€</span><input id="ts-audio" type="number" step="0.01" value="150"></span>
-            <span class="tsn-un">/ serviço</span></div>
-          <div class="tsn-lin" style="--mk:var(--dep-vid);">
-            <span class="tsn-pt"></span>
-            <span class="tsn-nm"><span class="n">Operador de Vídeo</span></span>
-            <span class="tsn-in"><span class="e">€</span><input id="ts-video" type="number" step="0.01" value="150"></span>
-            <span class="tsn-un">/ serviço</span></div>
-
-          <div class="tsn-gr"><span>A partir da 13.ª hora</span><span class="l"></span></div>
-          <div class="tsn-lin" style="--mk:var(--copper);">
-            <span class="tsn-pt"></span>
-            <span class="tsn-nm"><span class="n">Hora extra</span><span class="s">60 minutos</span></span>
-            <span class="tsn-in"><span class="e">€</span><input id="ts-hex" type="number" step="0.01" value="25"></span>
-            <span class="tsn-un">/ hora</span></div>
-          <div class="tsn-lin" style="--mk:var(--copper);">
-            <span class="tsn-pt"></span>
-            <span class="tsn-nm"><span class="n">Meia hora extra</span><span class="s">30 minutos</span></span>
-            <span class="tsn-in"><span class="e">€</span><input id="ts-h30" type="number" step="0.01" value="12.5"></span>
-            <span class="tsn-un">/ 30 min</span></div>
-          <div class="tsn-nota">Conta-se a hora inteira a partir da 13.ª; abaixo de 30 minutos não conta.</div>
-        </div>
-      </div>
+      <!-- B86: a «Tabela de serviços» passou para Definições › Regras do ano. -->
       <div class="tab" id="tab-rh-ms">
         <button class="ms-seta esq" title="Deslocar a tabela para a esquerda" onclick="rolarMapa(-1)" aria-label="Deslocar para a esquerda">
           <svg width="30" height="46" viewBox="0 0 30 46" fill="currentColor" aria-hidden="true"><polygon points="26 0 26 46 4 23"/></svg>
@@ -3477,7 +3555,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select class="year-sel" id="orc-ano" onchange="oc_rOrcList()"></select>
             <select class="year-sel" id="orc-sort" title="Organizar orçamentos" onchange="orcSetSort(this.value)"><option value="recente">Mais recente</option><option value="fornecedor">Por fornecedor</option><option value="mes">Por mês</option></select>
-            <button class="oc-pill" title="Configurar IVA e markup" onclick="openIvaPanel(event)">IVA e markup</button>
+            <button class="oc-pill" title="IVA, estimativa de markup e Tabela de serviços — em Definições" onclick="openIvaPanel(event)">Regras do ano ›</button>
             <button class="oc-novo" title="Novo orçamento" onclick="oc_novoOrc()">+ Novo orçamento</button>
           </div>
         </div>
@@ -3730,6 +3808,23 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 </div>
 
 <!-- MODAL TÉCNICO -->
+<!-- B86 — PASSAGEM DE ANO (decisão do Mike, 2026-12-03): o aviso aparece no 1.º arranque de
+     um ano novo (ou à meia-noite de 31/12 com a app aberta) e prepara o ano em 5 passos. -->
+<div class="pa-aviso" id="pa-aviso" style="display:none;">
+  <div class="pa-av-tx"><b id="pa-av-tit">Bem-vindo a 2027</b><span>Prepara o ano novo: regras, cachets e orçamentos em transição.</span></div>
+  <button class="pa-b2" onclick="paMaisTarde()">Mais tarde</button>
+  <button class="pa-b1" onclick="paAbrir()">Preparar ›</button>
+</div>
+<div class="mo" id="m-pa" onclick="if(event.target===this)cm('m-pa')">
+  <div class="modal pa-modal">
+    <div class="pa-cab"><div><div class="pa-eye">Passagem de ano</div><div class="pa-tit" id="pa-tit">2026 → 2027</div></div>
+      <button class="btn btn-sm btn-gh" onclick="cm('m-pa')" style="padding:3px 8px;">✕</button></div>
+    <div class="pa-passos" id="pa-passos"></div>
+    <div class="pa-corpo" id="pa-corpo"></div>
+    <div class="pa-pe"><button class="pa-b2" id="pa-ant" onclick="paIr(paPasso-1)">‹ Anterior</button>
+      <span style="flex:1"></span><button class="pa-b1" id="pa-seg" onclick="paIr(paPasso+1)">Seguinte ›</button></div>
+  </div>
+</div>
 <div class="mo" id="m-tec" onclick="if(event.target===this)cm('m-tec')">
   <div class="modal">
     <div class="mott" id="m-tec-tt">Novo técnico <button class="btn btn-sm btn-gh" onclick="cm('m-tec')" style="padding:3px 8px;">✕</button></div>
@@ -3745,7 +3840,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <div class="fi"><label>NIF</label><input id="t-nif" placeholder="123456789"></div>
       <div class="fi"><label>IBAN</label><input id="t-ib" placeholder="PT50 0000 0000…"></div>
     </div>
-    <div class="fi"><label>Cachet (€/serviço) — sobrepõe-se à tabela de serviços</label><input type="number" id="t-ca" placeholder="Deixar em branco para usar tabela"></div>
+    <div class="fi"><label>Cachet deste ano (€/serviço) — sobrepõe-se à Tabela de serviços</label><input type="number" id="t-ca" placeholder="Deixar em branco para usar tabela"></div>
     <div style="border-top:1px solid var(--border);margin:14px 0;"></div>
     <div class="ct" style="margin-bottom:10px;">Disponibilidade <div class="ctl"></div></div>
     <div id="t-datas-list" style="margin-bottom:8px;"></div>
@@ -4048,40 +4143,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
 
 <!-- IVA / MARKUP PANEL -->
-<div class="iva-panel" id="iva-panel">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-    <div style="font-size:14px;font-weight:700;">Configurações fiscais</div>
-    <button class="btn btn-sm btn-gh" onclick="document.getElementById('iva-panel').classList.remove('open')" style="padding:3px 8px;">✕</button>
-  </div>
-
-  <div class="cfa-cx">
-    <div class="cfa-l1">
-      <span class="tsn-eti" id="cfg-eti"></span>
-      <div class="tsn-ano"><span class="tsn-ano-l">Ano</span><select id="cfg-ano" onchange="cfgMudarAno(this.value)"></select></div>
-    </div>
-    <div id="cfg-heranca" class="tsn-cons"></div>
-  </div>
-
-  <div class="cfz zdoc">
-    <div class="ct">Taxa de IVA <div class="ctl"></div><span class="cfz-pin zdoc">vai no orçamento</span></div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <input type="number" id="cfg-iva" value="23" min="0" max="100" style="width:80px;padding:8px 11px;background:var(--navy2);border:2px solid var(--bl);border-radius:6px;color:var(--cl);font-family:var(--mono);font-size:16px;font-weight:700;outline:none;text-align:center;">
-      <span style="font-size:18px;font-weight:700;color:var(--ts);">%</span>
-    </div>
-  </div>
-
-  <div class="cfz zint">
-    <div class="ct">Escalões de markup <span class="cfz-pin zint">não sai do SUD</span><div class="ctl"></div></div>
-    <div id="markup-rules"></div>
-    <button class="cfz-add" onclick="addMarkupRule()">+ Escalão</button>
-  </div>
-
-  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;">
-    <button class="btn btn-sm btn-gh" onclick="document.getElementById('iva-panel').classList.remove('open')">Fechar</button>
-    <button class="btn btn-sm btn-cu" onclick="saveCfg();btnSaved(this)">Guardar</button>
-  </div>
-</div>
-<div id="iva-overlay" style="display:none;position:fixed;inset:0;z-index:599;" onclick="document.getElementById('iva-panel').classList.remove('open');document.getElementById('iva-overlay').style.display='none';"></div>
+<!-- B86: o painel «IVA e markup» passou para Definições › Regras do ano. -->
 
 
 
@@ -4956,6 +5018,7 @@ function _entrarApp(){
   try{rAll();}catch(e){console.error('rAll:',e);}
   try{initAllYearSelectors();}catch(e){console.error('initAllYearSelectors:',e);}
   try{startNotifCheck();}catch(e){console.error('startNotifCheck:',e);}
+  try{paIniciar();}catch(e){console.error('paIniciar:',e);}   // B86: aviso de ano novo
   try{buildTimeOptions('mci-h','');buildTimeOptions('mci-nhora','');}catch(e){console.error('buildTimeOptions:',e);}
   /* A deteccao dos recados arranca aqui e nao volta a ser desligada: o
      beoPollIniciar arma o gatilho do foco, o do visibilitychange, a sondagem de
@@ -5330,7 +5393,7 @@ function dashCartoes(per,y,m,hoje,nEv,nDia){
   var cm=dashCustoMedio(jan.de,jan.ate), cmAnt=dashCustoMedio(ant.de,ant.ate);
   var vd=dashVendaDirecta(jan.de,jan.ate), vdAnt=dashVendaDirecta(ant.de,ant.ate);
 
-  var pl={semana:'Semana '+js.semana,mes:'este mês',sem1:'1.º semestre',sem2:'2.º semestre',ano:'este ano'}[per];
+  var pl={semana:'Semana '+js.semana+(js.ano&&js.ano!==hoje.getFullYear()?(' de '+js.ano):''),mes:'este mês',sem1:'1.º semestre',sem2:'2.º semestre',ano:'este ano'}[per];
   el.innerHTML=
     dashCartao({marca:'#bd7448',numero:'#d4956e',rgb:'189,116,72',icone:'cal',
       etiqueta:'Eventos<br>'+pl, valor:nEv, delta:dashDelta(nEv,evAnt),
@@ -6207,8 +6270,9 @@ function _mapNorm(s){ return (''+(s||'')).trim().toLowerCase().normalize('NFD').
    cachet proprio SE SOBREPOE a tabela, nao havia forma de ver de relance quem
    tinha valor proprio e quem seguia o standard. (2026-09-03) */
 function cachetEtiqueta(t){
-  var proprio=(t.cachet!==null&&t.cachet!==undefined&&t.cachet!=='');
-  var val=cachetDe(t.func,t.cachet);
+  var _c=tecCachetDoAno(t,new Date().getFullYear());   // B86: o do ano corrente
+  var proprio=(_c!==null&&_c!==undefined&&_c!=='');
+  var val=cachetDe(t.func,_c);
   var txt=(typeof fmtEur==='function')?fmtEur(val):(val+' €');
   return '<span style="font-size:11px;font-family:var(--mono);white-space:nowrap;'
     +(proprio?'color:var(--cl);font-weight:700;':'color:var(--td);')+'">'
@@ -6235,7 +6299,7 @@ function rRH(){
   }).join('');
   /* B77: a contagem no título — técnicos e quantos têm cachet próprio (regra K). */
   var _c=document.getElementById('rh-conta');
-  if(_c){var _np=DB.tec.filter(function(t){return t.cachet!==null&&t.cachet!==undefined&&t.cachet!=='';}).length;
+  if(_c){var _np=DB.tec.filter(function(t){var _v=tecCachetDoAno(t,new Date().getFullYear());return _v!==null&&_v!==undefined&&_v!=='';}).length;
     _c.innerHTML='<b>'+DB.tec.length+'</b> '+(DB.tec.length===1?'técnico':'técnicos')+(_np?' · <b>'+_np+'</b> com cachet próprio':'');}
 }
 function novoTec(){rhSel=null;document.getElementById('m-tec-tt').innerHTML='Novo técnico <button class="btn btn-sm btn-gh" onclick="cm(\'m-tec\')" style="padding:3px 8px;">✕</button>';document.getElementById('btn-del-tec').style.display='none';['t-n','t-tel','t-em','t-nif','t-ib','t-ca'].forEach(id=>document.getElementById(id).value='');document.getElementById('t-f').value='Luz';tempDatas=[];renderTempDatas();om('m-tec');}
@@ -6249,7 +6313,9 @@ function abrirTec(id){
   /* `t.cachet||''` punha o campo em branco quando o cachet era ZERO — e branco,
      neste campo, quer dizer "usar a tabela". O painel dizia o contrario do que
      estava gravado. Um cachet de 0 e um valor como outro qualquer. (2026-09-03) */
-  document.getElementById('t-ca').value=(t.cachet===null||t.cachet===undefined||t.cachet==='')?'':t.cachet;
+  /* B86: a ficha mostra e grava o cachet do ANO CORRENTE (regra K, por ano). */
+  var _cA=tecCachetDoAno(t,new Date().getFullYear());
+  document.getElementById('t-ca').value=(_cA===null||_cA===undefined||_cA==='')?'':_cA;
   tempDatas=JSON.parse(JSON.stringify(t.datas||[]));
   renderTempDatas();om('m-tec');
 }
@@ -6328,7 +6394,7 @@ function sTec(){
       DB.tec[idx].email=document.getElementById('t-em').value;
       DB.tec[idx].nif=document.getElementById('t-nif').value;
       DB.tec[idx].iban=document.getElementById('t-ib').value;
-      DB.tec[idx].cachet=ca?parseFloat(ca):null;
+      tecCachetGravar(DB.tec[idx],new Date().getFullYear(),ca);   // B86: só este ano em diante
       DB.tec[idx].datas=novasDatas;
       rhSel=DB.tec[idx];
     }
@@ -6510,30 +6576,16 @@ function rhCalNav(d){
 
 /* TABELA SERVIÇOS */
 var tsAnoSel=new Date().getFullYear();
-function tsAnosDisponiveis(){
-  var anos=Object.keys((DB.ts&&DB.ts.porAno)||{}).map(Number).filter(Boolean);
-  var hoje=new Date().getFullYear();
-  [hoje,hoje+1,tsAnoSel].forEach(function(a){if(anos.indexOf(a)<0)anos.push(a);});
-  try{(typeof anosDisponiveis==='function'?anosDisponiveis():[]).forEach(function(a){
-    if(anos.indexOf(a)<0)anos.push(a);});}catch(e){}
-  return anos.sort(function(a,b){return a-b;});
-}
-function tsRenderAnos(){
-  var sel=document.getElementById('ts-ano');if(!sel)return;
-  /* O "·" que marcava os anos sem valores proprios saiu (2026-09-04): ninguem o
-     percebia, e o estado passou a estar escrito por extenso na etiqueta ao lado
-     do titulo, que muda quando se muda de ano. Duas maneiras de dizer a mesma
-     coisa, uma delas em codigo secreto. */
-  sel.innerHTML=tsAnosDisponiveis().map(function(a){
-    return '<option value="'+a+'"'+(a===tsAnoSel?' selected':'')+'>'+a+'</option>';
-  }).join('');
-}
-function tsMudarAno(a){tsAnoSel=parseInt(a,10)||new Date().getFullYear();tsRenderAnos();renderTS();}
+/* B86: os anos e o selector da Tabela de serviços passaram para a página Regras do ano
+   (rgAnos / #rg-ano — todos os anos, sem buracos). Saíram tsAnosDisponiveis,
+   tsRenderAnos e tsMudarAno. */
 function renderTS(){
   var t=tsDoAno(tsAnoSel);
   var p=function(id,v){var e=document.getElementById(id);if(e)e.value=v;};
   p('ts-luz',t.luz);p('ts-audio',t.audio);p('ts-video',t.video);p('ts-hex',t.hex);p('ts-h30',t.h30);
-  tsRenderAnos();
+  p('ts-hlim',hexLimite(tsAnoSel));
+  var hn=document.getElementById('ts-hlim-nota');
+  if(hn){var _l=hexLimite(tsAnoSel);hn.textContent='conta a partir da '+(Math.floor(_l)+1)+'.ª hora';}
   /* O estado deixou de ser um "·" no selector e passou a dizer-se por extenso.
      Verde = este ano tem valores seus; âmbar = está a usar os de outro ano. */
   var et=document.getElementById('ts-estado');
@@ -6570,6 +6622,8 @@ function saveTS(){
   alvo.video=tsLer('ts-video',antes.video);
   alvo.hex=tsLer('ts-hex',antes.hex);
   alvo.h30=tsLer('ts-h30',antes.h30);
+  var _hl=tsLer('ts-hlim',hexLimite(tsAnoSel));
+  alvo.hlim=(isFinite(+_hl)&&+_hl>0)?+_hl:12;
   renderTS();                              // o ecra passa a mostrar o que ficou
   try{ if(typeof sincronizarServicos==='function')sincronizarServicos(); }catch(e){}
   try{ if(typeof renderMapa==='function')renderMapa(); }catch(e){}
@@ -6594,7 +6648,13 @@ function calcH(a,b){if(!a||!b)return 0;const[h1,m1]=a.split(':').map(Number);con
    de todos os servicos passados. Os cachets sao uma taxa como as outras.
    Mesmo modelo, mesmas palavras: um ano sem valores proprios herda os do ultimo
    ano definido antes dele; mexer num ano nunca toca nos anteriores. */
-var TS_CAMPOS=['luz','audio','video','hex','h30'];
+var TS_CAMPOS=['luz','audio','video','hex','h30','hlim'];
+/* B86: a partir de quantas horas conta a hora extra (até aqui fixo em 12 — conta a 13.ª).
+   Por ano, como os outros valores; um ano que não o tenha usa 12. */
+function hexLimite(ano){
+  var t=tsDoAno(ano), v=+t.hlim;
+  return (isFinite(v)&&v>0)?v:12;
+}
 function tsDoAno(ano){
   ano=parseInt(ano,10)||new Date().getFullYear();
   var pa=(DB&&DB.ts&&DB.ts.porAno)?DB.ts.porAno:{};
@@ -6625,6 +6685,33 @@ function anoDaData(d){
   var a=d?parseInt(String(d).split('-')[0],10):0;
   return a||new Date().getFullYear();
 }
+/* B86 — O CACHET PRÓPRIO PASSA A SER POR ANO (regra K continua: sobrepõe-se à tabela).
+   Até aqui era um valor só (t.cachet) e mudá-lo recalculava o custo de todos os serviços
+   passados — dar €250 a um técnico mudava o custo da equipa de 2026 de €81 525 para €89 325.
+   Agora: t.cachetPorAno[ano] manda desde esse ano (vazio/null = segue a tabela); antes do
+   primeiro ano com entrada vale o t.cachet antigo, como sempre. Mexer num ano não toca nos
+   anteriores. */
+function tecCachetDoAno(t,ano){
+  if(!t)return null;
+  ano=parseInt(ano,10)||new Date().getFullYear();
+  var pa=t.cachetPorAno;
+  if(pa&&typeof pa==='object'){
+    var ks=Object.keys(pa).map(Number).filter(function(a){return a&&a<=ano;}).sort(function(a,b){return b-a;});
+    if(ks.length){var v=pa[ks[0]];return (v===''||v===undefined)?null:v;}
+  }
+  return (t.cachet===''||t.cachet===undefined)?null:t.cachet;
+}
+function tecCachetGravar(t,ano,v){
+  if(!t)return;
+  ano=parseInt(ano,10)||new Date().getFullYear();
+  var n=(v===''||v===null||v===undefined)?null:parseFloat(v);
+  if(n!==null&&!isFinite(n))return;
+  var atual=tecCachetDoAno(t,ano);
+  var igual=(atual===null&&n===null)||(atual!==null&&n!==null&&+atual===n);
+  if(igual)return;                                  // nada mudou: não se cria entrada nenhuma
+  if(!t.cachetPorAno||typeof t.cachetPorAno!=='object')t.cachetPorAno={};
+  t.cachetPorAno[ano]=n;
+}
 function cachetBase(func,ano){
   var t=tsDoAno(ano);
   return ({Luz:t.luz,Audio:t.audio,Video:t.video}[func])||t.audio;
@@ -6638,8 +6725,8 @@ function cachetDe(func,cachet,ano){
 }
 /* `data` diz de que ANO sao os valores a usar. Sem ela vale o ano corrente — o
    que serve os sitios que ainda nao a passam, mas o certo e passa-la sempre. */
-function calcVal(h,func,nome,data){const t=DB.tec.find(x=>x.nome===nome);const tt=tsDoAno(anoDaData(data));const ef=cachetDe(func,t?t.cachet:null,tt.ano);const ex=Math.max(0,h-12);const hi=Math.floor(ex);const hm=(ex-hi)>=0.5?1:0;return ef+(hi*tt.hex)+(hm*tt.h30);}
-function exStr(h){const ex=Math.max(0,h-12);if(ex<=0)return '';const hi=Math.floor(ex);const hm=(ex-hi)>=0.5?30:0;return(hi>0?hi+'h':'')+(hm>0?' '+hm+'m':'');}
+function calcVal(h,func,nome,data){const t=DB.tec.find(x=>x.nome===nome);const tt=tsDoAno(anoDaData(data));const ef=cachetDe(func,tecCachetDoAno(t,tt.ano),tt.ano);const ex=Math.max(0,h-hexLimite(tt.ano));const hi=Math.floor(ex);const hm=(ex-hi)>=0.5?1:0;return ef+(hi*tt.hex)+(hm*tt.h30);}
+function exStr(h,data){const ex=Math.max(0,h-hexLimite(anoDaData(data)));if(ex<=0)return '';const hi=Math.floor(ex);const hm=(ex-hi)>=0.5?30:0;return(hi>0?hi+'h':'')+(hm>0?' '+hm+'m':'');}
 
 function initMapa(){
   const mEvs=evs.filter(e=>e.dataISO&&e.dataISO.startsWith('2026-05')&&!e.cancelado).slice(0,8);
@@ -6665,9 +6752,9 @@ function exportMapaTecnicosPDF(){
   var fmtH=function(x){return (Math.round(x*10)/10).toString().replace('.',',');};
 
   // Texto de horas extra para um slot — sempre numa única linha (nunca quebra), por isso é compacto
-  function extraTxt(s){
+  function extraTxt(s,data){
     var h=calcH(s.hIn,s.hOut);
-    var ex=Math.max(0,h-12);
+    var ex=Math.max(0,h-hexLimite(anoDaData(data)));
     if(ex<=0)return '';
     return fmtH(ex)+'h&nbsp;&nbsp;&nbsp;'+s.hIn+'-'+s.hOut;
   }
@@ -6685,7 +6772,7 @@ function exportMapaTecnicosPDF(){
         var v=calcVal(calcH(s.hIn,s.hOut),func,s.nome,r.data);
         aggFunc[func][s.nome]=(aggFunc[func][s.nome]||0)+v;
         totFunc[func]+=v;
-        var et=extraTxt(s);
+        var et=extraTxt(s,r.data);
         ns.push('<div class="tline">'+s.nome+'</div>');
         ex.push('<div class="tline'+(et?' ex':'')+'">'+et+'</div>');
         vs.push('<div class="tline">'+fmtEur(v)+'</div>');
@@ -6816,9 +6903,9 @@ async function exportMapaTecnicosXLSX(){
   var fmtPT=function(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
   var fmtDM=function(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1];};
   var fmtHx=function(x){return (Math.round(x*10)/10).toString().replace('.',',');};
-  function extraTxt(s){
+  function extraTxt(s,data){
     var h=calcH(s.hIn,s.hOut);
-    var ex=Math.max(0,h-12);
+    var ex=Math.max(0,h-hexLimite(anoDaData(data)));
     if(ex<=0)return '';
     return fmtHx(ex)+'h   '+s.hIn+'-'+s.hOut;
   }
@@ -6874,7 +6961,7 @@ async function exportMapaTecnicosXLSX(){
           aggFunc[func][s.nome]=(aggFunc[func][s.nome]||0)+v;
           totFunc[func]+=v;
           if(todosTecnicos.indexOf(s.nome)<0)todosTecnicos.push(s.nome);
-          return {nome:s.nome,extra:extraTxt(s),val:v};
+          return {nome:s.nome,extra:extraTxt(s,r.data),val:v};
         });
       }
       var luz=lista('Luz'),audio=lista('Audio'),video=lista('Video');
@@ -7226,18 +7313,18 @@ function renderMapa(){
         ${isF?`<td rowspan="${maxR}" style="padding:0 4px;"><span class="drag-handle" title="Arrastar para reordenar">⠿</span></td><td class="fcd" rowspan="${maxR}">${df}</td><td rowspan="${maxR}"><span class="badge-type ${tc.cls}">${tc.l}</span></td><td rowspan="${maxR}" style="font-weight:600;cursor:pointer;" title="Clique para associar a um evento do calendário" onclick="mapaEvPicker(${r.id})">${r.evento||'—'}${r.evId?' <span style="color:var(--gnf);">✓</span>':''}</td>`:''}
         <td class="ms-c ms-luz${lS&&!lS.nome?' ms-vz':''}">${lS?`<div style="display:flex;gap:4px;align-items:center;justify-content:center;"><select class="tec-sel" onchange="upSlot(${r.id},${si_L},'nome',this.value)">${mkSel('Luz',lS.nome,r.id,si_L)}</select><button onclick="addSlot(${r.id},'Luz');event.stopPropagation();" class="slot-add" title="Adicionar técnico de Luz">+</button><button onclick="removeSlot(${r.id},${si_L});event.stopPropagation();" class="slot-rm" title="Remover">×</button></div>`:(isF?`<button onclick="addSlot(${r.id},'Luz')" style="background:rgba(199,132,32,.14);border:1px dashed var(--dep-luz);border-radius:4px;color:var(--dep-luz);font-size:10px;padding:3px 8px;cursor:pointer;font-weight:600;width:100%;">+ Luz</button>`:'')}</td>
         <td>${lS?`<button type="button" class="time-inp time-pick-btn" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_L},'hIn')">${fmtTimeLabel(lS.hIn)}</button>`:'—'}</td>
-        <td>${lS?`<button type="button" class="time-inp time-pick-btn${lS&&lS.nome&&exStr(lH)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_L},'hOut')">${fmtTimeLabel(lS.hOut)}</button>`:'—'}</td>
-        <td class="ex-c">${lS&&lS.nome?exStr(lH):''}</td>
+        <td>${lS?`<button type="button" class="time-inp time-pick-btn${lS&&lS.nome&&exStr(lH,r.data)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_L},'hOut')">${fmtTimeLabel(lS.hOut)}</button>`:'—'}</td>
+        <td class="ex-c">${lS&&lS.nome?exStr(lH,r.data):''}</td>
         <td class="val-c">${lS&&lS.nome?fmtEur(lV):'—'}</td>
         <td class="ms-c ms-aud${aS&&!aS.nome?' ms-vz':''}">${aS?`<div style="display:flex;gap:4px;align-items:center;justify-content:center;"><select class="tec-sel" onchange="upSlot(${r.id},${si_A},'nome',this.value)">${mkSel('Audio',aS.nome,r.id,si_A)}</select><button onclick="addSlot(${r.id},'Audio');event.stopPropagation();" class="slot-add" title="Adicionar técnico de Áudio">+</button><button onclick="removeSlot(${r.id},${si_A});event.stopPropagation();" class="slot-rm" title="Remover">×</button></div>`:(isF?`<button onclick="addSlot(${r.id},'Audio')" style="background:rgba(46,162,148,.14);border:1px dashed var(--dep-aud);border-radius:4px;color:var(--dep-aud);font-size:10px;padding:3px 8px;cursor:pointer;font-weight:600;width:100%;">+ Áudio</button>`:'')}</td>
         <td>${aS?`<button type="button" class="time-inp time-pick-btn" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_A},'hIn')">${fmtTimeLabel(aS.hIn)}</button>`:'—'}</td>
-        <td>${aS?`<button type="button" class="time-inp time-pick-btn${aS&&aS.nome&&exStr(aH)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_A},'hOut')">${fmtTimeLabel(aS.hOut)}</button>`:'—'}</td>
-        <td class="ex-c">${aS&&aS.nome?exStr(aH):''}</td>
+        <td>${aS?`<button type="button" class="time-inp time-pick-btn${aS&&aS.nome&&exStr(aH,r.data)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_A},'hOut')">${fmtTimeLabel(aS.hOut)}</button>`:'—'}</td>
+        <td class="ex-c">${aS&&aS.nome?exStr(aH,r.data):''}</td>
         <td class="val-c">${aS&&aS.nome?fmtEur(aV):'—'}</td>
         <td class="ms-c ms-vid${vS&&!vS.nome?' ms-vz':''}">${vS?`<div style="display:flex;gap:4px;align-items:center;justify-content:center;"><select class="tec-sel" onchange="upSlot(${r.id},${si_V},'nome',this.value)">${mkSel('Video',vS.nome,r.id,si_V)}</select><button onclick="addSlot(${r.id},'Video');event.stopPropagation();" class="slot-add" title="Adicionar técnico de Vídeo">+</button><button onclick="removeSlot(${r.id},${si_V});event.stopPropagation();" class="slot-rm" title="Remover">×</button></div>`:(isF?`<button onclick="addSlot(${r.id},'Video')" style="background:rgba(138,106,217,.14);border:1px dashed var(--dep-vid);border-radius:4px;color:var(--dep-vid);font-size:10px;padding:3px 8px;cursor:pointer;font-weight:600;width:100%;">+ Vídeo</button>`:'')}</td>
         <td>${vS?`<button type="button" class="time-inp time-pick-btn" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_V},'hIn')">${fmtTimeLabel(vS.hIn)}</button>`:'—'}</td>
-        <td>${vS?`<button type="button" class="time-inp time-pick-btn${vS&&vS.nome&&exStr(vH)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_V},'hOut')">${fmtTimeLabel(vS.hOut)}</button>`:'—'}</td>
-        <td class="ex-c">${vS&&vS.nome?exStr(vH):''}</td>
+        <td>${vS?`<button type="button" class="time-inp time-pick-btn${vS&&vS.nome&&exStr(vH,r.data)?' ms-hx':''}" onclick="event.stopPropagation();abrirTimePick(this,${r.id},${si_V},'hOut')">${fmtTimeLabel(vS.hOut)}</button>`:'—'}</td>
+        <td class="ex-c">${vS&&vS.nome?exStr(vH,r.data):''}</td>
         <td class="val-c">${vS&&vS.nome?fmtEur(vV):'—'}</td>
         ${isF?`<td class="val-c ms-tot" style="color:var(--tp);" rowspan="${maxR}">${fmtEur(rowTotal)}</td>`:''}
       </tr>`;
@@ -7854,12 +7941,13 @@ function gp(id,el){
   if(el)el.classList.add('on');
   ['sn-cal','sn-rh','sn-orcamentos','sn-inventario','sn-mapas','sn-settings'].forEach(s=>{const e=document.getElementById(s);if(e)e.style.display='none';});
   /* B84: Definições, Cálculos e Mapa da aplicação são três sub-abas da mesma aba. */
-  if(id==='settings'||id==='calc'||id==='mapaapp'){
+  if(id==='settings'||id==='regras'||id==='calc'||id==='mapaapp'){
     const _sn=document.getElementById('sn-settings'); if(_sn)_sn.style.display='flex';
-    ['settings','calc','mapaapp'].forEach(function(k){const b=document.getElementById('snb-def-'+k);if(b)b.classList.toggle('on',k===id);});
+    ['settings','regras','calc','mapaapp'].forEach(function(k){const b=document.getElementById('snb-def-'+k);if(b)b.classList.toggle('on',k===id);});
     if(!el){const _nb=document.getElementById('nav-settings');if(_nb)_nb.classList.add('on');}
   }
   if(id==='calc'){try{calcEscaloesRender();}catch(e){}}
+  if(id==='regras'){try{rgRender();}catch(e){}}
   if(id==='calendario')document.getElementById('sn-cal').style.display='flex';
   if(id==='rh')document.getElementById('sn-rh').style.display='flex';
   if(id==='orcamentos'){document.getElementById('sn-orcamentos').style.display='flex';rOrcamentos();}
@@ -7874,6 +7962,177 @@ function gp(id,el){
      porque o aviso ja aparece dentro da pagina. */
   try{if(typeof beoAvisoRender==='function')beoAvisoRender();}catch(e){}
   if(typeof _navPush==='function')_navPush('pg:'+id,function(){gp(id,el);});
+}
+/* ===== B86 — PASSAGEM DE ANO =====
+   O ano preparado fica em localStorage (sud_ano_preparado). Na 1.ª vez grava-se o ano
+   corrente sem perguntar nada. Num arranque em que o ano mudou — ou à meia-noite de 31/12
+   com a app aberta (vigia de minuto a minuto) — aparece o aviso. «Mais tarde» esconde-o
+   até ao próximo arranque; só «Concluir» dá o ano por preparado. */
+var paPasso=0, _paAnoVisto=new Date().getFullYear(), _paTimer=null;
+function paAnoPreparado(){try{return parseInt(localStorage.getItem('sud_ano_preparado'),10)||0;}catch(e){return 0;}}
+function paIniciar(){
+  if(!paAnoPreparado()){try{localStorage.setItem('sud_ano_preparado',String(new Date().getFullYear()));}catch(e){}}
+  paVerificar();
+  clearInterval(_paTimer);
+  _paTimer=setInterval(function(){var a=new Date().getFullYear();if(a!==_paAnoVisto){_paAnoVisto=a;paVerificar();}},60000);
+}
+function paVerificar(){
+  var at=new Date().getFullYear(), av=document.getElementById('pa-aviso'); if(!av)return;
+  var falta=paAnoPreparado()<at && !(typeof _modoDiretor!=='undefined'&&_modoDiretor);
+  av.style.display=falta?'':'none';
+  var t=document.getElementById('pa-av-tit'); if(t)t.textContent='Bem-vindo a '+at;
+}
+function paMaisTarde(){var av=document.getElementById('pa-aviso');if(av)av.style.display='none';}
+function paAbrir(){paMaisTarde();paPasso=0;om('m-pa');paRender();}
+function paIr(n){if(n<0)return;if(n>4){paConcluir();return;}paPasso=n;paRender();}
+function paTransicao(){
+  var N=new Date().getFullYear();
+  return (typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
+    if(!o||o.cancelado||/cancel/i.test(o.estado||''))return false;
+    var esc=parseInt(String(o.data||'').slice(0,4),10), ev=parseInt(String(orcDataEvento(o)||'').slice(0,4),10);
+    return esc===N-1&&ev>=N;
+  });
+}
+function paMudarTaxas(id,ano){
+  var o=DB_ORC.find(function(x){return x.id===id;}); if(!o)return;
+  var N=new Date().getFullYear();
+  if(ano===N)o.anoTaxas=N; else delete o.anoTaxas;
+  try{if(typeof autosaveGuardar==='function'&&autosaveLigado())autosaveGuardar();}catch(e){}
+  try{if(typeof orcSel!=='undefined'&&orcSel&&orcSel.id===id&&typeof orcRedesenhar==='function')orcRedesenhar();}catch(e){}
+  paRender();
+}
+function paConfirmarRegras(){
+  var N=new Date().getFullYear();
+  cfgGarantirAno(N); tsGarantirAno(N);
+  try{guardarLocal('sud_cfg',JSON.stringify(CFG));}catch(e){}
+  try{if(typeof sincronizarServicos==='function')sincronizarServicos();}catch(e){}
+  try{if(typeof autosaveGuardar==='function'&&autosaveLigado())autosaveGuardar();}catch(e){}
+  paRender();
+}
+function paRegrasAbrir(){cm('m-pa');rgAno=new Date().getFullYear();defGtNav('regras');}
+function paRender(){
+  var N=new Date().getFullYear(), A=N-1;
+  var tit=document.getElementById('pa-tit'); if(tit)tit.textContent=A+' → '+N;
+  var NOMES=['Fechar '+A,'Regras de '+N,'Cachets próprios','Orçamentos em transição','Concluir'];
+  document.getElementById('pa-passos').innerHTML=NOMES.map(function(n,i){
+    return '<button class="pa-ps'+(i===paPasso?' on':'')+(i<paPasso?' feito':'')+'" onclick="paIr('+i+')"><span>'+(i+1)+'</span>'+n+'</button>';
+  }).join('');
+  var c=cfgDoAno(N), t=tsDoAno(N), h='';
+  if(paPasso===0){
+    var gv=document.getElementById('gv-estado');
+    h='<p>Antes de começar '+N+', guarda uma cópia de tudo o que foi feito em '+A+'. A cópia é um ficheiro que podes abrir mais tarde nas Definições.</p>'
+      +'<div class="pa-ac"><button class="pa-b1" onclick="backupExportar()">Exportar cópia de segurança</button>'
+      +(typeof autosaveGuardar==='function'?'<button class="pa-b2" onclick="autosaveGuardar();paRender();">Gravar já</button>':'')+'</div>'
+      +(gv&&gv.textContent?'<div class="pa-nota">Estado: '+_esc(gv.textContent)+'</div>':'');
+  }else if(paPasso===1){
+    var rs=(c.markupRules||[]).slice().sort(function(a,b){return mkTecto(a)-mkTecto(b);}), ant=0;
+    var esc=rs.map(function(r,i){var tt=mkTecto(r),u=(i===rs.length-1&&!isFinite(tt));var tx=u?('Mais de '+fmtMil(ant)+' €'):('Até '+fmtMil(tt)+' €');if(isFinite(tt))ant=tt;return tx+' → '+r.pct+' %';}).join(' · ');
+    var prop=c.proprio&&t.proprio;
+    h='<p>'+(prop?('<b>'+N+'</b> já tem regras próprias.'):('<b>'+N+'</b> ainda usa as regras de <b>'+(c.herdadoDe||t.herdadoDe||A)+'</b>. Confirma-as ou muda o que mudou.'))+'</p>'
+      +'<table class="pa-tab"><tr><td>IVA</td><td>'+c.iva+' %</td></tr>'
+      +'<tr><td>Estimativa de markup</td><td>'+esc+'</td></tr>'
+      +'<tr><td>Tabela de serviços</td><td>Luz '+fmtEur(t.luz)+' · Áudio '+fmtEur(t.audio)+' · Vídeo '+fmtEur(t.video)+'</td></tr>'
+      +'<tr><td>Hora extra</td><td>a partir das '+hexLimite(N)+' h · '+fmtEur(t.hex)+' / hora · '+fmtEur(t.h30)+' / 30 min</td></tr></table>'
+      +'<div class="pa-ac">'+(prop?'':'<button class="pa-b1" onclick="paConfirmarRegras()">Ficam iguais em '+N+'</button>')
+      +'<button class="pa-b2" onclick="paRegrasAbrir()">Mudar em Regras do ano ›</button></div>'
+      +'<div class="pa-nota">O Preçário SUD não é por ano: cada orçamento guarda os seus preços. Revê-o nos Orçamentos se os preços mudaram.</div>';
+  }else if(paPasso===2){
+    var com=(DB.tec||[]).filter(function(x){var v=tecCachetDoAno(x,N);return v!==null&&v!==undefined&&v!=='';});
+    h='<p>O cachet próprio de um técnico sobrepõe-se à Tabela de serviços. Se mudou em '+N+', muda-o a partir de agora — '+A+' fica como estava.</p>'
+      +(com.length?('<table class="pa-tab">'+com.map(function(x){return '<tr><td>'+_esc(x.nome)+'</td><td>'+fmtEur(+tecCachetDoAno(x,N))+' / serviço</td></tr>';}).join('')+'</table>')
+        :'<div class="pa-nota">Nenhum técnico tem cachet próprio: todos seguem a Tabela de serviços.</div>')
+      +'<div class="pa-ac"><button class="pa-b2" onclick="paRegrasAbrir()">Mudar em Regras do ano ›</button></div>';
+  }else if(paPasso===3){
+    var tr=paTransicao();
+    h='<p>Orçamentos escritos em '+A+' para eventos de '+N+'. Por defeito ficam com as regras de '+A+' (IVA e markup). Escolhe os que passam às de '+N+'.</p>'
+      +(tr.length?('<table class="pa-tab">'+tr.map(function(o){
+        var em=anoDoOrc(o)===N;
+        return '<tr><td><b>'+_esc(o.num||'')+'</b> '+_esc(o.evento||'')+'<br><small>evento a '+_esc(orcDataEvento(o)||'')+'</small></td>'
+          +'<td class="pa-seg"><button class="'+(em?'':'on')+'" onclick="paMudarTaxas('+o.id+','+A+')">Ficar '+A+'</button>'
+          +'<button class="'+(em?'on':'')+'" onclick="paMudarTaxas('+o.id+','+N+')">Passar a '+N+'</button></td></tr>';
+      }).join('')+'</table>'):'<div class="pa-nota">Nenhum orçamento em transição.</div>');
+  }else{
+    var ok=c.proprio&&t.proprio;
+    h='<p>'+N+' fica preparado. O aviso deixa de aparecer.</p>'
+      +'<ul class="pa-lst"><li>'+(ok?'✓ Regras de '+N+' próprias':'· Regras de '+N+' herdadas de '+(c.herdadoDe||t.herdadoDe||A))+'</li>'
+      +'<li>· '+paTransicao().filter(function(o){return anoDoOrc(o)===N;}).length+' de '+paTransicao().length+' orçamentos em transição passaram a '+N+'</li></ul>'
+      +((typeof CUR_Y!=='undefined'&&CUR_Y!==N)?'<div class="pa-nota">A app foi aberta em '+CUR_Y+'. Para os mapas abrirem em '+N+', recarrega-a no fim.</div>':'');
+  }
+  document.getElementById('pa-corpo').innerHTML=h;
+  document.getElementById('pa-ant').style.visibility=paPasso?'':'hidden';
+  document.getElementById('pa-seg').textContent=paPasso===4?('Concluir — '+N+' preparado'):'Seguinte ›';
+}
+function paConcluir(){
+  var N=new Date().getFullYear();
+  try{localStorage.setItem('sud_ano_preparado',String(N));}catch(e){}
+  cm('m-pa'); paVerificar();
+  if(typeof CUR_Y!=='undefined'&&CUR_Y!==N){
+    showAlert(N+' preparado','A app foi aberta ainda em '+CUR_Y+'. Recarrega-a para os mapas e os anos por defeito passarem a '+N+'.',
+      [{l:'Mais tarde',fn:null,cu:false},{l:'Recarregar agora',fn:function(){try{if(typeof autosaveGuardar==='function'&&autosaveLigado())autosaveGuardar();}catch(e){}location.reload();},cu:true}]);
+  }
+}
+/* ===== B86 — REGRAS DO ANO ===== */
+var rgAno=new Date().getFullYear();
+function rgAnos(){
+  var at=new Date().getFullYear(), anos=[at-1,at,at+1];
+  Object.keys((CFG&&CFG.porAno)||{}).forEach(function(a){anos.push(+a);});
+  Object.keys((DB&&DB.ts&&DB.ts.porAno)||{}).forEach(function(a){anos.push(+a);});
+  (typeof DB_ORC!=='undefined'?DB_ORC:[]).forEach(function(o){var a=parseInt(String(o&&o.data||'').slice(0,4),10);if(a)anos.push(a);});
+  anos=anos.filter(function(a){return a>2000&&a<3000;});
+  var mn=Math.min.apply(null,anos), mx=Math.max.apply(null,anos), r=[];
+  for(var a=mn;a<=mx;a++)r.push(a);                 // todos os anos, sem buracos
+  return r;
+}
+function rgMudarAno(a){rgAno=parseInt(a,10)||new Date().getFullYear();rgRender();}
+function rgPassoAno(d){var l=rgAnos(),i=l.indexOf(rgAno)+d;if(i>=0&&i<l.length)rgMudarAno(l[i]);}
+function rgRender(){
+  var sel=document.getElementById('rg-ano'); if(!sel)return;
+  var anos=rgAnos(); if(anos.indexOf(rgAno)<0){anos.push(rgAno);anos.sort();}
+  sel.innerHTML=anos.map(function(a){return '<option value="'+a+'"'+(a===rgAno?' selected':'')+'>'+a+'</option>';}).join('');
+  cfgAnoSel=rgAno; tsAnoSel=rgAno;
+  cfgRenderAno(); renderTS();
+  rgRenderConta();
+  rgRenderCachets();
+  var g=document.getElementById('rg-guardar'); if(g)g.textContent='Guardar '+rgAno;
+  var fn=document.getElementById('rg-fim-nota');
+  if(fn)fn.textContent=(rgAno<new Date().getFullYear())?('Atenção: '+rgAno+' já passou — mudar estas regras recalcula os orçamentos e os serviços desse ano.'):'';
+}
+function rgRenderConta(){
+  var c=cfgDoAno(rgAno), t=tsDoAno(rgAno);
+  var prop=c.proprio&&t.proprio, nenhum=!c.proprio&&!t.proprio;
+  var ct=document.getElementById('rg-conta');
+  if(ct)ct.innerHTML=rgAno+' · <b class="'+(prop?'':'c')+'">'+(prop?'regras próprias':nenhum?('herdadas'+(c.herdadoDe||t.herdadoDe?' de '+(c.herdadoDe||t.herdadoDe):'')):'em parte próprias')+'</b>';
+}
+function rgRenderCachets(){
+  var el=document.getElementById('rg-cachets'); if(!el)return;
+  var lst=(DB.tec||[]).slice().sort(function(a,b){return (a.func||'').localeCompare(b.func||'')||(a.nome||'').localeCompare(b.nome||'');});
+  var FN={Luz:'Luz',Audio:'Áudio',Video:'Vídeo'};
+  el.innerHTML='<table class="rg-tab"><thead><tr><th>Técnico</th><th>Função</th><th class="ar">Tabela</th><th class="ar">Cachet em '+rgAno+'</th></tr></thead><tbody>'
+    +lst.map(function(t){
+      var v=tecCachetDoAno(t,rgAno);
+      return '<tr><td class="n">'+_esc(t.nome)+'</td><td>'+(FN[t.func]||_esc(t.func||''))+'</td>'
+        +'<td class="ar m">'+fmtEur(cachetBase(t.func,rgAno))+'</td>'
+        +'<td class="ar"><input type="number" step="0.01" data-tec="'+t.id+'" value="'+((v===null||v===undefined)?'':v)+'" placeholder="tabela"></td></tr>';
+    }).join('')+'</tbody></table>';
+}
+function rgGuardar(){
+  /* os cachets primeiro: o saveTS a seguir recalcula os serviços e diz que guardou */
+  document.querySelectorAll('#rg-cachets input[data-tec]').forEach(function(inp){
+    var t=(DB.tec||[]).find(function(x){return String(x.id)===inp.getAttribute('data-tec');});
+    if(t)tecCachetGravar(t,rgAno,String(inp.value).trim());
+  });
+  cfgAnoSel=rgAno; tsAnoSel=rgAno;
+  saveCfg();
+  saveTS();
+  try{if(typeof rRH==='function')rRH();}catch(e){}
+  try{if(typeof autosaveGuardar==='function'&&autosaveLigado())autosaveGuardar();}catch(e){}
+  rgRender();
+}
+function rgAbrirPrecario(){
+  var nb=[].slice.call(document.querySelectorAll('.nav .nb')).filter(function(x){return /^Orçamentos$/.test(x.textContent.trim());})[0];
+  gp('orcamentos',nb||null);
+  var b=[].slice.call(document.querySelectorAll('#sn-orcamentos .snb')).filter(function(x){return /Preçário/.test(x.textContent);})[0];
+  if(b)ocGtNav('prec',b);
 }
 /* B84: as três sub-abas das Definições. */
 function defGtNav(id){gp(id,document.getElementById('nav-settings'));}
@@ -9343,7 +9602,7 @@ function sincronizarServicos(){
   if(typeof DB_TEC==='undefined'||typeof DB_SERVICOS==='undefined')return;
   var baseFn=cachetDe;   // a MESMA regra que o ecra usa — ver cachetDe()
   DB_TEC.length=0;
-  DB.tec.forEach(function(t){DB_TEC.push({id:t.id,nome:t.nome,func:t.func,cachet:baseFn(t.func,t.cachet)});});
+  DB.tec.forEach(function(t){DB_TEC.push({id:t.id,nome:t.nome,func:t.func,cachet:baseFn(t.func,tecCachetDoAno(t,new Date().getFullYear()))});});
   DB_SERVICOS.length=0;
   var sid=1;
   mapaRows.forEach(function(r){
@@ -9355,10 +9614,10 @@ function sincronizarServicos(){
       /* O ano vem da DATA da linha do mapa: um servico de 2026 custa pelos
          valores de 2026, mesmo depois de a tabela mudar para 2027. */
       var tsAno=tsDoAno(anoDaData(r.data));
-      var base=baseFn(s.func,t?t.cachet:null,tsAno.ano);
+      var base=baseFn(s.func,tecCachetDoAno(t,tsAno.ano),tsAno.ano);
       var hh=calcH(s.hIn,s.hOut);
       tecs.push(tid);custos.push(base);
-      var ex=Math.max(0,hh-12);
+      var ex=Math.max(0,hh-hexLimite(tsAno.ano));
       if(ex>0){var hi=Math.floor(ex);var frac=(ex-hi)>=0.5?1:0;var exVal=hi*tsAno.hex+(frac?tsAno.h30:0);var exH=hi+(frac?0.5:0);hextra.push({tecId:tid,h:exH,val:exVal,data:r.data,evento:r.evento});}
     });
     if(tecs.length)DB_SERVICOS.push({id:sid++,data:r.data,evento:r.evento,evId:r.evId,orcId:null,tecs:tecs,custos:custos,hextra:hextra});
@@ -13123,56 +13382,29 @@ function mkTecto(r){
 let cfgNid=10;
 (function(){try{var _c=JSON.parse(localStorage.getItem('sud_cfg'));if(_c&&typeof _c==='object'){if(typeof _c.iva==='number')CFG.iva=_c.iva;if(_c.porAno&&typeof _c.porAno==='object')CFG.porAno=_c.porAno;if(Array.isArray(_c.markupRules)&&_c.markupRules.length)CFG.markupRules=_c.markupRules;var mx=0;CFG.markupRules.forEach(function(r){if(+r.id>mx)mx=+r.id;});if(cfgNid<=mx)cfgNid=mx+1;}}catch(e){}})();
 
+/* B86: o botão «Regras do ano ›» dos Orçamentos abre a página das Definições, no ano do
+   orçamento aberto (ou no corrente). O painel flutuante saiu. */
 function openIvaPanel(e){
-  e.stopPropagation();
-  const panel=document.getElementById('iva-panel');
-  const overlay=document.getElementById('iva-overlay');
-  // Position near button
-  const r=e.currentTarget.getBoundingClientRect();
-  panel.style.right=(window.innerWidth-r.right)+'px';
-  panel.style.top='0px';
-  cfgAnoSel=orcSel?anoDoOrc(orcSel):new Date().getFullYear();
-  cfgRenderAnos();
-  cfgRenderAno();
-  panel.classList.add('open');
-  /* O painel cresceu com o redesenho de 2026-09-11 e a altura depende do numero
-     de escaloes. Ate aqui descontavam-se 420px fixos ao ecra e o painel saia
-     pelo fundo assim que passasse disso. Agora mede-se depois de aberto. */
-  var alt=panel.offsetHeight;
-  panel.style.top=Math.max(16,Math.min(r.bottom+8,window.innerHeight-alt-16))+'px';
-  overlay.style.display='block';
+  if(e&&e.stopPropagation)e.stopPropagation();
+  rgAno=(typeof orcSel!=='undefined'&&orcSel)?anoDoOrc(orcSel):new Date().getFullYear();
+  defGtNav('regras');
 }
 
 /* O painel edita sempre UM ano de cada vez. */
 var cfgAnoSel=new Date().getFullYear();
-function cfgRenderAnos(){
-  var sel=document.getElementById('cfg-ano');if(!sel)return;
-  var atual=new Date().getFullYear();
-  var anos=[atual,atual+1,atual-1]
-    .concat(Object.keys(CFG.porAno||{}).map(Number))
-    .concat((typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){return o.data;}).map(function(o){return parseInt(o.data.split('-')[0],10);}));
-  anos=[...new Set(anos)].filter(function(a){return !!a;}).sort(function(a,b){return b-a;});
-  if(anos.indexOf(cfgAnoSel)<0)anos.push(cfgAnoSel);
-  sel.innerHTML=anos.sort(function(a,b){return b-a;}).map(function(a){
-    return '<option value="'+a+'"'+(a===cfgAnoSel?' selected':'')+'>'+a+'</option>';
-  }).join('');
-}
-function cfgMudarAno(a){cfgAnoSel=parseInt(a,10)||new Date().getFullYear();cfgRenderAnos();cfgRenderAno();}
+/* B86: o selector #cfg-ano saiu com o painel. Quem mexe num escalão continua a chamar
+   isto — agora actualiza o estado do ano no título da página Regras do ano. */
+function cfgRenderAnos(){try{if(typeof rgRenderConta==='function')rgRenderConta();}catch(e){}}
 function cfgRenderAno(){
   var c=cfgDoAno(cfgAnoSel);
   var iva=document.getElementById('cfg-iva');if(iva)iva.value=c.iva;
-  var et=document.getElementById('cfg-eti');
-  if(et){
-    /* o estado do ano por extenso, com as MESMAS etiquetas da Tabela de servicos */
-    et.className='tsn-eti '+(c.proprio?'prop':'herd');
-    et.textContent=c.proprio?('próprio de '+cfgAnoSel):(c.herdadoDe?('herdado de '+c.herdadoDe):'valores de base');
-  }
+  /* B86: a etiqueta do estado (#cfg-eti) passou ao título da página (#rg-conta). */
   /* A etiqueta acima ja diz o estado ("herdado de 2026" / "proprio de 2027").
      Aqui fica so o que ela nao diz: o que ACONTECE se mexeres. Num ano que ja
      tem regras proprias nao acontece nada de especial — e a linha desaparece. */
   var h=document.getElementById('cfg-heranca');
   if(h){
-    h.innerHTML=c.proprio?'':('Alterar aqui cria as regras de <b>'+cfgAnoSel+'</b>.');
+    h.innerHTML=c.proprio?'':((c.herdadoDe?('Este ano ainda usa as regras de <b>'+c.herdadoDe+'</b>. '):'Este ano ainda usa as regras de origem. ')+'Alterar aqui cria as regras de <b>'+cfgAnoSel+'</b>.');
     h.style.display=c.proprio?'none':'';
   }
   renderMarkupRules();
@@ -13180,41 +13412,26 @@ function cfgRenderAno(){
 function renderMarkupRules(){
   const el=document.getElementById('markup-rules');
   if(!el)return;
-  /* mostra-se pela MESMA ordem por que o getMarkupPct calcula (tecto crescente).
-     Ate aqui a ordem no ecra era a de criacao e podia contradizer o calculo. */
+  /* B86 (Mike): os escalões escrevem-se como se dizem — «Até 1.000 € → 50 %» e
+     «Mais de 1.000 € → 30 %». Só se escreve o limite de cima; o último é sempre «mais de» o
+     anterior. Mostram-se pela MESMA ordem por que o getMarkupPct calcula (tecto crescente).
+     Saiu o sinal clicável «até / acima de» do painel antigo: lia-se «1000 € · 1000 €». */
   var regras=(cfgDoAno(cfgAnoSel).markupRules||[]).slice().sort(function(a,b){return mkTecto(a)-mkTecto(b);});
   if(!regras.length){
-    el.innerHTML='<div style="font-size:12px;color:var(--td);padding:4px 0;">Sem escalões. Clica em "+ Escalão".</div>'
-      +cfgAvisoEscaloes(regras);
+    el.innerHTML='<div class="rg-nota">Sem escalões. Carrega em «+ Escalão».</div>'+cfgAvisoEscaloes(regras);
     return;
   }
-  var cab='<div class="cfe-cab"><span>Valor do orçamento</span><span class="a">Markup</span><span></span></div>';
   var antes=0;
-  /* O SINAL DA LINHA É CLICÁVEL (2026-09-19, pedido do Mike).
-     Regra dele, por palavras dele: *«Seta significa até y valor. + significa
-     depois de x valor.»* Carregar no sinal troca uma coisa pela outra, e o que
-     muda é SÓ o tecto DESTA linha — nenhuma percentagem, nenhuma outra linha.
-     O € da linha aberta passou a vir fora da caixa, como nas outras, para as
-     colunas baterem certo. */
-  el.innerHTML=cab+regras.map(function(r){
-    var t=mkTecto(r), semTecto=!isFinite(t);
-    var sinal = function(txt,dica){
-      return '<span class="kw" onclick="cfgAlternarEscalao('+r.id+')" title="'+dica+'">'+txt+'</span>';
-    };
-    var faixa = semTecto
-      ? sinal(antes>0?'acima de':'qualquer valor','Passar a ter tecto (até um valor)')
-        /* SEM separador de milhares (2026-09-19, pelo Mike): a caixa de cima
-           é um `input type=number` e escreve 1000; esta escrevia 1 000, e as
-           duas estão uma por baixo da outra. O `fmtMil` continua a servir o
-           aviso, que é texto corrido e aí o separador ajuda a ler. */
-        +(antes>0?'<span class="fixo">'+(Math.round(+antes)||0)+'</span><span class="eur">€</span>':'')
-      : sinal('até','Passar a valer para tudo acima deste valor')
-        +'<input type="number" value="'+t+'" oninput="upRuleTecto('+r.id+',this.value===\'\'?null:parseFloat(this.value))"><span class="eur">€</span>';
-    if(!semTecto)antes=t;
-    return '<div class="cfe'+(semTecto?' ultima':'')+'">'
-      +'<div class="cfe-faixa">'+faixa+'</div>'
-      +'<div class="cfe-mk"><input type="number" value="'+r.pct+'" oninput="upRule('+r.id+',\'pct\',parseFloat(this.value)||0)"><span class="s">%</span></div>'
-      +'<button class="cfe-del" onclick="cfgApagarRegra('+r.id+');" title="Apagar escalão">✕</button>'
+  el.innerHTML=regras.map(function(r,i){
+    var t=mkTecto(r), ult=(i===regras.length-1), semTecto=!isFinite(t);
+    var faixa;
+    if(ult&&regras.length===1&&semTecto) faixa='<span class="k">Qualquer valor</span>';
+    else if(ult&&semTecto) faixa='<span class="k">Mais de</span><b class="lim">'+fmtMil(antes)+'</b><span class="u">€</span>';
+    else faixa='<span class="k">Até</span><input class="rg-lim" type="number" value="'+(isFinite(t)?t:'')+'" oninput="upRuleTecto('+r.id+',this.value===\'\'?null:parseFloat(this.value))"><span class="u">€</span>';
+    if(isFinite(t))antes=t;
+    return '<div class="rg-esc">'+faixa+'<span class="seta">→</span>'
+      +'<input class="rg-pc" type="number" value="'+r.pct+'" oninput="upRule('+r.id+',\'pct\',parseFloat(this.value)||0)"><span class="u">%</span>'
+      +(regras.length>1?'<button class="cfe-del" onclick="cfgApagarRegra('+r.id+');" title="Apagar escalão">✕</button>':'')
       +'</div>';
   }).join('')+cfgAvisoEscaloes(regras);
 }
@@ -13241,19 +13458,7 @@ function upRuleTecto(id,v){
   if(v===null&&!eraAberto)renderMarkupRules();
 }
 
-function cfgAlternarEscalao(id){
-  var e=cfgGarantirAno(cfgAnoSel);
-  var r=(e.markupRules||[]).filter(function(x){return x.id===id;})[0];
-  if(!r)return;
-  if(isFinite(mkTecto(r))){
-    r.max=null;
-  }else{
-    var t=0;
-    (e.markupRules||[]).forEach(function(x){var v=mkTecto(x);if(isFinite(v)&&v>t)t=v;});
-    r.max=t?t*2:1000;
-  }
-  cfgRenderAnos();renderMarkupRules();
-}
+/* B86: saiu o cfgAlternarEscalao (o sinal clicável «até / acima de» do painel antigo). */
 
 /* REGRA I — avisar, não bloquear.
    Dois buracos que a tabela de escalões deixa abrir sem dizer nada:
@@ -13289,7 +13494,7 @@ function cfgAvisoEscaloes(regras){
     var ult=regras[regras.length-1];
     return '<div class="cfe-aviso">Nada está escrito para valores acima de '
       +fmtMil(mkTecto(ult))+' €. A ferramenta aplica '+(+ult.pct||0)+'%. '
-      +'Carrega na seta da última linha para o dizer por escrito.</div>';
+      +'Apaga o limite da última linha para a deixar «mais de».</div>';
   }
   return '';
 }
@@ -13307,21 +13512,20 @@ function upRule(id,f,v){const e=cfgGarantirAno(cfgAnoSel);const r=e.markupRules.
 function cfgApagarRegra(id){var e=cfgGarantirAno(cfgAnoSel);e.markupRules=e.markupRules.filter(function(x){return x.id!==id;});cfgRenderAnos();renderMarkupRules();}
 function saveCfg(){
   var e=cfgGarantirAno(cfgAnoSel);
-  e.iva=parseFloat(document.getElementById('cfg-iva').value)||23;
+  var _iv=parseFloat(document.getElementById('cfg-iva').value);
+  e.iva=isFinite(_iv)?_iv:23;
   // os valores de base acompanham o ano corrente, para quem nunca abrir este painel
   /* A lista de base so se substitui por outra COM CONTEUDO (2026-09-19).
      Apagar todos os escaloes do ano corrente e carregar em Guardar punha
      `CFG.markupRules` a [] — e o markup ficava a 0% em todos os anos, incluindo
      os que nem entrada propria tinham. Sem erro e sem aviso, e ia para a nuvem
      na gravacao seguinte. */
-  if(cfgAnoSel===new Date().getFullYear()){
-    CFG.iva=e.iva;
-    if(Array.isArray(e.markupRules)&&e.markupRules.length)CFG.markupRules=e.markupRules;
-  }
+  /* B86: os valores de BASE já não se mexem. Eram eles que o ano sem entrada própria usava —
+     2026 não tem — e guardar as regras do ano corrente (2027) mudava as de 2026 sem aviso.
+     Um ano sem regras suas herda as do último ano antes dele que as tenha; a base só serve
+     os anos antes do primeiro com regras próprias. */
   try{guardarLocal('sud_cfg',JSON.stringify(CFG));}catch(e2){}
-  document.getElementById('iva-panel').classList.remove('open');
-  document.getElementById('iva-overlay').style.display='none';
-  if(orcSel&&typeof orcRedesenhar==='function')orcRedesenhar();
+  if(typeof orcSel!=='undefined'&&orcSel&&typeof orcRedesenhar==='function')orcRedesenhar();
 }
 
 /* ============================================================
@@ -13355,6 +13559,9 @@ function cfgDoAno(ano){
   };
 }
 function anoDoOrc(o){
+  /* B86: um orçamento escrito num ano para um evento do ano seguinte pode «passar» às
+     regras do ano novo (assistente da passagem de ano) — fica gravado em o.anoTaxas. */
+  if(o&&o.anoTaxas){var _t=parseInt(o.anoTaxas,10);if(_t)return _t;}
   var a=(o&&o.data)?parseInt((''+o.data).split('-')[0],10):0;
   return a||new Date().getFullYear();
 }
