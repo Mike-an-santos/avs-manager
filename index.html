@@ -8613,6 +8613,16 @@ var _beoPollTimer=null, _beoUltimaVerif=0, _beoGatilhosLigados=false;
    A IMPORTACAO em lote — a que criava eventos sozinha a partir da caixa toda —
    foi REMOVIDA a 2026-09-11 com a barra das Definicoes. Ja nao ha nenhum caminho
    que crie eventos sem passar pelo painel. */
+/* B89 — um recado vem de fora (o beo_inbox aceita inserções sem sessão): os textos dele chegam sem
+   < nem >, para nada do que lá venha poder ser lido pelo navegador como código. Percorre também
+   listas e objectos dentro do recado. Números, datas e o resto ficam como estão. */
+function beoLimpar(v,fundo){
+  fundo=fundo||0;
+  if(typeof v==='string')return v.replace(/[<>]/g,'');
+  if(fundo>4||v===null||typeof v!=='object')return v;
+  if(Array.isArray(v))return v.map(function(x){return beoLimpar(x,fundo+1);});
+  var o={};Object.keys(v).forEach(function(k){o[k]=beoLimpar(v[k],fundo+1);});return o;
+}
 async function beoDetectar(){
   if(typeof SUPA_TOKEN==='undefined'||!SUPA_TOKEN)return;
   if(typeof _modoDiretor!=='undefined'&&_modoDiretor)return;
@@ -8621,7 +8631,7 @@ async function beoDetectar(){
     if(!r.ok)return;
     var recados=await r.json(), novos=0;
     (recados||[]).forEach(function(row){
-      var d=row.dados||{}, iso=beoDataISO(d.data);
+      var d=beoLimpar(row.dados||{}), iso=beoDataISO(d.data);   // B89: limpo à entrada
       if(!d.nome||!iso)return;                       // incompleto: nao se anuncia
       if(BEO_PEND.some(function(x){return String(x.rowId)===String(row.id);}))return;
       BEO_PEND.push({rowId:row.id,d:d,iso:iso});
