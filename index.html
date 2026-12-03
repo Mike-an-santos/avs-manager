@@ -4853,6 +4853,8 @@ function semanaParaIntervalo(anoISO,semana){
   var dom=new Date(d); dom.setDate(dom.getDate()+6);
   return {de:localDate(d), ate:localDate(dom)};
 }
+/* B88 (2026-12-03): a semente de eventos ficou vazia — levava eventos reais (clientes, datas)
+   num ficheiro público. Os dados vêm da gravação automática e da nuvem. */
 const EVDATA=[];
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MES_PT=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
