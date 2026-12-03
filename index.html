@@ -17422,6 +17422,37 @@ function relContas(ano,ateHoje){
       resultado:vd+mk-cs-ct};
   });
 
+  /* B91 — POR SEMANA OFICIAL (ISO 8601, segunda a domingo — regra U). As semanas partem o ano de
+     1/1 a 31/12: a primeira e a última são cortadas no ano (a semana 1 de 2026 começa a 29/12/2025;
+     aqui conta de 1/1 a 4/1). Por isso as semanas somam exactamente o total do ano. Mesmas fórmulas
+     do mês. Sem localDate/semanaISO de fora: a conta é feita aqui, à mão, para não depender de nada. */
+  var byW=[];
+  try{
+    var _ymd=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+    var _iso=function(dt){var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7)+3);
+      var a=d.getFullYear(),q=new Date(a,0,4);q.setDate(q.getDate()-((q.getDay()+6)%7)+3);
+      return {ano:a,semana:1+Math.round((d-q)/(7*86400000))};};
+    var _ini=ano+'-01-01', _fim=ano+'-12-31';
+    var _seg=new Date(ano,0,1); _seg.setDate(_seg.getDate()-((_seg.getDay()+6)%7));
+    for(var _k=0;_k<60;_k++){
+      var _s=_ymd(_seg); if(_s>_fim)break;
+      var _dom=new Date(_seg.getFullYear(),_seg.getMonth(),_seg.getDate()+6);
+      var wd=_s<_ini?_ini:_s, wa=_ymd(_dom)>_fim?_fim:_ymd(_dom), wi=_iso(_seg);
+      var aW=adj.filter(function(o){var dd=orcDataEvento(o)||'';return dd>=wd&&dd<=wa;});
+      var sW=servs.filter(function(x){return x.data>=wd&&x.data<=wa;});
+      var wvd=aW.reduce(function(t,o){return t+orcVendaDirecta(o);},0);
+      var wmk=aW.reduce(function(t,o){return t+Math.round(orcMarkup(o)*100)/100;},0);
+      var wcs=aW.reduce(function(t,o){return t+orcCustoSUDReal(o);},0);
+      var wct=sW.reduce(function(t,x){return t+servCustoTec(x);},0);
+      byW.push({semana:wi.semana, anoISO:wi.ano, de:wd, ate:wa,
+        eventos:(typeof contarEventosEntre==='function')?contarEventosEntre(lista,wd,wa):0,
+        diarias:(typeof contarDiariasEntre==='function')?contarDiariasEntre(lista,wd,wa):sW.length,
+        orcs:aW.length, venda:aW.reduce(function(t,o){return t+orcVenda(o);},0),
+        vendaDirecta:wvd, markup:wmk, custoSUD:wcs, custoTec:wct, resultado:wvd+wmk-wcs-wct});
+      _seg=new Date(_seg.getFullYear(),_seg.getMonth(),_seg.getDate()+7);
+    }
+  }catch(eW){byW=[];}
+
   /* Por cliente — o facto primeiro, a estimativa na ultima coluna e marcada. */
   var cli={};
   adj.forEach(function(o){
@@ -17488,7 +17519,7 @@ function relContas(ano,ateHoje){
     eventos:eventos, diarias:diarias,
     nOrc:todos.length, nAdj:adj.length, nFora:nFora,
     taxa:todos.length?Math.round(adj.length/todos.length*100):0,
-    byM:byM, clientes:clientes, porEvento:porEvento, semEvento:semEvento,
+    byM:byM, byW:byW, clientes:clientes, porEvento:porEvento, semEvento:semEvento,
     porEstatuto:porEstatuto, adj:adj, servs:servs};
 }
 /* A variacao entre dois anos, em PERCENTAGEM. A taxa de adjudicacao usava
@@ -17513,6 +17544,9 @@ var REL_CFG={
    painel deixa de ser sete interruptores anonimos e passa a ser o indice do
    documento que se vai imprimir. */
 var REL_SECS=[
+  {k:'semanas',      l:'Por semana',   // B91: semanas oficiais (ISO), antes do «Por evento»
+   d:function(c){var w=(c.byW||[]).filter(function(x){return x.orcs||x.custoTec||x.eventos;}).length;
+     return w+(w===1?' semana com movimento':' semanas com movimento')+' em '+c.ano;}},
   {k:'receita',      l:'Por evento e orçamentos adjudicados',   // B90: a lista por orçamento é anexo
    d:function(c){return c.nAdj+(c.nAdj===1?' orçamento · ':' orçamentos · ')+fmtEur(c.venda);}},
   {k:'estatuto',     l:'Por estatuto',
@@ -18092,7 +18126,47 @@ function exportRelatorioPDF(ano){
 
   // ---- VISÃO FINANCEIRA ----
   var fin=sec('Visão financeira');
-  fin+='<div style="border:1px solid '+P.borderS+';border-left:4px solid '+P.copper+';border-radius:12px;padding:16px 20px;margin-bottom:16px;background:#fff;page-break-inside:avoid;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between;">'
+  /* B91 (Mike): «o Custo SUD deve ser o destaque de todos os destaques» — abre o documento, em detalhe.
+     Os números vêm das contas de sempre: C.custoSUD (relContas), o fornContas (por fornecedor e por
+     artigo — a mesma tabela do Material sublocado) e o avsCompute (por diária realizada). */
+  (function(){
+    var _evCusto=(C.porEvento||[]).filter(function(x){return x.custoSUD>0;});
+    var _semV=_evCusto.filter(function(x){return !(x.venda>0);});
+    var _pct=C.venda>0?Math.round(C.custoSUD/C.venda*100):0;
+    var _forn=(FC.lista||[]).map(function(f){return {nome:f.nome,v:f.custo};});
+    if(FC.porAtribuir>0)_forn.push({nome:'Por atribuir',v:FC.porAtribuir});
+    var _top=sublocArr.slice(0,3);
+    var _lin=function(a,b,c,cor){return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-bottom:1px solid '+P.border+';">'
+      +'<span style="font-size:10.5px;color:'+P.tp+';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+a+'</span>'
+      +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;white-space:nowrap;color:'+(cor||P.tp)+';">'+b+(c?'<span style="color:'+P.td+';margin-left:8px;">'+c+'</span>':'')+'</span></div>';};
+    var _mini=function(r,v,sub){return '<div style="flex:1;min-width:0;border-left:1px solid '+P.border+';padding:2px 0 2px 12px;">'
+      +'<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;">'+r+'</div>'
+      +'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:14px;font-weight:700;color:'+P.tp+';margin-top:3px;white-space:nowrap;">'+v+'</div>'
+      +'<div style="font-size:9px;color:'+P.td+';margin-top:1px;">'+sub+'</div></div>';};
+    fin+='<div style="border:1px solid '+P.borderS+';border-left:5px solid '+P.rd+';border-radius:12px;padding:18px 20px 16px;margin-bottom:14px;background:#fff;page-break-inside:avoid;">'
+      +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;">'
+        +'<div>'
+          +'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:'+P.rd+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:7px;">Custo SUD · equipamento alugado</div>'
+          +'<div style="font-size:34px;font-weight:700;color:'+P.rd+';font-family:\'IBM Plex Mono\',monospace;line-height:1;">'+fe(C.custoSUD)+'</div>'
+          +'<div style="font-size:10px;color:'+P.ts+';margin-top:9px;line-height:1.55;">'
+            +'Equipamento alugado a fornecedores para os trabalhos adjudicados de '+ano+(C.venda>0?' — <b>'+_pct+'%</b> do valor facturado.':'.')
+            +'<br>'+_evCusto.length+(_evCusto.length===1?' evento':' eventos')+' com aluguer'+(_semV.length?(', <b>'+_semV.length+'</b> sem nenhuma venda ('+fe(_semV.reduce(function(t,x){return t+x.custoSUD;},0))+').'):'.')+'</div>'
+        +'</div>'
+        +'<div>'
+          +'<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:3px;">Por fornecedor</div>'
+          +(_forn.length?_forn.map(function(f){return _lin(_esc(f.nome),fe(f.v),C.custoSUD>0?Math.round(f.v/C.custoSUD*100)+'%':'',P.rd);}).join(''):'<div style="font-size:10px;color:'+P.td+';">—</div>')
+          +(_top.length?('<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin:11px 0 3px;">O que mais pesa</div>'
+            +_top.map(function(a){return _lin(_esc(a.desc),fe(a.valor),a.un+' × '+fe(a.preco));}).join('')):'')
+        +'</div>'
+      +'</div>'
+      +'<div style="display:flex;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid '+P.border+';">'
+        +_mini('Por diária realizada',avs.n?fe(avs.mediaEq||0):'—',avs.n?(avs.diarias+' diárias até hoje'):'sem eventos')
+        +_mini('Por evento com aluguer',_evCusto.length?fe(C.custoSUD/_evCusto.length):'—',_evCusto.length+' eventos')
+        +_mini('Orçamentos com custo',String(adj.filter(function(o){return (o.custo||0)>0;}).length),'de '+C.nAdj+' adjudicados')
+      +'</div>'
+    +'</div>';
+  })();
+  fin+='<div style="border:1px solid '+P.border+';border-left:4px solid '+P.copper+';border-radius:12px;padding:14px 20px;margin-bottom:14px;background:#fff;page-break-inside:avoid;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between;">'
     +'<div>'
       /* O destaque do documento passou a ser o RESULTADO DA SUD, com a conta
          aberta e marcado como estimativa — e nao o custo medio por diaria, que
@@ -18100,7 +18174,7 @@ function exportRelatorioPDF(ano){
          devem ter mais importância», e o que a SUD ganha e em parte estimado
          porque o markup e estimado. O documento diz isso por escrito. */
       +'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:'+P.copper+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:7px;">Resultado SUD com equipa &nbsp;<span style="border:1px solid '+P.am+';color:'+P.am+';border-radius:3px;padding:1px 4px;letter-spacing:.06em;">est.</span></div>'
-      +'<div style="font-size:30px;font-weight:700;color:'+(C.resultadoTec>=0?P.tp:P.rd)+';font-family:\'IBM Plex Mono\',monospace;line-height:1;">'+fe(C.resultadoTec)+'</div>'
+      +'<div style="font-size:22px;font-weight:700;color:'+(C.resultadoTec>=0?P.tp:P.rd)+';font-family:\'IBM Plex Mono\',monospace;line-height:1;">'+fe(C.resultadoTec)+'</div>'
       +'<div style="font-size:10px;color:'+P.td+';margin-top:7px;max-width:330px;line-height:1.5;">'+(C.vendaDirecta>0
         ?(resPct+'% da receita da SUD é venda directa, com valor real — o resto é markup estimado.')
         :'A venda directa da casa é €0: o AV incluído nos pacotes do SUD não é registado como receita. Por isso este número mostra, na prática, o custo líquido do AV.')+'</div>'
@@ -18120,11 +18194,10 @@ function exportRelatorioPDF(ano){
      uma etiqueta comprida ("Resultado SUD com técnicos") força a coluna a ficar
      maior do que a fracção e a grelha transborda. 3 colunas × 2 linhas equilibra,
      e o minmax(0,1fr) impede o transbordo seja qual for o texto. */
-  fin+='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px;">';
+  fin+='<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px;">';   // B91: 8 cartões
   /* Os FACTOS primeiro; o markup, que e estimativa, com a marca no rotulo. */
   fin+=kpi('Valor facturado',fe(recTotal),'receita de quem fornece',P.cl);
   fin+=kpi('Venda directa da casa',fe(C.vendaDirecta),'real, sem markup',P.gn);
-  fin+=kpi('Custo SUD',fe(custoTotal),'equipamento alugado',P.rd);
   fin+=kpi('Custo da equipa',fe(C.custoTec),'cachets e horas extra'
     +(C.semEvento&&C.semEvento.n?' · inclui '+fe(C.semEvento.custo)+' sem evento ligado':''),P.am);
   /* B83: «realizados» são os já feitos — «198 de 209». */
@@ -18149,10 +18222,7 @@ function exportRelatorioPDF(ano){
       +itens.map(function(t){return '<div style="font-size:10.5px;color:'+P.ts+';line-height:1.55;margin:3px 0;">· '+t+'</div>';}).join('')
       +'</div>';
   })();
-  fin+='<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px;">';
-  fin+=boxOuNota('Valor facturado por mês',recMensal,barsP(recMensal,{col:P.copper,fmt:feK,h:172}),'Sem orçamentos adjudicados em '+ano+'.');
-  fin+=boxOuNota('Resultado com equipa por mês',resMensal,barsP(resMensal,{col:P.gn,fmt:feK,h:172}));
-  fin+='</div>';
+  /* B91: os gráficos mensais passaram para a folha do Resumo mensal. */
   /* O grafico «Resultado SUD por cliente» era markup puro, com os nomes cortados
      aos 9 caracteres e sem um unico numero real. Passou a tabela, com os factos
      a frente e a estimativa na ultima coluna, marcada (2026-09-15). */
@@ -18162,15 +18232,49 @@ function exportRelatorioPDF(ano){
   fin+='</div>';
 
   /* B90 — os totais dizem o que são: o nome da coluna repete-se, pequeno, por cima de cada total. */
+  /* B91 (Mike): o «Total» e os nomes das colunas não ficavam bem alinhados. Agora todas as células do
+     total têm as mesmas duas linhas, com a mesma altura: em cima o nome (7px), em baixo o valor (11px),
+     alinhadas pelo topo — o «Total» fica na linha dos valores, e o valor alinha à direita como as linhas. */
+  var _TL='display:block;height:10px;line-height:10px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;white-space:nowrap;margin-bottom:4px;';
+  var _TV='display:block;height:16px;line-height:16px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;white-space:nowrap;';
   function totCel(rot,val,cor){
-    return '<td style="padding:10px 8px 11px;border-top:2px solid '+P.borderS+';text-align:right;vertical-align:bottom;">'
-      +'<div style="font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:3px;white-space:nowrap;">'+rot+'</div>'
-      +'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700;white-space:nowrap;'+(cor?'color:'+cor+';':'')+'">'+val+'</div></td>';
+    return '<td style="padding:9px 8px 10px;border-top:2px solid '+P.borderS+';text-align:right;vertical-align:top;">'
+      +'<span style="'+_TL+'">'+rot+'</span><span style="'+_TV+(cor?'color:'+cor+';':'')+'">'+val+'</span></td>';
   }
-  function totRot(t,span){return '<td colspan="'+(span||1)+'" style="padding:10px 8px 11px;border-top:2px solid '+P.borderS+';font-size:11px;font-weight:700;color:'+P.tp+';vertical-align:bottom;">'+t+'</td>';}
+  function totRot(t,span){return '<td colspan="'+(span||1)+'" style="padding:9px 8px 10px;border-top:2px solid '+P.borderS+';vertical-align:top;">'
+    +'<span style="'+_TL+'">&nbsp;</span><span style="'+_TV+'color:'+P.tp+';">'+t+'</span></td>';}
   var corRes=function(v){return v>=0?P.gn:P.rd;};
   var td_=function(v,o){o=o||{};return '<td style="padding:8px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;white-space:nowrap;'
     +(o.b?'font-weight:700;':'')+(o.c?'color:'+o.c+';':'')+'">'+v+'</td>';};
+
+  // ---- POR SEMANA (B91, Mike: «valores discriminados por semanas oficiais», antes dos eventos) ----
+  var semp=sec('Por semana');
+  (function(){
+    var W=C.byW||[];
+    if(!W.length){semp+='<div style="color:'+P.td+';font-size:12px;padding:18px 4px;">Sem semanas.</div>';return;}
+    var T_=W.reduce(function(t,w){['eventos','diarias','orcs','venda','markup','custoSUD','custoTec','resultado'].forEach(function(k){t[k]+=w[k]||0;});return t;},
+      {eventos:0,diarias:0,orcs:0,venda:0,markup:0,custoSUD:0,custoTec:0,resultado:0});
+    var dm=function(d){return d.slice(8,10)+'/'+d.slice(5,7);};
+    var c=function(v,o){o=o||{};return '<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;white-space:nowrap;'
+      +(o.b?'font-weight:700;':'')+(o.c?'color:'+o.c+';':'')+'">'+v+'</td>';};
+    semp+='<div style="font-size:10px;color:'+P.td+';margin-bottom:12px;line-height:1.6;">Semana oficial (ISO 8601, de segunda a domingo). A primeira e a última semana são cortadas em 1 de Janeiro e 31 de Dezembro, para as semanas somarem o ano. Cada valor conta na semana da data do evento; a equipa, na semana do serviço.</div>'
+      +'<table><thead><tr>'+th('Semana')+th('Datas')+th('Ev.',1)+th('Diár.',1)+th('Orç.',1)+th('Custo SUD',1)+th('Equipa',1)+th('Valor facturado',1)+th('Markup (est.)',1)+th('Resultado (est.)',1)+'</tr></thead><tbody>'
+      +W.map(function(w){
+        var vazio=!w.eventos&&!w.orcs&&!w.custoTec;
+        var cor=vazio?P.td:P.tp;
+        return '<tr'+(vazio?' style="opacity:.55;"':'')+'>'
+          +'<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;color:'+cor+';white-space:nowrap;">S'+String(w.semana).padStart(2,'0')+(w.anoISO!==ano?'<span style="font-weight:400;color:'+P.td+';"> /'+String(w.anoISO).slice(2)+'</span>':'')+'</td>'
+          +'<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:'+P.ts+';white-space:nowrap;">'+dm(w.de)+'–'+dm(w.ate)+'</td>'
+          +c(w.eventos||'—',{c:w.eventos?null:P.td})+c(w.diarias||'—',{c:P.ts})+c(w.orcs||'—',{c:w.orcs?null:P.td})
+          +c(feZ(w.custoSUD),{b:1,c:P.rd})+c(feZ(w.custoTec),{c:P.am})+c(feZ(w.venda))+c(feZ(w.markup),{c:P.am})
+          +c((!w.venda&&!w.markup&&!w.custoSUD&&!w.custoTec)?feZ(0):fe(w.resultado),{b:1,c:corRes(w.resultado)})+'</tr>';}).join('')
+      +'<tr>'+totRot('Total · '+W.length+' semanas',2)+totCel('Ev.',T_.eventos)+totCel('Diár.',T_.diarias)+totCel('Orç.',T_.orcs)
+        +totCel('Custo SUD',fe(T_.custoSUD),P.rd)+totCel('Equipa',fe(T_.custoTec),P.am)+totCel('Valor facturado',fe(T_.venda))
+        +totCel('Markup (est.)',fe(T_.markup),P.am)+totCel('Resultado (est.)',fe(T_.resultado),corRes(T_.resultado))+'</tr>'
+      +'</tbody></table>'
+      +'<div style="font-size:9.5px;color:'+P.td+';margin-top:8px;">Resultado = venda directa + markup − Custo SUD − equipa. As semanas a cinzento não têm eventos, orçamentos nem equipa.</div>';
+  })();
+  semp+='</div>';
 
   // ---- POR EVENTO (B90: folha própria, com data, markup e total) ----
   var evtp=sec('Por evento ('+(C.porEvento||[]).length+')');
@@ -18385,6 +18489,12 @@ function exportRelatorioPDF(ano){
 
   /* ---- RESUMO MENSAL (so existia no ecra) ---- */
   var menp=sec('Resumo mensal');
+  var _graf='';
+  _graf+='<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px;">';
+  _graf+=boxOuNota('Valor facturado por mês',recMensal,barsP(recMensal,{col:P.copper,fmt:feK,h:172}),'Sem orçamentos adjudicados em '+ano+'.');
+  _graf+=boxOuNota('Resultado com equipa por mês',resMensal,barsP(resMensal,{col:P.gn,fmt:feK,h:172}));
+  _graf+='</div>';
+  menp+=_graf;
   (function(){
     var tot=C.byM.reduce(function(t,b){t.eventos+=b.eventos;t.diarias+=b.diarias;t.orcs+=b.orcs;
       t.venda+=b.venda;t.markup+=b.markup;t.custoSUD+=b.custoSUD;t.custoTec+=b.custoTec;
@@ -18418,6 +18528,10 @@ function exportRelatorioPDF(ano){
      escolhia as seccoes do relatorio exportado e nunca lia o REL_CFG. */
   var _on=function(k){return !(typeof REL_CFG!=='undefined'&&REL_CFG.secs&&REL_CFG.secs[k]===false);};
   var topicos=[fin];
+  /* B91: o Custo SUD é o destaque — o seu detalhe (Material sublocado) vem logo a seguir à Visão
+     financeira; depois as semanas oficiais; depois cada evento. */
+  if(_on('fornecedores'))topicos.push(subp);
+  if(_on('semanas'))topicos.push(semp);
   if(_on('receita'))topicos.push(evtp);   // B90: o «Por evento» tem folha própria
   /* passo 8 (B36): a folha só entra com mais de um estatuto no ano — ver a
      nota na definição de `estp`, acima, junto à tabela dos eventos
@@ -18428,8 +18542,7 @@ function exportRelatorioPDF(ano){
      A lista por orçamento é anexo, no fim. */
   var _sep='<div style="height:26px;"></div>';
   var _jun=function(a){return a.filter(Boolean).join(_sep);};
-  var _f1=_jun([_on('fornecedores')?subp:'',_on('manutencao')?manp:'']); if(_f1)topicos.push(_f1);
-  var _f2=_jun([_on('mensal')?menp:'',_on('comparativo')?cmpp:'']); if(_f2)topicos.push(_f2);
+  var _f2=_jun([_on('mensal')?menp:'',_on('comparativo')?cmpp:'',_on('manutencao')?manp:'']); if(_f2)topicos.push(_f2);
   if(_on('receita')&&adj.length)topicos.push(evp);
   var body=capa+topicos.map(folha).join('');
   var ph='<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Relatório Anual '+ano+'</title>';
