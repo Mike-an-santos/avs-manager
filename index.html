@@ -2936,6 +2936,96 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 .nav-wrap .gv.mal .gv-pt{background:var(--rdf);box-shadow:0 0 0 3px rgba(217,96,96,.15);}
 .nav-wrap .gv.mal .gv-ok{color:var(--rdf);}
 .nav-wrap .gv.off .gv-pt{background:var(--td);box-shadow:none;}
+/* ===== B93 (2026-12-04, maqueta aprovada pelo Mike) — lembrete de exportar e cópias no tempo =====
+   Âmbito: .nav-wrap .gv e #page-settings (#snap-form, #dl-copia-ult). */
+.nav-wrap .gv.am{border-color:rgba(212,144,42,.5);}
+.nav-wrap .gv .gv-am{color:var(--amf);font-weight:700;}
+.nav-wrap .gv .gv-bt{border:0;border-radius:7px;padding:3px 9px;background:var(--cl);color:var(--navy);font:700 11px var(--font);cursor:pointer;margin:-2px -6px -2px 0;white-space:nowrap;}
+.nav-wrap .gv .gv-bt:hover{filter:brightness(1.08);}
+@media(max-width:1340px){.nav-wrap .gv .gv-bt .gv-lg{display:none;}}
+#page-settings #dl-copia-ult{color:var(--ts);}
+#page-settings #dl-copia-ult:empty{display:none;}
+#page-settings #dl-copia-ult::before{content:" · ";color:var(--td);}
+#page-settings #snap-form table{width:100%;border-collapse:collapse;margin-top:4px;}
+#page-settings #snap-form th{text-align:left;font:700 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--td);padding:7px 8px;border-bottom:1px solid var(--border);background:none;}
+#page-settings #snap-form td{padding:7px 8px;border-bottom:1px solid rgba(42,61,84,.5);font-size:12.5px;color:var(--ts);vertical-align:middle;}
+#page-settings #snap-form td.n{color:var(--tp);}
+#page-settings #snap-form td.m{font:11.5px var(--mono);color:var(--td);}
+#page-settings #snap-form tr.rc-g td{padding:14px 8px 6px;border-bottom:0;font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cl);}
+#page-settings #snap-form tr.rc-g td small{font:500 11px var(--font);letter-spacing:0;text-transform:none;color:var(--td);margin-left:8px;}
+/* ===== B94 (2026-12-04, pedido do Mike) — Mapas: as páginas de detalhe dos caixotes no estilo novo =====
+   Pílulas sem contorno, resumo em linha, tabelas abertas (texto à esquerda, valores à direita), listas
+   sem caixas. Maqueta claude/maq-mapas-detalhes.html. Âmbito: .cpd-full (os quatro painéis que os
+   caixotes de «O ano» abrem). As contas não mudam. */
+.cpd-full .breadcrumb{margin-bottom:12px;}
+.cpd-full .bc-voltar{border:none;background:rgba(255,255,255,.05);border-radius:7px;width:24px;height:24px;}
+.cpd-full .bc-voltar:hover{border:none;background:rgba(255,255,255,.09);color:var(--tp);}
+.cpd-full .cpd-hdr{margin:6px 0 16px;align-items:flex-end;}
+.cpd-full .cpd-titulo{font:700 19px var(--mono);}
+.cpd-full .cpd-sub{font:11.5px var(--mono);}
+.cpd-full .cpd-filtros-topo{gap:6px;}
+.cpd-full .cpd-filtros-topo select.year-sel,.cpd-full .cpd-filtros-topo .btn.btn-sm,.cpd-full .card select.year-sel{
+  height:auto;width:auto;min-width:0;border:none;border-radius:10px;padding:8px 13px;background:rgba(255,255,255,.035);
+  color:var(--ts);font:700 12px var(--font);text-align:left;text-align-last:auto;justify-content:flex-start;}
+.cpd-full .cpd-filtros-topo select.year-sel,.cpd-full .card select.year-sel{cursor:pointer;padding-right:8px;}
+.cpd-full .cpd-filtros-topo .btn.btn-sm:hover,.cpd-full .cpd-filtros-topo select.year-sel:hover,.cpd-full .card select.year-sel:hover{
+  border:none;color:var(--tp);background:rgba(255,255,255,.06);}
+.cpd-full .cpd-filtros-topo .btn.btn-sm.on{border:none;background:rgba(212,149,110,.16);color:var(--cl);}
+.cpd-full .cpd-lim{border-bottom:none;text-decoration:underline dotted;text-underline-offset:3px;}
+/* resumo do topo: números em linha, sem caixas nem degradé (as cores de cada número ficam) */
+.cpd-full .cpd-resumo{border:none;border-radius:0;overflow:visible;gap:34px;flex-wrap:wrap;
+  padding:4px 0 16px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.cpd-full .cpd-resumo>div{flex:0 0 auto;padding:0;border:none!important;background:none!important;text-align:left;}
+.cpd-full .cpd-resumo .rl{font:700 9.5px var(--mono);letter-spacing:.1em;margin-bottom:3px;}
+.cpd-full .cpd-resumo .rv{font-size:20px;}
+.cpd-full .cpd-filtros{justify-content:flex-start;}
+.cpd-full .cpd-filtros input{border:none;background:rgba(255,255,255,.04);border-radius:9px;padding:9px 12px;
+  width:auto;flex:0 1 320px;min-width:220px;text-align:left;}
+.cpd-full .cpd-filtros input:focus{border:none;background:rgba(255,255,255,.07);}
+/* tabelas abertas: cabeçalho sem fundo, texto à esquerda, valores à direita (.ar) */
+.cpd-full table th{background:none;text-align:left;font:700 9.5px var(--mono);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--td);padding:9px 10px;border-bottom:1px solid var(--border);}
+.cpd-full table td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(42,61,84,.45);font-size:13px;}
+.cpd-full table th.ar,.cpd-full table td.ar{text-align:right;}
+.cpd-full table tbody tr:hover td{background:rgba(255,255,255,.025);}
+.cpd-full table tfoot td{border-bottom:none;border-top:1px solid var(--bl);font-weight:700;font-family:var(--mono);padding-top:11px;}
+.cpd-full table tfoot td:first-child{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ts);}
+#tb-cpd td:first-child,#tb-vv td:first-child,.cpd-full .equip-det td:first-child{white-space:nowrap;}
+#ou-full #tb-ou th:not(:first-child),#ou-full #tb-ou td:not(:first-child){text-align:right;}
+#ou-full .ce-bloco table th:nth-child(n+3),#ou-full .ce-bloco table td:nth-child(n+3){text-align:right;}
+/* secções do detalhe (evento, orçamento): título com a tabela por baixo, sem moldura.
+   (Os blocos dos Outros mantêm a barra de cor da B66 — regras próprias, com #ou-full.) */
+.cpd-full .ce-bloco{background:none;border:none;border-radius:0;padding:0;margin:26px 0 0;}
+.cpd-full .ce-chip{border:none;border-radius:99px;font:600 10.5px var(--mono);padding:3px 0;
+  background:color-mix(in srgb,currentColor 14%,transparent);}
+.cpd-full .ce-chip.w-auto{padding:3px 10px;}
+/* listas de barras (Equipamento, Por escalão, Lista de técnicos): linhas abertas, sem caixas */
+.cpd-full .equip-lin{border:none;border-bottom:1px solid rgba(42,61,84,.45);border-radius:0;background:none;margin:0;}
+.cpd-full .equip-lin.aberta{border-color:rgba(42,61,84,.45);background:rgba(255,255,255,.015);}
+.cpd-full .equip-cab{padding:10px 6px;}
+.cpd-full .equip-cab:hover{background:rgba(255,255,255,.02);}
+.cpd-full .equip-barra{height:6px;background:rgba(255,255,255,.05);border-radius:99px;}
+.cpd-full .equip-barra>span{border-radius:99px;}
+.cpd-full .equip-det{padding:2px 10px 14px 30px;}
+.cpd-full .equip-det table th,.cpd-full .equip-det table td{padding:7px 10px;}
+.cpd-full .equip-det table td{font-size:12.5px;}
+.cpd-full .es-base{flex:0 0 auto;min-width:118px;font:11px var(--mono);color:var(--amf);white-space:nowrap;}
+/* Custo da equipa: os três números em linha (como os outros resumos) e o gráfico sem moldura */
+#eq-full .g3{display:flex;flex-wrap:wrap;gap:34px;padding:4px 0 16px;border-bottom:1px solid var(--border);margin-bottom:8px;}
+#eq-full .g3 .mtc{background:none;border:none;border-radius:0;padding:0;flex:1 1 220px;overflow:visible;}
+#eq-full .g3 .mtc::after{display:none;}
+#eq-full .g3 .mtc-ic{display:none;}
+#eq-full .g3 .mtc-ml{color:var(--td);letter-spacing:.1em;}
+#eq-full .g3 .mtc-mv{font-size:24px;font-family:var(--mono);}
+#eq-full .card{background:none;border:none;border-radius:0;padding:0;margin:26px 0 0;}
+/* avisos (rácio, por atribuir, anomalia): barra à esquerda em vez de moldura tracejada */
+.cpd-full .aviso-linha{border:none;border-left:3px solid var(--amf);border-radius:0 8px 8px 0;background:rgba(212,144,42,.06);}
+.cpd-full .aviso-linha.rd{border-left-color:var(--rdf);background:rgba(217,96,96,.06);}
+/* Outros: a linha do total sem os blocos escuros (o degradé era pintado célula a célula) */
+#ou-full .ce-bloco .ou-tot td,#ou-full .ce-bloco.ou-g-fo .ou-tot td{background:none;border-top:1px solid var(--bl);padding-top:9px;}
+/* B95 — técnicos sem trabalho no período: no fim da lista, apagados */
+#eq-full .equip-lin.eq-sem{opacity:.55;}
+#eq-full .eq-sem-nota{font-size:11.5px;color:var(--td);margin:16px 0 4px;}
 </style>
 </head>
 <body>
@@ -3096,7 +3186,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div class="dl-acs"><button id="supa-ver-btn" class="dl-b" onclick="supaVerificarLigacao()" title="Pergunta à nuvem se está lá">Verificar</button></div></div></div>
 
         <div class="dl-ln" id="dl-copia"><div class="dl-row"><div class="dl-ic" style="--c:var(--cl)"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <div class="dl-tt"><b>Cópia de segurança</b><small>um ficheiro com tudo · trazer ou importar substitui os dados (fica cópia no «Recuar»)</small></div><span></span>
+          <div class="dl-tt"><b>Cópia de segurança</b><small>um ficheiro com tudo<span id="dl-copia-ult"></span> · trazer ou importar substitui os dados (fica cópia no «Recuar»)</small></div><span class="dl-est" id="dl-copia-est"></span>
           <div class="dl-acs"><button id="backup-nuvem-btn" onclick="backupDaNuvem()" class="dl-b" title="Traz o estado completo que está na nuvem">Da nuvem</button>
             <button onclick="document.getElementById('backup-file').click()" class="dl-b">Importar</button>
             <input id="backup-file" type="file" accept="application/json,.json" style="display:none;" onchange="backupImportarFicheiro(this)">
@@ -9038,6 +9128,9 @@ function backupExportar(){
     document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(url);},1500);
     showToast('Cópia de segurança exportada.','ok');
+    /* B93: fica registado quando se exportou — o lembrete da barra das abas conta a partir daqui. */
+    try{guardarLocal('sud_ultimo_export',new Date().toISOString());}catch(e){}
+    try{gvRender();}catch(e){}
   }catch(e){showToast('Falha ao exportar: '+e.message,'err');}
 }
 function nidSync(){
@@ -9317,6 +9410,7 @@ function autosaveGuardar(){
         supaSyncEstado();
       } }
     }
+    try{copiasTempoGuardar(_txt);}catch(e){}   // B93: 1 por dia e 1 por semana, noutra gaveta
     autosaveUI();
   }catch(e){}
 }
@@ -9384,6 +9478,7 @@ function autosaveRecuarToggle(){
   f.style.display=abrir?'block':'none';
   var _b=document.getElementById('df-recuar-btn');if(_b){_b.classList.toggle('on',abrir);_b.textContent=abrir?'Recuar ▴':'Recuar ▾';}
   if(abrir)autosaveRecuarRender();
+  else{_ctCache=[];_rcPontos=null;}   // B93: as cópias de dia/semana não ficam em memória
 }
 /* TODAS as copias de seguranca que a aplicacao ja tirava, num sitio so.
    Alem dos instantaneos de hora a hora, a app guardava a base inteira antes de
@@ -9411,33 +9506,62 @@ function recuarPontos(){
   varios('sud_pre_fusao_inv','Antes da fusão do inventário');
   varios('sud_pre_limpeza_demo','Antes da limpeza da demonstração do Equipamento');
   um('sud_backup_pre_recuar','Antes do último «Repor»');
+  /* B93: as cópias de dia e de semana (IndexedDB) — lidas quando se abre o «Recuar» (_ctCache). */
+  (typeof _ctCache!=='undefined'&&Array.isArray(_ctCache)?_ctCache:[]).forEach(function(c){
+    if(!c||!c.d)return;
+    pontos.push({fonte:'copias:'+c.k,grupo:c.tipo,ts:c.ts,d:c.d,
+      titulo:c.tipo==='dia'?'Início do dia':('Semana '+parseInt(String(c.k).split('-').pop(),10))});
+  });
+  pontos.forEach(function(p){if(!p.grupo)p.grupo=(p.fonte==='sud_autosave_snaps')?'hora':'op';});
   // do mais recente para o mais antigo; os que nao tem data ficam no fim
   pontos.sort(function(a,b){return (Date.parse(b.ts)||0)-(Date.parse(a.ts)||0);});
   return pontos;
 }
 function autosaveRecuarRender(){
   var f=document.getElementById('snap-form');if(!f)return;
-  var pts=recuarPontos();
+  _rcDesenhar(f);
+  /* B93: as cópias de dia e de semana vivem no IndexedDB (assíncrono) — redesenha quando chegam. */
+  ctListar(function(l){
+    _ctCache=l||[];
+    var f2=document.getElementById('snap-form');
+    if(f2&&f2.style.display!=='none')_rcDesenhar(f2);
+  });
+}
+/* B93: o que está desenhado é o que o «Repor» usa — se a lista mudar entre o desenho e o clique
+   (as cópias do IndexedDB chegam depois), o número da linha continua a apontar para a cópia certa. */
+var _rcPontos=null;
+function _rcDesenhar(f){
+  var pts=recuarPontos(); _rcPontos=pts;
   if(!pts.length){
     f.innerHTML='<div class="df-nota" style="margin:4px 0;">Ainda não há cópias a que voltar.'
-      +' Guarda-se uma por hora enquanto a gravação automática estiver ligada, e uma antes de cada operação'
-      +' que substitui os dados.</div>';
+      +' Guarda-se uma por hora enquanto a gravação automática estiver ligada, uma no início de cada dia e de cada semana,'
+      +' e uma antes de cada operação que substitui os dados.</div>';
     return;
   }
-  /* B84: uma tabela, dentro do cartão da Gravação automática. */
-  f.innerHTML='<table><thead><tr><th>Cópia</th><th>Quando</th><th>O que tem</th><th></th></tr></thead><tbody>'
-    +pts.map(function(pt,i){
-      return '<tr><td class="n">'+pt.titulo+'</td>'
+  var GR=[['hora','Hora a hora','as '+SNAP_QUANTOS+' últimas mudanças, uma por hora no máximo'],
+          ['dia','Dia a dia','a primeira gravação de cada dia em que trabalhaste · '+CT_DIAS+' dias'],
+          ['semana','Semana a semana','a primeira de cada semana oficial · '+CT_SEMANAS+' semanas'],
+          ['op','Antes de operações','importar, trazer da nuvem, «Repor»…']];
+  var corpo='';
+  GR.forEach(function(g){
+    var idx=[]; pts.forEach(function(p,i){if((p.grupo||'op')===g[0])idx.push(i);});
+    if(!idx.length)return;
+    corpo+='<tr class="rc-g"><td colspan="4">'+g[1]+'<small>'+g[2]+'</small></td></tr>';
+    idx.forEach(function(i){var pt=pts[i];
+      corpo+='<tr><td class="n">'+pt.titulo+'</td>'
         +'<td class="m">'+(pt.ts?snapQuando(pt.ts):'—')+'</td>'
         +'<td class="m">'+snapResumo(pt.d)+'</td>'
         +'<td style="text-align:right;"><button onclick="autosaveRecuar('+i+')" class="df-pill">Repor</button></td></tr>';
-    }).join('')
-    +'</tbody></table>'
+    });
+  });
+  f.innerHTML='<table><thead><tr><th>Cópia</th><th>Quando</th><th>O que tem</th><th></th></tr></thead><tbody>'+corpo+'</tbody></table>'
     +'<div class="df-nota">Repor substitui <strong style="color:var(--tp);">tudo</strong> o que está agora pelo que estava nessa altura'
-    +' — e guarda antes uma cópia do estado actual, para poderes voltar atrás. Quando o browser fica sem espaço, saem primeiro as cópias mais antigas.</div>';
+    +' — e guarda antes uma cópia do estado actual, para poderes voltar atrás. As cópias de dia e de semana ficam numa gaveta própria'
+    +' deste navegador, que <strong style="color:var(--tp);">não ocupa</strong> o espaço dos dados de trabalho. Valem para este computador;'
+    +' para outro sítio, exporta a cópia de segurança.</div>';
 }
 function autosaveRecuar(i){
-  var pt=recuarPontos()[i];
+  var pt=(_rcPontos||recuarPontos())[i];   // B93: a lista que está desenhada
   if(!pt||!pt.d){if(typeof showToast==='function')showToast('Essa cópia já não existe.','err');return;}
   var d; try{d=JSON.parse(pt.d);}catch(e){d=null;}
   if(!d||d._app!=='AVS Manager'){if(typeof showToast==='function')showToast('Cópia ilegível — não foi reposta.','err');return;}
@@ -9472,11 +9596,128 @@ function autosaveToggle(on){
   autosaveUI();
 }
 /* B85: o estado da gravação na barra das abas. Lê o mesmo que o título das Definições. */
+/* ===== B93 (Mike, 2026-12-04) — LEMBRETE DE EXPORTAR =====
+   As cópias da app vivem neste navegador e na nuvem. O ficheiro exportado é a única que fica fora
+   dos dois. Passados EXPORT_AVISO_DIAS sem exportar, a etiqueta da barra das abas avisa e exporta
+   com um clique. Sem registo de exportação, conta desde que este navegador começou a contar. */
+var EXPORT_AVISO_DIAS=7;
+function exportDiasSem(){
+  var t=null; try{t=localStorage.getItem('sud_ultimo_export');}catch(e){}
+  if(!t){
+    try{t=localStorage.getItem('sud_export_desde');
+      if(!t){t=new Date().toISOString();guardarLocal('sud_export_desde',t);}}catch(e){return 0;}
+  }
+  var d=new Date(t); if(isNaN(d))return 0;
+  var a=new Date();
+  var d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()), a0=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+  return Math.max(0,Math.round((a0-d0)/86400000));
+}
+function exportEmAtraso(){
+  if(typeof ehDiretor==='function'&&ehDiretor())return false;   // o director só lê
+  if(typeof _modoDiretor!=='undefined'&&_modoDiretor)return false;
+  return exportDiasSem()>EXPORT_AVISO_DIAS;
+}
+function exportAvisoHTML(){
+  var n=exportDiasSem(), t=null; try{t=localStorage.getItem('sud_ultimo_export');}catch(e){}
+  /* Um só botão, curto: a etiqueta vive entre as setas e o relógio e não pode passar para outra linha. */
+  var txt='exportar<span class="gv-lg"> cópia'+(t?(' · há '+n+' dias'):'')+'</span>';   // em ecrãs estreitos fica só «exportar»
+  return '<button class="gv-bt" title="'+(t?'A última cópia de segurança foi exportada há '+n+' dias':'Ainda não exportaste a cópia de segurança neste navegador')
+    +' — carrega para a descarregar" onclick="event.stopPropagation();backupExportar()">'+txt+'</button>';
+}
+/* A linha «Cópia de segurança» das Definições: quando foi a última exportação e, em atraso, «exportar». */
+function copiaExportUI(){
+  var u=document.getElementById('dl-copia-ult'), es=document.getElementById('dl-copia-est');
+  if(!u&&!es)return;
+  var t=null; try{t=localStorage.getItem('sud_ultimo_export');}catch(e){}
+  if(u){
+    var txt='ainda não exportada neste navegador';
+    if(t){var d=new Date(t);
+      if(!isNaN(d)){var p=function(x){return String(x).padStart(2,'0');}, n=exportDiasSem();
+        txt='última exportação: '+p(d.getDate())+'/'+p(d.getMonth()+1)+' · '+(n===0?'hoje':n===1?'ontem':('há '+n+' dias'));}}
+    u.textContent=txt;
+  }
+  if(es){var atr=exportEmAtraso(); es.textContent=atr?'exportar':''; es.className='dl-est'+(atr?' am':'');}
+}
+/* ===== B93 (Mike, 2026-12-04) — CÓPIAS ESPAÇADAS NO TEMPO =====
+   As 3 cópias de hora a hora cobrem ~3 horas de trabalho: um erro notado dias depois já estava na
+   nuvem e nas cópias. O Supabase gratuito não guarda cópias diárias. Por isso a gravação automática
+   guarda também a 1.ª gravação de cada dia (CT_DIAS) e de cada semana ISO (CT_SEMANAS) no IndexedDB:
+   uma gaveta própria e maior (cada cópia ~650 KB; 11 não cabiam no localStorage, ~5 MB, e tirariam
+   lugar aos dados). Nada muda no que já existia. Só se guarda se mudou desde a última cópia do tipo.
+   Falhar aqui nunca impede a gravação: tudo dentro de try e por callback. */
+var CT_DIAS=7, CT_SEMANAS=4, CT_BD='avs_copias', _ctFeito={}, _ctOcupado=false, _ctCache=[];
+function ctChaves(ag){
+  var dia=localDate(ag), sm=semanaISO(dia);
+  return {dia:'d:'+dia, sem:'w:'+sm.ano+'-'+String(sm.semana).padStart(2,'0')};
+}
+function ctAbrir(cb){
+  try{
+    if(typeof indexedDB==='undefined'||!indexedDB){cb(null);return;}
+    var r=indexedDB.open(CT_BD,1), feito=false, um=function(x){if(!feito){feito=true;cb(x);}};
+    r.onupgradeneeded=function(){try{if(!r.result.objectStoreNames.contains('copias'))r.result.createObjectStore('copias',{keyPath:'k'});}catch(e){}};
+    r.onsuccess=function(){um(r.result);};
+    r.onerror=function(){um(null);}; r.onblocked=function(){um(null);};
+  }catch(e){cb(null);}
+}
+function _ctDesc(a,b){return a.k<b.k?1:(a.k>b.k?-1:0);}
+/* Que cópias faltam guardar agora (puro — testável sem IndexedDB). */
+function ctDecidir(lista,texto,ag){
+  var k=ctChaves(ag), tem={}, novas=[], mi=snapMiolo(texto);
+  (lista||[]).forEach(function(c){if(c&&c.k)tem[c.k]=true;});
+  [['dia',k.dia],['semana',k.sem]].forEach(function(par){
+    if(tem[par[1]])return;
+    var ult=(lista||[]).filter(function(c){return c&&c.tipo===par[0];}).sort(_ctDesc)[0];
+    if(ult&&snapMiolo(ult.d)===mi)return;      // nada mudou desde a última deste tipo
+    novas.push({k:par[1],tipo:par[0],ts:ag.toISOString(),d:texto});
+  });
+  return novas;
+}
+/* Que chaves saem para ficarem só as CT_DIAS / CT_SEMANAS mais recentes (puro). */
+function ctPodar(lista){
+  var fora=[];
+  [['dia',CT_DIAS],['semana',CT_SEMANAS]].forEach(function(par){
+    (lista||[]).filter(function(c){return c&&c.tipo===par[0];}).sort(_ctDesc).slice(par[1])
+      .forEach(function(c){fora.push(c.k);});
+  });
+  return fora;
+}
+function copiasTempoGuardar(texto){
+  if(!texto||_ctOcupado)return;
+  if(typeof ehDiretor==='function'&&ehDiretor())return;
+  var ag=new Date(), k=ctChaves(ag);
+  if(_ctFeito[k.dia]&&_ctFeito[k.sem])return;   // já se viu hoje / esta semana: não se abre o IndexedDB de 5 em 5 s
+  _ctOcupado=true;
+  ctAbrir(function(db){
+    var fim=function(){_ctOcupado=false;_ctFeito[k.dia]=true;_ctFeito[k.sem]=true;try{if(db)db.close();}catch(e){}};
+    if(!db){fim();return;}
+    try{
+      var tx=db.transaction('copias','readwrite'), st=tx.objectStore('copias'), rq=st.getAll();
+      rq.onsuccess=function(){
+        var lista=rq.result||[], novas=ctDecidir(lista,texto,ag);
+        novas.forEach(function(c){st.put(c);});
+        ctPodar(lista.concat(novas)).forEach(function(key){st.delete(key);});
+      };
+      tx.oncomplete=fim; tx.onerror=fim; tx.onabort=fim;
+    }catch(e){fim();}
+  });
+}
+function ctListar(cb){
+  ctAbrir(function(db){
+    if(!db){cb([]);return;}
+    try{var rq=db.transaction('copias','readonly').objectStore('copias').getAll();
+      rq.onsuccess=function(){var l=rq.result||[];try{db.close();}catch(e){}cb(l);};
+      rq.onerror=function(){try{db.close();}catch(e){}cb([]);};
+    }catch(e){try{db.close();}catch(e2){}cb([]);}
+  });
+}
 function gvRender(){
+  try{copiaExportUI();}catch(e){}   // B93
   var g=document.getElementById('gv-estado'); if(!g)return;
   if((typeof _modoDiretor!=='undefined'&&_modoDiretor)||(typeof ehDiretor==='function'&&ehDiretor()&&typeof SUPA_TOKEN!=='undefined'&&SUPA_TOKEN)){g.style.display='none';return;}
   var on=(typeof autosaveLigado==='function')&&autosaveLigado();
-  if(!on){g.className='gv off';g.innerHTML='<span class="gv-pt"></span><span>gravação automática <b>desligada</b></span>';g.style.display='';return;}
+  /* B93: o lembrete de exportar acrescenta-se ao que já lá estava (nunca o impede de aparecer). */
+  var _atr=false, _exp=''; try{_atr=exportEmAtraso(); _exp=_atr?exportAvisoHTML():'';}catch(e){}
+  if(!on){g.className='gv off';g.innerHTML='<span class="gv-pt"></span><span>gravação automática <b>desligada</b></span>';if(_atr){g.className+=' am';g.innerHTML+=_exp;}g.style.display='';return;}
   var t=null; try{t=localStorage.getItem('sud_autosave_ts');}catch(e){}
   var d=t?new Date(t):null, quando='ainda não gravou';
   if(d&&!isNaN(d)){var min=Math.round((Date.now()-d.getTime())/60000);
@@ -9488,6 +9729,7 @@ function gvRender(){
   g.className='gv'+((semSessao||falhou||perdida)?' mal':'');
   g.innerHTML='<span class="gv-pt"></span><span>gravado <b>'+quando+'</b></span><span class="gv-sep">·</span>'
     +'<span>nuvem <span class="gv-ok">'+nuvem+'</span></span>';
+  if(_atr){g.className+=' am';g.innerHTML+=_exp;}   // B93
   g.style.display='';
 }
 function autosaveUI(){
@@ -11610,7 +11852,24 @@ function rInventario(){
    '€'+valor a mao nas linhas ("€262.5", com ponto e sem as casas) enquanto o
    resumo logo por baixo usava esta funcao ("€462,50"). O mesmo numero, dois
    formatos, no mesmo ecra. (2026-09-03) */
-function fmtEur(v){return'€'+(v||0).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2});}
+/* B95 (2026-12-04, Mike: «por uma questão de coerência») — um formato só para os euros em toda a app,
+   o da B94 e do relatório anual: milhares SEMPRE separados (o pt-PT do navegador não separava 4
+   algarismos: «€9920,00» ao lado de «€10 840,08») e o sinal antes do € («−€8 746,20», não «€-8746,20»).
+   O arredondamento é o de sempre (o do navegador, metade para longe do zero): nenhum número muda um
+   cêntimo — só a forma de o escrever. */
+function fmtEur(v){
+  v=+v||0;
+  var a=Math.abs(v).toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false}),
+      p=a.split(','), neg=v<0&&/[1-9]/.test(a);
+  return (neg?'\u2212':'')+'€'+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+','+p[1];
+}
+/* B94 → B95: o mdEur dos painéis dos Mapas é agora o próprio fmtEur (fica o nome, para não haver dois). */
+function mdEur(v){return fmtEur(v);}
+/* B94 — horas com vírgula e sem «,0»: «1,6 h», «315 h» (eram «1.6h», «315.0h»). */
+function mdHoras(h){
+  var r=Math.round((+h||0)*10)/10;
+  return String(r).replace('.',',')+'\u00a0h';
+}
 /* A cor de cada departamento. Ver a nota na folha de estilo: era escrita a mao
    em catorze sitios, com tres tons que o validador reprova. Um sitio so. */
 var DEP_COR={Luz:'#c78420',Audio:'#2ea294',Video:'#8a6ad9'};
@@ -15311,10 +15570,10 @@ function cpdRender(){
   function soma(campo){return linhas.reduce(function(s,e){return s+(e[campo]||0);},0);}
   var totCachets=soma('cachets'), totHextra=soma('hextra'), totEq=soma('eq'), totGeral=soma('total');
   document.getElementById('r-n').textContent=linhas.length;
-  document.getElementById('r-cachets').textContent=fmtEur(totCachets);
-  document.getElementById('r-hextra').textContent=fmtEur(totHextra);
-  document.getElementById('r-sud').textContent=fmtEur(totEq);
-  document.getElementById('r-total').textContent=fmtEur(totGeral);
+  document.getElementById('r-cachets').textContent=mdEur(totCachets);
+  document.getElementById('r-hextra').textContent=mdEur(totHextra);
+  document.getElementById('r-sud').textContent=mdEur(totEq);
+  document.getElementById('r-total').textContent=mdEur(totGeral);
 
   var corpo=document.getElementById('tb-cpd-body');
   if(!linhas.length){
@@ -15326,17 +15585,17 @@ function cpdRender(){
         +'<td>'+(e.data||'').slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
         +'<td style="font-weight:600;">'+_esc(e.nome)+'</td>'
         +'<td class="ar">'+e.diarias+'</td>'
-        +'<td class="ar cor-c">'+fmtEur(e.cachets)+'</td>'
-        +'<td class="ar cor-h">'+fmtEur(e.hextra)+'</td>'
-        +'<td class="ar cor-s">'+fmtEur(e.eq)+'</td>'
-        +'<td class="ar val-c">'+fmtEur(e.total)+'</td>'
+        +'<td class="ar cor-c">'+mdEur(e.cachets)+'</td>'
+        +'<td class="ar cor-h">'+mdEur(e.hextra)+'</td>'
+        +'<td class="ar cor-s">'+mdEur(e.eq)+'</td>'
+        +'<td class="ar val-c">'+mdEur(e.total)+'</td>'
         +'</tr>';
     }).join('');
   }
-  document.getElementById('tf-cachets').textContent=fmtEur(totCachets);
-  document.getElementById('tf-hextra').textContent=fmtEur(totHextra);
-  document.getElementById('tf-eq').textContent=fmtEur(totEq);
-  document.getElementById('tf-total').textContent=fmtEur(totGeral);
+  document.getElementById('tf-cachets').textContent=mdEur(totCachets);
+  document.getElementById('tf-hextra').textContent=mdEur(totHextra);
+  document.getElementById('tf-eq').textContent=mdEur(totEq);
+  document.getElementById('tf-total').textContent=mdEur(totGeral);
 
   var subExtra='';
   if(CPD_STATE.semana) subExtra=' · Semana '+CPD_STATE.semana;
@@ -15436,9 +15695,9 @@ function cpdAbrirEvento(id){
 
   document.getElementById('ce-nome').textContent=e.nome;
   document.getElementById('ce-sub').textContent=(e.data||'').slice(8,10)+' '+(CPE_MESES[m]||'')+' '+CPD_STATE.ano+' · '+e.diarias+(e.diarias===1?' diária':' diárias');
-  document.getElementById('ce-cachets').textContent=fmtEur(e.cachets);
-  document.getElementById('ce-hextra').textContent=fmtEur(e.hextra);
-  document.getElementById('ce-sud').textContent=fmtEur(e.eq);
+  document.getElementById('ce-cachets').textContent=mdEur(e.cachets);
+  document.getElementById('ce-hextra').textContent=mdEur(e.hextra);
+  document.getElementById('ce-sud').textContent=mdEur(e.eq);
   /* B20 (2026-09-24): quando este evento tem orçamento(s) Adjudicado(s) ligado(s),
      e.eq já é o custo SUD real desses orçamentos, não a média repartida do ano —
      o rótulo tem de dizer qual dos dois é, nunca fingir que é sempre o mesmo. */
@@ -15447,16 +15706,16 @@ function cpdAbrirEvento(id){
     sudLbl.textContent=e.eqReal?'Custo SUD (real)':'Custo SUD (média)';
     sudLbl.title=e.eqReal?'Soma real do(s) orçamento(s) Adjudicado(s) ligado(s) a este evento.':'Estimativa: quota-parte deste evento no Custo SUD do ano, repartida por diária.';
   }
-  document.getElementById('ce-total').textContent=fmtEur(e.total);
+  document.getElementById('ce-total').textContent=mdEur(e.total);
 
   document.getElementById('ce-tecnicos').innerHTML = tecs.length ? tecs.map(function(t){
     var dep=t.func==='Audio'?'Áudio':t.func;
     var cor=(typeof depCor==='function')?depCor(t.func):'var(--td)';
     return '<tr><td style="font-weight:600;">'+_esc(t.nome)+'</td>'
       +'<td><span class="ce-chip" style="color:'+cor+';">'+dep+'</span></td>'
-      +'<td class="ar" style="font-family:var(--mono);color:var(--gnf);">'+fmtEur(t.cachet)+'</td>'
-      +'<td class="ar" style="font-family:var(--mono);color:'+(t.hex?'var(--amf)':'var(--td)')+';">'+(t.hex?fmtEur(t.hex):'—')+'</td>'
-      +'<td class="ar val-c">'+fmtEur(t.custo)+'</td></tr>';
+      +'<td class="ar" style="font-family:var(--mono);color:var(--gnf);">'+mdEur(t.cachet)+'</td>'
+      +'<td class="ar" style="font-family:var(--mono);color:'+(t.hex?'var(--amf)':'var(--td)')+';">'+(t.hex?mdEur(t.hex):'—')+'</td>'
+      +'<td class="ar val-c">'+mdEur(t.custo)+'</td></tr>';
   }).join('') : '<tr><td colspan="5" class="cpd-sem-linhas">Sem técnicos associados a este evento.</td></tr>';
 
   /* B20 (2026-09-24): o Custo SUD mostrado no resumo acima já pode ser o valor
@@ -15479,7 +15738,7 @@ function cpdAbrirEvento(id){
         return '<tr><td><span class="ce-dot" style="background:'+cat.cor+';margin-right:8px;"></span>'+_esc(en.desc)+'</td>'
           +'<td><span class="ce-chip" style="color:'+cat.cor+';">'+cat.chave+'</span></td>'
           +'<td style="color:var(--ts);">'+_esc(nf||'—')+'</td>'
-          +'<td class="ar" style="color:var(--blf);font-family:var(--mono);font-weight:700;">'+fmtEur(en.val)+'</td></tr>';
+          +'<td class="ar" style="color:var(--blf);font-family:var(--mono);font-weight:700;">'+mdEur(en.val)+'</td></tr>';
       }).join('');
       return '<div style="margin-bottom:8px;font-size:11px;color:var(--td);">Orçamento nº <b style="color:var(--cl);">'+_esc(o.num||'')+'</b> — '+_esc(o.evento||o.cliente||'')+'</div>'
         +'<table><thead><tr><th>Descrição</th><th>Categoria</th><th>Fornecedor</th><th class="ar" style="color:var(--blf);">Valor</th></tr></thead>'
@@ -15527,7 +15786,7 @@ function cpdEquipamentoAgregado(){
       var a=mapa[key];
       a.tot+=(en.val||0); a.n+=1;
       var nf=(typeof fornNomePorId==='function')?fornNomePorId(en.fornId):null;
-      a.eventos.push({data:orcDataEvento(o), nome:o.cliente, num:o.num, forn:nf||'—', val:en.val||0});
+      a.eventos.push({data:orcDataEvento(o), nome:o.evento||o.cliente, num:o.num, forn:nf||'—', val:en.val||0});   // B94: como no Valor venda
     });
   });
   return ordem.map(function(k){return mapa[k];});
@@ -15559,7 +15818,7 @@ function cpdRenderEquip(){
   if(CPD_STATE.semana) subExtra=' · Semana '+CPD_STATE.semana;
   else if(CPD_STATE.mes!=='') subExtra=' · '+CPE_MESES[parseInt(CPD_STATE.mes,10)];
   var sub=document.getElementById('equip-sub');
-  if(sub) sub.textContent=lista.length+(lista.length===1?' artigo':' artigos')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+CPD_STATE.ano+subExtra+' · '+fmtEur(totGeral)+' no total';
+  if(sub) sub.textContent=lista.length+(lista.length===1?' artigo':' artigos')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+CPD_STATE.ano+subExtra+' · '+mdEur(totGeral)+' no total';
 
   var box=document.getElementById('equip-lista'); if(!box) return;
   if(!lista.length){ box.innerHTML='<div class="cpd-sem-linhas">Nenhum material sublocado neste período.</div>'; return; }
@@ -15574,7 +15833,7 @@ function cpdRenderEquip(){
         +'<span class="ce-chip equip-cat" style="color:'+a.cor+';">'+a.cat+'</span>'
         +'<span class="equip-barra"><span style="width:'+w+'%;"></span></span>'
         +'<span class="equip-n">'+a.n+(a.n===1?' vez':' vezes')+'</span>'
-        +'<span class="val-c">'+fmtEur(a.tot)+'</span>'
+        +'<span class="val-c">'+mdEur(a.tot)+'</span>'
       +'</div>'
       +'<div class="equip-det" id="equip-det-'+i+'">'
         +'<table><thead><tr><th>Data</th><th>Orçamento</th><th>Fornecedor</th><th class="ar">Valor</th></tr></thead><tbody>'
@@ -15583,7 +15842,7 @@ function cpdRenderEquip(){
           return '<tr><td style="color:var(--ts);font-family:var(--mono);">'+(ev.data||'').slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
             +'<td>'+_esc(ev.nome)+' <span style="color:var(--td);">('+_esc(ev.num||'')+')</span></td>'
             +'<td style="color:var(--ts);">'+_esc(ev.forn)+'</td>'
-            +'<td class="ar" style="font-family:var(--mono);color:var(--blf);">'+fmtEur(ev.val)+'</td></tr>';
+            +'<td class="ar" style="font-family:var(--mono);color:var(--blf);">'+mdEur(ev.val)+'</td></tr>';
         }).join('')
         +'</tbody></table>'
       +'</div>'
@@ -15741,6 +16000,19 @@ function vvPctEfetivo(o){
   var c=orcCalc(o);
   return c.baseForn>0 ? c.mk : 0;
 }
+/* B94 (2026-12-04) — o que a coluna «% aplicado» diz de um orçamento. Até aqui, todo o orçamento sem
+   base de outro fornecedor (vvPctEfetivo=0) se chamava «venda directa» — também os que só têm Custo
+   SUD (104 em 2026, quando a venda directa do ano é €0). Agora:
+     · base de outro fornecedor  → a percentagem (mesmo 0 %, se foi escrita à mão);
+     · só linhas da SUD          → «venda directa» (REGRA R);
+     · nenhuma linha facturável  → «só Custo SUD».
+   Só o nome muda: nenhum número sai daqui. */
+function vvTratamento(o){
+  var c=orcCalc(o);
+  if(c.baseForn>0) return {k:'mk', txt:c.mk+'%', cor:'var(--amf)'};
+  if(c.baseSUD>0) return {k:'vd', txt:'venda directa', cor:'var(--puf)'};
+  return {k:'sc', txt:(c.custoSUD>0?'só Custo SUD':'—'), cor:'var(--blf)'};
+}
 
 /* B28 (2026-09-25): os avisos que o antigo ecrã de Fornecedores (rFornMap,
    retirado nesta versão) mostrava ao nível do ANO inteiro — o rácio Markup÷
@@ -15760,13 +16032,13 @@ function vvRenderAvisos(linhas){
   if(porAtribuir.length){
     var totPA=porAtribuir.reduce(function(s,o){return s+orcCustoPorAtribuir(o);},0);
     html+='<div class="aviso-linha"><b>Por atribuir:</b> '+porAtribuir.length+(porAtribuir.length===1?' orçamento tem':' orçamentos têm')
-      +' custo sem fornecedor nomeado, '+fmtEur(totPA)+' no total — '
+      +' custo sem fornecedor nomeado, '+mdEur(totPA)+' no total — '
       +porAtribuir.map(function(o){return '<a onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')">'+_esc(o.num||'')+'</a>';}).join(', ')+'.</div>';
   }
   if(anomalias.length){
     var totAn=anomalias.reduce(function(s,o){return s+orcCustoAnomalia(o);},0);
     html+='<div class="aviso-linha"><b>Anomalia (REGRA S):</b> '+anomalias.length+(anomalias.length===1?' orçamento tem':' orçamentos têm')
-      +' material marcado ao mesmo tempo como Custo SUD e como equipamento da casa, '+fmtEur(totAn)+' de fora do Custo SUD — '
+      +' material marcado ao mesmo tempo como Custo SUD e como equipamento da casa, '+mdEur(totAn)+' de fora do Custo SUD — '
       +anomalias.map(function(o){return '<a onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')">'+_esc(o.num||'')+'</a>';}).join(', ')+'.</div>';
   }
   if(totCustoSUD>0){
@@ -15814,11 +16086,11 @@ function vvRenderEstatutos(linhas){
     +porEstatuto.map(function(e){
       return '<tr><td style="font-weight:600;">'+_esc(e.nome)+'</td>'
         +'<td class="ar">'+e.n+'</td>'
-        +'<td class="ar cor-c">'+fmtEur(e.venda)+'</td>'
-        +'<td class="ar cor-h">'+fmtEur(e.markup)+'</td>'
-        +'<td class="ar cor-vd">'+(e.vendaDirecta?fmtEur(e.vendaDirecta):'—')+'</td>'
-        +'<td class="ar cor-s">'+fmtEur(e.custoSUD)+'</td>'
-        +'<td class="ar" style="color:'+(e.resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+fmtEur(e.resultado)+'</td></tr>';
+        +'<td class="ar cor-c">'+mdEur(e.venda)+'</td>'
+        +'<td class="ar cor-h">'+mdEur(e.markup)+'</td>'
+        +'<td class="ar cor-vd">'+(e.vendaDirecta?mdEur(e.vendaDirecta):'—')+'</td>'
+        +'<td class="ar cor-s">'+mdEur(e.custoSUD)+'</td>'
+        +'<td class="ar" style="color:'+(e.resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+mdEur(e.resultado)+'</td></tr>';
     }).join('')
     +'</tbody></table></div>';
 }
@@ -15848,12 +16120,12 @@ function vvRender(){
   var totVenda=soma(orcVenda), totMarkup=soma(orcMarkup), totVendaDirecta=soma(orcVendaDirecta), totCustoSUD=soma(orcCustoSUDReal), totResultado=soma(resSUD);
   var pctGeral=totVenda>0?Math.round(totMarkup/totVenda*100):0;
   document.getElementById('vv-r-n').textContent=linhas.length;
-  document.getElementById('vv-r-venda').textContent=fmtEur(totVenda);
-  document.getElementById('vv-r-markup').textContent=fmtEur(totMarkup);
-  document.getElementById('vv-r-vendadirecta').textContent=fmtEur(totVendaDirecta);
-  document.getElementById('vv-r-custosud').textContent=fmtEur(totCustoSUD);
+  document.getElementById('vv-r-venda').textContent=mdEur(totVenda);
+  document.getElementById('vv-r-markup').textContent=mdEur(totMarkup);
+  document.getElementById('vv-r-vendadirecta').textContent=mdEur(totVendaDirecta);
+  document.getElementById('vv-r-custosud').textContent=mdEur(totCustoSUD);
   var rRes=document.getElementById('vv-r-resultado');
-  rRes.textContent=fmtEur(totResultado);
+  rRes.textContent=mdEur(totResultado);
   rRes.style.color = totResultado>=0 ? 'var(--gnf)' : 'var(--rdf)';
 
   var corpo=document.getElementById('tb-vv-body');
@@ -15862,27 +16134,27 @@ function vvRender(){
   } else {
     corpo.innerHTML=linhas.map(function(o){
       var _dv=orcDataEvento(o)||'', m=parseInt(_dv.slice(5,7),10)-1;
-      var venda=orcVenda(o), markup=orcMarkup(o), vendaDirecta=orcVendaDirecta(o), custoSUD=orcCustoSUDReal(o), resultado=resSUD(o), pct=vvPctEfetivo(o);
+      var venda=orcVenda(o), markup=orcMarkup(o), vendaDirecta=orcVendaDirecta(o), custoSUD=orcCustoSUDReal(o), resultado=resSUD(o), tr=vvTratamento(o);
       return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')">'
         +'<td>'+_dv.slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
         +'<td style="font-family:var(--mono);">'+_esc(o.num||'')+'</td>'
         +'<td style="font-weight:600;">'+_esc(o.evento||o.cliente||'—')+'</td>'
-        +'<td class="ar cor-c">'+fmtEur(venda)+'</td>'
-        +'<td class="ar" style="font-family:var(--mono);color:'+(pct?'var(--amf)':'var(--td)')+';">'+(pct?pct+'%':'— (venda directa)')+'</td>'
-        +'<td class="ar cor-h">'+fmtEur(markup)+'</td>'
-        +'<td class="ar cor-vd">'+(vendaDirecta?fmtEur(vendaDirecta):'—')+'</td>'
-        +'<td class="ar cor-s">'+fmtEur(custoSUD)+'</td>'
-        +'<td class="ar" style="color:'+(resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+fmtEur(resultado)+'</td>'
+        +'<td class="ar cor-c">'+mdEur(venda)+'</td>'
+        +'<td class="ar" style="font-family:var(--mono);color:'+tr.cor+';white-space:nowrap;">'+tr.txt+'</td>'
+        +'<td class="ar cor-h">'+mdEur(markup)+'</td>'
+        +'<td class="ar cor-vd">'+(vendaDirecta?mdEur(vendaDirecta):'—')+'</td>'
+        +'<td class="ar cor-s">'+mdEur(custoSUD)+'</td>'
+        +'<td class="ar" style="color:'+(resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+mdEur(resultado)+'</td>'
         +'</tr>';
     }).join('');
   }
-  document.getElementById('vv-tf-venda').textContent=fmtEur(totVenda);
+  document.getElementById('vv-tf-venda').textContent=mdEur(totVenda);
   document.getElementById('vv-tf-pct').textContent=pctGeral+'%';
-  document.getElementById('vv-tf-markup').textContent=fmtEur(totMarkup);
-  document.getElementById('vv-tf-vendadirecta').textContent=fmtEur(totVendaDirecta);
-  document.getElementById('vv-tf-custosud').textContent=fmtEur(totCustoSUD);
+  document.getElementById('vv-tf-markup').textContent=mdEur(totMarkup);
+  document.getElementById('vv-tf-vendadirecta').textContent=mdEur(totVendaDirecta);
+  document.getElementById('vv-tf-custosud').textContent=mdEur(totCustoSUD);
   var tfRes=document.getElementById('vv-tf-resultado');
-  tfRes.textContent=fmtEur(totResultado);
+  tfRes.textContent=mdEur(totResultado);
   tfRes.style.color = totResultado>=0 ? 'var(--gnf)' : 'var(--rdf)';
 
   vvRenderAvisos(linhas);
@@ -15923,13 +16195,13 @@ function vvAbrirOrcamento(id){
   var c=orcCalc(o);
   var venda=orcVenda(o), markup=orcMarkup(o), vendaDirecta=orcVendaDirecta(o), custoSUD=orcCustoSUDReal(o), resultado=resSUD(o);
   var pct=vvPctEfetivo(o);
-  document.getElementById('vd-venda').textContent=fmtEur(venda);
-  document.getElementById('vd-pct').textContent=pct?pct+'%':'— (100% venda directa)';
-  document.getElementById('vd-markup').textContent=fmtEur(markup);
-  document.getElementById('vd-vendadirecta').textContent=vendaDirecta?fmtEur(vendaDirecta):'—';
-  document.getElementById('vd-custosud').textContent=fmtEur(custoSUD);
+  document.getElementById('vd-venda').textContent=mdEur(venda);
+  document.getElementById('vd-pct').textContent=vvTratamento(o).txt;   // B94
+  document.getElementById('vd-markup').textContent=mdEur(markup);
+  document.getElementById('vd-vendadirecta').textContent=vendaDirecta?mdEur(vendaDirecta):'—';
+  document.getElementById('vd-custosud').textContent=mdEur(custoSUD);
   var resEl=document.getElementById('vd-resultado');
-  resEl.textContent=fmtEur(resultado);
+  resEl.textContent=mdEur(resultado);
   resEl.style.color=resultado>=0?'var(--gnf)':'var(--rdf)';
 
   var linhasFact=(o.linhas||[]).filter(function(l){return !l.isCusto;});
@@ -15963,8 +16235,8 @@ function vvAbrirOrcamento(id){
       return '<tr><td><span class="ce-dot" style="background:'+cor+';margin-right:8px;"></span>'+_esc(l.desc||'—')+'</td>'
         +'<td><span class="ce-chip w-auto" style="color:'+cor+';">'+chip+'</span></td>'
         +'<td style="color:var(--ts);">'+_esc(nf||'—')+'</td>'
-        +'<td class="ar cor-c" style="font-family:var(--mono);font-weight:700;">'+fmtEur(val)+'</td>'
-        +'<td class="ar" style="font-family:var(--mono);color:'+(daCasa?'var(--td)':'var(--amf)')+';">'+(daCasa?'—':fmtEur(mkLinha))+'</td></tr>';
+        +'<td class="ar cor-c" style="font-family:var(--mono);font-weight:700;">'+mdEur(val)+'</td>'
+        +'<td class="ar" style="font-family:var(--mono);color:'+(daCasa?'var(--td)':'var(--amf)')+';">'+(daCasa?'—':mdEur(mkLinha))+'</td></tr>';
     }).join('');
     linhasWrap.innerHTML='<table><thead><tr><th>Descrição</th><th>Tratamento</th><th>Fornecedor</th><th class="ar cor-c">Valor</th><th class="ar" style="color:var(--amf);">Markup</th></tr></thead><tbody>'+linhasHtml+'</tbody></table>';
   }
@@ -15980,12 +16252,12 @@ function vvAbrirOrcamento(id){
   var porAtribuirVal=orcCustoPorAtribuir(o);
   if(porAtribuirVal>0){
     var descsPA=(o.linhas||[]).filter(function(l){return l&&l.isCusto&&!l.fornId;}).map(function(l){return l.desc||'—';});
-    avisosOrc+='<div class="aviso-linha"><b>Por atribuir:</b> '+fmtEur(porAtribuirVal)+' já entram no Custo SUD acima, mas sem fornecedor nomeado ('+descsPA.map(_esc).join(', ')+') — por isso não aparecem na tabela abaixo.</div>';
+    avisosOrc+='<div class="aviso-linha"><b>Por atribuir:</b> '+mdEur(porAtribuirVal)+' já entram no Custo SUD acima, mas sem fornecedor nomeado ('+descsPA.map(_esc).join(', ')+') — por isso não aparecem na tabela abaixo.</div>';
   }
   var anomaliaVal=orcCustoAnomalia(o);
   if(anomaliaVal>0){
     var descsAn=(o.linhas||[]).filter(function(l){return l&&l.isCusto&&l.fornId!==null&&l.fornId!==undefined&&String(l.fornId)===String(FORN_SUD);}).map(function(l){return l.desc||'—';});
-    avisosOrc+='<div class="aviso-linha"><b>Anomalia (REGRA S):</b> '+fmtEur(anomaliaVal)+' marcado ao mesmo tempo como Custo SUD e como equipamento da casa ('+descsAn.map(_esc).join(', ')+'). Combinação impossível — fica de fora do Custo SUD acima.</div>';
+    avisosOrc+='<div class="aviso-linha"><b>Anomalia (REGRA S):</b> '+mdEur(anomaliaVal)+' marcado ao mesmo tempo como Custo SUD e como equipamento da casa ('+descsAn.map(_esc).join(', ')+'). Combinação impossível — fica de fora do Custo SUD acima.</div>';
   }
   if(!entries.length){
     matWrap.innerHTML=avisosOrc+'<div class="ce-sem-orc">Este orçamento não tem material de Custo SUD atribuído.</div>';
@@ -15997,7 +16269,7 @@ function vvAbrirOrcamento(id){
         +'<td><span class="ce-chip" style="color:'+cat.cor+';">'+cat.chave+'</span></td>'
         +'<td style="color:var(--ts);">'+_esc(nf||'—')+'</td>'
         +'<td class="ar" style="font-family:var(--mono);">'+(en.qty||'—')+'</td>'
-        +'<td class="ar" style="color:var(--blf);font-family:var(--mono);font-weight:700;">'+fmtEur(en.val)+'</td></tr>';
+        +'<td class="ar" style="color:var(--blf);font-family:var(--mono);font-weight:700;">'+mdEur(en.val)+'</td></tr>';
     }).join('');
     matWrap.innerHTML=avisosOrc+'<table><thead><tr><th>Descrição</th><th>Categoria</th><th>Fornecedor</th><th class="ar">Unidades</th><th class="ar" style="color:var(--blf);">Valor</th></tr></thead><tbody>'+matHtml+'</tbody></table>';
   }
@@ -16074,7 +16346,7 @@ function vvRenderEquip(){
   if(VV_STATE.semana) subExtra=' · Semana '+VV_STATE.semana;
   else if(VV_STATE.mes!=='') subExtra=' · '+CPE_MESES[parseInt(VV_STATE.mes,10)];
   var sub=document.getElementById('ve-sub');
-  if(sub) sub.textContent=lista.length+(lista.length===1?' artigo':' artigos')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+VV_STATE.ano+subExtra+' · '+fmtEur(totGeral)+' no total';
+  if(sub) sub.textContent=lista.length+(lista.length===1?' artigo':' artigos')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+VV_STATE.ano+subExtra+' · '+mdEur(totGeral)+' no total';
 
   var box=document.getElementById('ve-lista'); if(!box) return;
   if(!lista.length){ box.innerHTML='<div class="cpd-sem-linhas">Nenhum material sublocado neste período.</div>'; return; }
@@ -16089,7 +16361,7 @@ function vvRenderEquip(){
         +'<span class="ce-chip equip-cat" style="color:'+a.cor+';">'+a.cat+'</span>'
         +'<span class="equip-barra"><span style="width:'+w+'%;"></span></span>'
         +'<span class="equip-n">'+a.un+(a.un===1?' unidade':' unidades')+' · '+a.n+(a.n===1?' vez':' vezes')+'</span>'
-        +'<span class="val-c">'+fmtEur(a.tot)+'</span>'
+        +'<span class="val-c">'+mdEur(a.tot)+'</span>'
       +'</div>'
       +'<div class="equip-det" id="ve-det-'+i+'">'
         +'<table><thead><tr><th>Data</th><th>Orçamento</th><th>Fornecedor</th><th class="ar">Unidades</th><th class="ar">Valor</th></tr></thead><tbody>'
@@ -16099,7 +16371,7 @@ function vvRenderEquip(){
             +'<td>'+_esc(ev.nome)+' <span style="color:var(--td);">('+_esc(ev.num||'')+')</span></td>'
             +'<td style="color:var(--ts);">'+_esc(ev.forn)+'</td>'
             +'<td class="ar" style="font-family:var(--mono);">'+(ev.un||'—')+'</td>'
-            +'<td class="ar" style="font-family:var(--mono);color:var(--blf);">'+fmtEur(ev.val)+'</td></tr>';
+            +'<td class="ar" style="font-family:var(--mono);color:var(--blf);">'+mdEur(ev.val)+'</td></tr>';
         }).join('')
         +'</tbody></table>'
       +'</div>'
@@ -16126,7 +16398,10 @@ function vvEscalaoAgregado(){
   var mapa={}, ordem=[];
   vvOrcamentosDoPeriodo().forEach(function(o){
     var c=orcCalc(o);
+    /* B94: com base de outro fornecedor, a percentagem; sem ela, -1 = venda directa e -2 = só
+       Custo SUD (eram os dois «0 % (venda directa)»). Ficam no fim, por esta ordem. */
     var key=vvPctEfetivo(o);
+    if(!(c.baseForn>0)) key=(c.baseSUD>0)?-1:-2;
     if(!mapa[key]){ mapa[key]={pct:key, n:0, base:0, markup:0, orcs:[]}; ordem.push(key); }
     var a=mapa[key];
     a.n+=1; a.base+=c.baseForn; a.markup+=c.mkVal;
@@ -16152,7 +16427,7 @@ function vvRenderEscalao(){
   if(VV_STATE.semana) subExtra=' · Semana '+VV_STATE.semana;
   else if(VV_STATE.mes!=='') subExtra=' · '+CPE_MESES[parseInt(VV_STATE.mes,10)];
   var sub=document.getElementById('es-sub');
-  if(sub) sub.textContent=lista.length+(lista.length===1?' escalão':' escalões')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+VV_STATE.ano+subExtra+' · '+fmtEur(totMarkup)+' de markup no total';
+  if(sub) sub.textContent=lista.length+(lista.length===1?' escalão':' escalões')+' · '+nOrc+(nOrc===1?' orçamento adjudicado':' orçamentos adjudicados')+' em '+VV_STATE.ano+subExtra+' · '+mdEur(totMarkup)+' de markup no total';
 
   var box=document.getElementById('es-lista'); if(!box) return;
   if(!lista.length){ box.innerHTML='<div class="cpd-sem-linhas">Nenhum orçamento adjudicado neste período.</div>'; return; }
@@ -16163,11 +16438,11 @@ function vvRenderEscalao(){
     return '<div class="equip-lin'+(aberta?' aberta':'')+'" id="es-lin-'+i+'">'
       +'<div class="equip-cab" onclick="vvEscalaoToggle('+i+')">'
         +'<span class="equip-arr" id="es-arr-'+i+'">'+(aberta?'▾':'▸')+'</span>'
-        +'<span class="equip-nome"><b>'+(a.pct?a.pct+'%':'0% (venda directa)')+'</b></span>'
-        +'<span class="ce-chip equip-cat" style="color:var(--amf);">base '+fmtEur(a.base)+'</span>'
+        +'<span class="equip-nome"><b>'+(a.pct>=0?a.pct+'%':(a.pct===-1?'venda directa':'só Custo SUD'))+'</b></span>'
+        +'<span class="es-base">'+(a.pct>=0?'base '+mdEur(a.base):'sem markup')+'</span>'
         +'<span class="equip-barra"><span style="width:'+w+'%;"></span></span>'
         +'<span class="equip-n">'+a.n+(a.n===1?' orçamento':' orçamentos')+'</span>'
-        +'<span class="val-c">'+fmtEur(a.markup)+'</span>'
+        +'<span class="val-c">'+mdEur(a.markup)+'</span>'
       +'</div>'
       +'<div class="equip-det" id="es-det-'+i+'">'
         +'<table><thead><tr><th>Data</th><th>Orçamento</th><th class="ar">Valor venda</th><th class="ar">Markup</th></tr></thead><tbody>'
@@ -16175,8 +16450,8 @@ function vvRenderEscalao(){
           var _d=orcDataEvento(o)||'', m=parseInt(_d.slice(5,7),10)-1;
           return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')" style="cursor:pointer;"><td style="color:var(--ts);font-family:var(--mono);">'+_d.slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
             +'<td>'+_esc(o.evento||o.cliente||'—')+' <span style="color:var(--td);">('+_esc(o.num||'')+')</span></td>'
-            +'<td class="ar" style="font-family:var(--mono);color:var(--gnf);">'+fmtEur(orcVenda(o))+'</td>'
-            +'<td class="ar" style="font-family:var(--mono);color:var(--amf);">'+fmtEur(orcMarkup(o))+'</td></tr>';
+            +'<td class="ar" style="font-family:var(--mono);color:var(--gnf);">'+mdEur(orcVenda(o))+'</td>'
+            +'<td class="ar" style="font-family:var(--mono);color:var(--amf);">'+mdEur(orcMarkup(o))+'</td></tr>';
         }).join('')
         +'</tbody></table>'
       +'</div>'
@@ -16583,7 +16858,7 @@ function eqCardHTML(n,label){
 function eqCard(n){
   var el=document.getElementById('eq-c'+n+'-val');if(!el)return;
   var st=eqStats(), lbl=eqPeriodoLabel();
-  if(n===1){el.innerHTML='<div class="mtc-linha"><span class="mtc-mv">'+fmtEur(st.mediaEvento)+'</span></div>'
+  if(n===1){el.innerHTML='<div class="mtc-linha"><span class="mtc-mv">'+mdEur(st.mediaEvento)+'</span></div>'
     /* nEvReal, não nEv: a legenda tem de dizer por quantos eventos a média
        foi mesmo dividida (só os já realizados), senão «12 eventos» ao lado
        de uma média sobre 8 engana. (2026-09-26) */
@@ -16596,12 +16871,12 @@ function eqCard(n){
         +'<span style="color:var(--nm);font-weight:700;font-family:var(--mono);font-size:'+(forte?'14px':'13px')+';">'+val+'</span></div>';
     };
     el.innerHTML='<div style="display:flex;flex-direction:column;gap:7px;margin-top:2px;">'
-      +_l('Média h / evento',st.mediaHxH.toFixed(1)+'h')
-      +_l('Média € / evento',fmtEur(st.mediaHxVal))
-      +_l('Total ('+lbl+')',st.otH.toFixed(1)+'h · '+fmtEur(st.otVal),true)
+      +_l('Média h / evento',mdHoras(st.mediaHxH))
+      +_l('Média € / evento',mdEur(st.mediaHxVal))
+      +_l('Total ('+lbl+')',mdHoras(st.otH)+' · '+mdEur(st.otVal),true)
     +'</div>';}
   else{
-    el.innerHTML='<div class="mtc-linha"><span class="mtc-mv">'+fmtEur(st.total)+'</span></div>'
+    el.innerHTML='<div class="mtc-linha"><span class="mtc-mv">'+mdEur(st.total)+'</span></div>'
       +'<div class="mtc-ms">com horas extra • '+lbl+'</div>'
       +eqSparkAno();
   }
@@ -16641,7 +16916,7 @@ function eqGrafico(){
   if(!dados.length||max<=0){ box.innerHTML='<div style="font-size:12px;color:var(--td);text-align:center;padding:16px;">Sem dados no período.</div>'; return; }
   box.innerHTML='<div style="display:flex;flex-direction:column;gap:8px;">'+dados.map(function(d){
     var pct=Math.round(d.val/max*100);
-    return '<div style="display:flex;align-items:center;gap:10px;"><span style="width:80px;font-size:12px;color:var(--ts);text-align:right;flex-shrink:0;">'+d.label+'</span><div style="flex:1;background:var(--navy3);border-radius:5px;overflow:hidden;height:22px;"><div style="width:'+pct+'%;height:100%;background:'+d.color+';border-radius:5px;min-width:2px;"></div></div><span style="width:90px;font-size:12px;font-family:var(--mono);font-weight:700;text-align:right;flex-shrink:0;">'+fmtEur(d.val)+'</span></div>';
+    return '<div style="display:flex;align-items:center;gap:10px;"><span style="width:80px;font-size:12px;color:var(--ts);text-align:right;flex-shrink:0;">'+d.label+'</span><div style="flex:1;background:var(--navy3);border-radius:5px;overflow:hidden;height:22px;"><div style="width:'+pct+'%;height:100%;background:'+d.color+';border-radius:5px;min-width:2px;"></div></div><span style="width:90px;font-size:12px;font-family:var(--mono);font-weight:700;text-align:right;flex-shrink:0;">'+mdEur(d.val)+'</span></div>';
   }).join('')+'</div>';
 }
 /* A lista por técnico, agora com o mesmo desenho expansível do Equipamento
@@ -16649,7 +16924,11 @@ function eqGrafico(){
    sem `.equip-barra`, que ali mede um peso relativo que aqui não existe. */
 function eqListaTec(){
   var box=document.getElementById('eq-lista'); if(!box) return;
-  box.innerHTML=DB_TEC.map(function(t){
+  /* B95 (Mike, 2026-12-04): quem não tem serviços no período não sai da lista (pode ter trabalho nos
+     Outros serviços — o Fabrício, com o estatuto Restaurante), mas vai para o fim, apagado. A ordem
+     dos outros é a de sempre (a da Equipa técnica). */
+  var _semTrab=[], _nota='';
+  var _lin=DB_TEC.map(function(t){
     var registos=[];
     DB_SERVICOS.forEach(function(s){
       if(!eqNoPeriodo(s.data)) return;
@@ -16664,20 +16943,25 @@ function eqListaTec(){
     var dep=t.func==='Audio'?'Áudio':t.func; var cor=depCor(t.func);
     var det='<table><thead><tr><th>Data</th><th>Evento</th><th class="ar">H+</th><th class="ar">Valor</th></tr></thead><tbody>'
       +(registos.length?registos.map(function(e){
-        return '<tr><td style="font-family:var(--mono);font-size:11px;color:var(--td);">'+e.data+'</td><td style="color:var(--ts);">'+_esc(e.evento)+'</td><td class="ar" style="color:var(--amf);font-family:var(--mono);">'+(e.oth>0?e.oth.toFixed(1)+'h':'—')+'</td><td class="ar val-c">'+fmtEur(e.val)+'</td></tr>';
+        return '<tr><td style="font-family:var(--mono);font-size:11px;color:var(--td);">'+ouDataTxt(e.data)+'</td><td style="color:var(--ts);">'+_esc(e.evento)+'</td><td class="ar" style="color:var(--amf);font-family:var(--mono);">'+(e.oth>0?mdHoras(e.oth):'—')+'</td><td class="ar val-c">'+mdEur(e.val)+'</td></tr>';
       }).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--td);padding:8px;">Sem serviços registados.</td></tr>')
       +'</tbody></table>';
-    return '<div class="equip-lin'+(aberta?' aberta':'')+'" id="eq-tec-lin-'+t.id+'">'
+    var _sem=!registos.length;
+    var h='<div class="equip-lin'+(aberta?' aberta':'')+(_sem?' eq-sem':'')+'" id="eq-tec-lin-'+t.id+'">'
       +'<div class="equip-cab" onclick="eqToggleTec('+t.id+')">'
         +'<span class="equip-arr" id="eq-tec-arr-'+t.id+'">'+(aberta?'▾':'▸')+'</span>'
         +'<span class="equip-nome"><b>'+_esc(t.nome)+'</b></span>'
         +'<span class="ce-chip equip-cat" style="color:'+cor+';">'+dep+'</span>'
-        +'<span class="equip-n">'+eqPlural(registos.length,'evento','eventos')+'</span>'
-        +'<span class="val-c">'+fmtEur(total)+'</span>'
+        +'<span class="equip-n">'+(_sem?'sem eventos no período':eqPlural(registos.length,'evento','eventos'))+'</span>'
+        +'<span class="val-c">'+(_sem?'—':mdEur(total))+'</span>'
       +'</div>'
       +'<div class="equip-det" id="eq-tec-det-'+t.id+'">'+det+'</div>'
     +'</div>';
-  }).join('')
+    if(_sem){_semTrab.push(h);return '';}
+    return h;
+  }).join('');
+  if(_semTrab.length) _nota='<div class="eq-sem-nota">Sem eventos no período — os Outros serviços (ex.: estatutos como Restaurante) estão no caixote «Outros».</div>';
+  box.innerHTML=_lin+_nota+_semTrab.join('')
   + eqListaSemDono() + eqListaAvisoCancelados();
 }
 function eqToggleTec(id){
@@ -16712,7 +16996,7 @@ function eqListaSemDono(){
   }catch(e){}
   if(!val) return '';
   var quem=Object.keys(nomes);
-  return '<div class="aviso-linha"><b>Sem ficha de técnico:</b> '+fmtEur(val)
+  return '<div class="aviso-linha"><b>Sem ficha de técnico:</b> '+mdEur(val)
     +(quem.length?(' — no Mapa de técnicos: '+quem.map(psEsc).join(', ')+'.'):'.')
     +' Este valor entra no total acima e não aparece em nenhum técnico da lista.</div>';
 }
@@ -16731,7 +17015,7 @@ function eqListaAvisoCancelados(){
     });
   }catch(e){}
   if(!val) return '';
-  return '<div class="aviso-linha rd"><b>Técnicos num evento cancelado:</b> '+fmtEur(val)+' — '+quais.map(psEsc).join(', ')
+  return '<div class="aviso-linha rd"><b>Técnicos num evento cancelado:</b> '+mdEur(val)+' — '+quais.map(psEsc).join(', ')
     +'. Os técnicos preenchem-se depois do evento acontecer, por isso isto não devia existir; o custo continua a contar no total, o número de eventos não o conta.</div>';
 }
 function eqRender(){
@@ -17053,7 +17337,7 @@ function ouVoltarLista(){
   ouRender();
   window.scrollTo(0,0);
 }
-function ouNum(v){ return '<span'+(v<0?' class="neg"':'')+'>'+fmtEur(v)+'</span>'; }
+function ouNum(v){ return '<span'+(v<0?' class="neg"':'')+'>'+mdEur(v)+'</span>'; }
 /* B66 (2026-10-09, pedido do Mike): dentro do detalhe de UM grupo, o nome de
    cada serviço («Grupo · Título») repetia o grupo em todas as filas — já se
    lê no título da página e no breadcrumb. Aqui mostra-se só a parte que
@@ -17077,7 +17361,7 @@ function ouDataTxt(d){
 }
 function ouSetNum(id,v,comSinal){
   var el=document.getElementById(id); if(!el) return;
-  el.textContent=fmtEur(v);
+  el.textContent=mdEur(v);
   if(comSinal) el.classList.toggle('neg',v<0);
 }
 /* Os avisos (o que está por guardar, ou se ainda não há nada) — sempre sobre
@@ -17114,7 +17398,7 @@ function ouRenderLista(blocos,tot){
     body.innerHTML=blocos.map(function(e,i){
       return '<tr onclick="ouAbrirEstatuto('+i+')" title="Ver a lista deste estatuto">'
         +'<td>'+_esc(e.nome)+'</td><td>'+e.eq.n+'</td><td>'+e.forn.n+'</td>'
-        +'<td class="cor-s">'+fmtEur(e.tot.custo)+'</td><td class="cor-c">'+fmtEur(e.tot.venda)+'</td>'
+        +'<td class="cor-s">'+mdEur(e.tot.custo)+'</td><td class="cor-c">'+mdEur(e.tot.venda)+'</td>'
         +'<td class="cor-h">'+ouNum(e.tot.markup)+'</td></tr>';
     }).join('');
   }
@@ -17154,8 +17438,8 @@ function ouRenderDetalhe(e){
         /* B60: «se é custo sud não é venda e se é venda não é custo sud» — com
            o interruptor ligado (semCusto), o cachet dos técnicos já não conta
            aqui como Custo SUD (passou inteiro para a Venda, ao lado). */
-        +'<td class="cor-s">'+(r.semCusto?'<span class="ou-sem" title="Marcado como venda — já não conta como Custo SUD">—</span>':fmtEur(r.custo))+'</td>'
-        +'<td class="cor-c">'+(r.semVenda?'<span class="ou-sem">—</span>':fmtEur(r.venda))+'</td>'
+        +'<td class="cor-s">'+(r.semCusto?'<span class="ou-sem" title="Marcado como venda — já não conta como Custo SUD">—</span>':mdEur(r.custo))+'</td>'
+        +'<td class="cor-c">'+(r.semVenda?'<span class="ou-sem">—</span>':mdEur(r.venda))+'</td>'
         +'<td class="cor-h">'+ouMk(r)+'</td></tr>';
       /* B49: uma linha por técnico (data · técnico · serviço · recibo · cachet);
          a soma dos cachets é o Custo SUD do serviço — nada se soma duas vezes. */
@@ -17163,11 +17447,11 @@ function ouRenderDetalhe(e){
         h+='<tr class="ou-l"><td>'+(t.data?ouDataTxt(t.data):'—')+' · <b>'+(t.tec?_esc(t.tec):'(sem técnico)')+'</b>'
           +(t.servico?' · '+_esc(t.servico):'')
           +(t.recibo?' <span class="ou-rec">rec. '+_esc(t.recibo)+'</span>':'')
-          +'</td><td></td><td></td><td class="cor-s">'+fmtEur(t.valor)+'</td><td></td><td></td></tr>';
+          +'</td><td></td><td></td><td class="cor-s">'+mdEur(t.valor)+'</td><td></td><td></td></tr>';
       });
     });
-    h+='<tr class="ou-tot"><td>Total da equipa técnica</td><td></td><td></td><td class="cor-s">'+fmtEur(e.eq.custo)+'</td>'
-      +'<td class="cor-c">'+fmtEur(e.eq.venda)+'</td><td class="cor-h">'+ouNum(e.eq.markup)+'</td></tr></tbody></table></div>';
+    h+='<tr class="ou-tot"><td>Total da equipa técnica</td><td></td><td></td><td class="cor-s">'+mdEur(e.eq.custo)+'</td>'
+      +'<td class="cor-c">'+mdEur(e.eq.venda)+'</td><td class="cor-h">'+ouNum(e.eq.markup)+'</td></tr></tbody></table></div>';
   }
 
   if(e.itens.forn.length){
@@ -17176,10 +17460,10 @@ function ouRenderDetalhe(e){
       +'<th class="cor-s">Custo SUD</th><th class="cor-c">Valor venda</th><th class="cor-h">Markup (est.)</th></tr></thead><tbody>';
     e.itens.forn.slice().sort(ord).forEach(function(r){
       h+='<tr class="ou-i"><td>'+_esc(r.nome)+'</td><td>'+ouDataTxt(r.data)+'</td><td>'+_esc(r.num)+'</td>'
-        +'<td class="cor-s">'+fmtEur(r.custo)+'</td><td class="cor-c">'+fmtEur(r.venda)+'</td><td class="cor-h">'+ouNum(r.markup)+'</td></tr>';
+        +'<td class="cor-s">'+mdEur(r.custo)+'</td><td class="cor-c">'+mdEur(r.venda)+'</td><td class="cor-h">'+ouNum(r.markup)+'</td></tr>';
     });
-    h+='<tr class="ou-tot"><td>Total dos fornecedores</td><td></td><td></td><td class="cor-s">'+fmtEur(e.forn.custo)+'</td>'
-      +'<td class="cor-c">'+fmtEur(e.forn.venda)+'</td><td class="cor-h">'+ouNum(e.forn.markup)+'</td></tr></tbody></table></div>';
+    h+='<tr class="ou-tot"><td>Total dos fornecedores</td><td></td><td></td><td class="cor-s">'+mdEur(e.forn.custo)+'</td>'
+      +'<td class="cor-c">'+mdEur(e.forn.venda)+'</td><td class="cor-h">'+ouNum(e.forn.markup)+'</td></tr></tbody></table></div>';
   }
   document.getElementById('ou-d-corpo').innerHTML=h;
 }
