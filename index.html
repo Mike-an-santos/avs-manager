@@ -18114,56 +18114,73 @@ function exportRelatorioPDF(ano){
      em que o ficheiro foi gerado — isso é metadado, não é conteúdo.
      O bloco assenta no centro ÓPTICO, um pouco acima do meio geométrico: uma
      composição centrada a régua parece sempre baixa de mais. */
-  var capa='<div class="page capa">';
-  capa+='<div class="capa-bloco">';
-  if(logoGrad)capa+='<img src="'+logoGrad+'" style="height:78px;margin-bottom:46px;">';
-  capa+='<div style="font-size:11px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:16px;">Relatório Anual</div>';
-  capa+='<div style="font-size:78px;font-weight:700;color:'+P.copper+';font-family:\'IBM Plex Mono\',monospace;line-height:1;letter-spacing:.02em;">'+ano+'</div>';
-  capa+='<div style="width:64px;height:2px;background:'+P.copper+';margin:26px auto 24px;"></div>';
-  capa+='<div style="font-size:13px;color:'+P.ts+';letter-spacing:.01em;">'+EMP('nome','SUD Lisboa')+' · Audiovisuais</div>';
-  capa+='<div style="font-size:10px;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;">Janeiro — Dezembro '+ano+'</div>';
-  capa+='</div></div>';
+  /* B92 (Mike, 2026-12-04): capa «Editorial» — papel claro, fio de cobre, logótipo, o título com o
+     ano, e um índice discreto no pé (só das folhas que vão no documento). Sem números. */
+  var _onC=function(k){return !(typeof REL_CFG!=='undefined'&&REL_CFG.secs&&REL_CFG.secs[k]===false);};   // o _on só nasce mais abaixo
+  var _ind=[];
+  _ind.push('Visão financeira');
+  if(_onC('semanas'))_ind.push('Por semana');
+  if(_onC('receita'))_ind.push('Por evento');
+  if(_onC('tecnicos'))_ind.push('Equipa técnica');
+  if(_onC('fornecedores'))_ind.push('Material sublocado');
+  if(_onC('mensal'))_ind.push('Resumo mensal');
+  if(_onC('comparativo'))_ind.push('Comparativo');
+  if(_onC('manutencao'))_ind.push('Manutenção');
+  if(_onC('receita')&&adj.length)_ind.push('Anexo · orçamentos');
+  var _mono='font-family:\'IBM Plex Mono\',monospace;';
+  var capa='<div class="page capa" style="background:#fbf8f4;">';
+  capa+='<div style="position:absolute;left:19mm;top:19mm;bottom:19mm;width:1.2mm;background:'+P.copper+';"></div>';
+  if(logoGrad)capa+='<img src="'+logoGrad+'" style="position:absolute;left:29mm;top:19mm;height:23mm;mix-blend-mode:multiply;">';
+  capa+='<div style="position:absolute;right:19mm;top:20mm;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:'+P.td+';'+_mono+'">Documento interno</div>';
+  capa+='<div style="position:absolute;left:29mm;right:19mm;top:88mm;text-align:left;">'
+    +'<div style="font-size:10px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:'+P.td+';'+_mono+'margin-bottom:9mm;">'+EMP('nome','SUD Lisboa')+' · Audiovisuais</div>'
+    +'<div style="font-size:54px;font-weight:300;line-height:1.02;color:'+P.tp+';letter-spacing:-.01em;">Relatório<br><b style="font-weight:600;">anual '+ano+'</b></div>'
+    +'<div style="width:22mm;height:1.5px;background:'+P.copper+';margin:11mm 0 6mm;"></div>'
+    +'<div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:'+P.ts+';'+_mono+'">Janeiro — Dezembro '+ano+'</div>'
+    +'</div>';
+  capa+='<div style="position:absolute;left:29mm;right:19mm;bottom:19mm;border-top:1px solid '+P.borderS+';padding-top:5mm;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 10mm;text-align:left;">'
+    +_ind.map(function(t,k){return '<div style="font-size:9.5px;color:'+P.ts+';'+_mono+'"><span style="color:'+P.copper+';margin-right:4mm;">'+String(k+1).padStart(2,'0')+'</span>'+t+'</div>';}).join('')
+    +'</div>';
+  capa+='</div>';
 
   // ---- VISÃO FINANCEIRA ----
   var fin=sec('Visão financeira');
-  /* B91 (Mike): «o Custo SUD deve ser o destaque de todos os destaques» — abre o documento, em detalhe.
-     Os números vêm das contas de sempre: C.custoSUD (relContas), o fornContas (por fornecedor e por
-     artigo — a mesma tabela do Material sublocado) e o avsCompute (por diária realizada). */
+  /* B92 (Mike, 2026-12-04): o destaque é o CUSTO MÉDIO POR DIÁRIA DE EVENTO — «o cálculo mais
+     importante de todos» (regra Y). Lê da conta única (avsCompute, a mesma do Dashboard e de «O ano»):
+     (cachets + horas extra + Custo SUD dos eventos realizados) ÷ diárias realizadas, não canceladas.
+     Decompõe-se aqui só para mostrar: as três parcelas somam a média. Nada se recalcula de outra forma. */
   (function(){
-    var _evCusto=(C.porEvento||[]).filter(function(x){return x.custoSUD>0;});
-    var _semV=_evCusto.filter(function(x){return !(x.venda>0);});
-    var _pct=C.venda>0?Math.round(C.custoSUD/C.venda*100):0;
-    var _forn=(FC.lista||[]).map(function(f){return {nome:f.nome,v:f.custo};});
-    if(FC.porAtribuir>0)_forn.push({nome:'Por atribuir',v:FC.porAtribuir});
-    var _top=sublocArr.slice(0,3);
-    var _lin=function(a,b,c,cor){return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;border-bottom:1px solid '+P.border+';">'
-      +'<span style="font-size:10.5px;color:'+P.tp+';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+a+'</span>'
-      +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:10.5px;white-space:nowrap;color:'+(cor||P.tp)+';">'+b+(c?'<span style="color:'+P.td+';margin-left:8px;">'+c+'</span>':'')+'</span></div>';};
-    var _mini=function(r,v,sub){return '<div style="flex:1;min-width:0;border-left:1px solid '+P.border+';padding:2px 0 2px 12px;">'
-      +'<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;">'+r+'</div>'
-      +'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:14px;font-weight:700;color:'+P.tp+';margin-top:3px;white-space:nowrap;">'+v+'</div>'
-      +'<div style="font-size:9px;color:'+P.td+';margin-top:1px;">'+sub+'</div></div>';};
-    fin+='<div style="border:1px solid '+P.borderS+';border-left:5px solid '+P.rd+';border-radius:12px;padding:18px 20px 16px;margin-bottom:14px;background:#fff;page-break-inside:avoid;">'
-      +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;">'
+    var Dd=avs.diarias||0, _ev=avs.eventos||[];
+    var _hex=_ev.reduce(function(t,e){return t+(+e.hextra||0);},0);
+    var _tec=avs.techTotal||0, _cach=Math.max(0,_tec-_hex), _sud=avs.custoSUDTotal||0;
+    var por=function(v){return Dd?v/Dd:0;};
+    var _semMapa=_ev.filter(function(e){return !(e.rh>0);});
+    var partes=[{n:'Técnicos · cachets',v:_cach,c:P.copper},{n:'Horas extra',v:_hex,c:P.am},{n:'Custo SUD · equipamento',v:_sud,c:P.rd}];
+    var tot=_cach+_hex+_sud;
+    var barra='<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:4px 0 12px;background:'+P.border+';">'
+      +partes.map(function(p){return tot>0&&p.v>0?'<i style="display:block;width:'+(p.v/tot*100).toFixed(2)+'%;background:'+p.c+';"></i>':'';}).join('')+'</div>';
+    var linha=function(p){return '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px solid '+P.border+';">'
+      +'<span style="font-size:10.5px;color:'+P.tp+';"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+p.c+';margin-right:8px;"></i>'+p.n+'</span>'
+      +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;white-space:nowrap;">'+fe(por(p.v))
+      +'<span style="font-weight:400;color:'+P.td+';margin-left:10px;font-size:9.5px;">'+(tot>0?Math.round(p.v/tot*100):0)+'% · '+fe(p.v)+'</span></span></div>';};
+    fin+='<div style="border:1px solid '+P.borderS+';border-left:5px solid '+P.copper+';border-radius:12px;padding:18px 20px 16px;margin-bottom:14px;background:#fff;page-break-inside:avoid;">'
+      +'<div style="display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:24px;align-items:start;">'
         +'<div>'
-          +'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:'+P.rd+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:7px;">Custo SUD · equipamento alugado</div>'
-          +'<div style="font-size:34px;font-weight:700;color:'+P.rd+';font-family:\'IBM Plex Mono\',monospace;line-height:1;">'+fe(C.custoSUD)+'</div>'
-          +'<div style="font-size:10px;color:'+P.ts+';margin-top:9px;line-height:1.55;">'
-            +'Equipamento alugado a fornecedores para os trabalhos adjudicados de '+ano+(C.venda>0?' — <b>'+_pct+'%</b> do valor facturado.':'.')
-            +'<br>'+_evCusto.length+(_evCusto.length===1?' evento':' eventos')+' com aluguer'+(_semV.length?(', <b>'+_semV.length+'</b> sem nenhuma venda ('+fe(_semV.reduce(function(t,x){return t+x.custoSUD;},0))+').'):'.')+'</div>'
+          +'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:'+P.copper+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:8px;">Custo médio por diária de evento</div>'
+          +'<div style="font-size:36px;font-weight:700;color:'+P.tp+';font-family:\'IBM Plex Mono\',monospace;line-height:1;">'+(avs.n?fe(avs.media):'—')+'</div>'
+          +'<div style="font-size:10px;color:'+P.ts+';margin-top:10px;line-height:1.6;">Técnicos, horas extra e Custo SUD dos eventos já realizados, a dividir pelas diárias realizadas e não canceladas.</div>'
+          +'<div style="font-size:9.5px;color:'+P.td+';margin-top:8px;font-family:\'IBM Plex Mono\',monospace;line-height:1.6;">'+fe(avs.sum||0)+' ÷ '+Dd+(Dd===1?' diária':' diárias')+' · '+(avs.n||0)+' eventos'
+            +'<br>por evento: '+(avs.n?fe(avs.mediaEvento):'—')+'</div>'
         +'</div>'
         +'<div>'
-          +'<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:3px;">Por fornecedor</div>'
-          +(_forn.length?_forn.map(function(f){return _lin(_esc(f.nome),fe(f.v),C.custoSUD>0?Math.round(f.v/C.custoSUD*100)+'%':'',P.rd);}).join(''):'<div style="font-size:10px;color:'+P.td+';">—</div>')
-          +(_top.length?('<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin:11px 0 3px;">O que mais pesa</div>'
-            +_top.map(function(a){return _lin(_esc(a.desc),fe(a.valor),a.un+' × '+fe(a.preco));}).join('')):'')
+          +'<div style="font-size:7.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;">Por diária</div>'
+          +barra+partes.map(linha).join('')
+          +'<div style="display:flex;justify-content:space-between;gap:14px;padding:7px 0 0;"><span style="font-size:10.5px;font-weight:700;color:'+P.tp+';">= Custo médio por diária</span>'
+          +'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:12px;font-weight:700;">'+(avs.n?fe(avs.media):'—')+'</span></div>'
         +'</div>'
       +'</div>'
-      +'<div style="display:flex;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid '+P.border+';">'
-        +_mini('Por diária realizada',avs.n?fe(avs.mediaEq||0):'—',avs.n?(avs.diarias+' diárias até hoje'):'sem eventos')
-        +_mini('Por evento com aluguer',_evCusto.length?fe(C.custoSUD/_evCusto.length):'—',_evCusto.length+' eventos')
-        +_mini('Orçamentos com custo',String(adj.filter(function(o){return (o.custo||0)>0;}).length),'de '+C.nAdj+' adjudicados')
-      +'</div>'
+      +(_semMapa.length?'<div style="margin-top:12px;padding-top:10px;border-top:1px solid '+P.border+';font-size:10px;color:'+P.am+';line-height:1.55;"><b>'+_semMapa.length
+        +(_semMapa.length===1?' evento realizado ainda sem mapa de técnicos':' eventos realizados ainda sem mapa de técnicos')+'</b> — entram com técnicos a €0, por isso esta média está abaixo do real até os mapas estarem feitos.</div>':'')
     +'</div>';
   })();
   fin+='<div style="border:1px solid '+P.border+';border-left:4px solid '+P.copper+';border-radius:12px;padding:14px 20px;margin-bottom:14px;background:#fff;page-break-inside:avoid;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between;">'
@@ -18206,14 +18223,14 @@ function exportRelatorioPDF(ano){
   fin+=kpi('Adjudicação',taxaAdj+'%',C.nAdj+'/'+C.nOrc+' orçamentos',P.bl);
   fin+=kpi('Markup (est.)',fe(mkTotalRel),'estimado pelos escalões',P.am);
   fin+=kpi('Ticket médio',fe(ticketMedio),'por orçamento adjudicado',P.cl);
-  fin+=kpi('Custo AVS / diária',avs.n?fe(avs.media):'—',avs.n?('equipa + material, por diária'):'sem eventos',P.copper);
+  fin+=kpi('Custo SUD',fe(custoTotal),'equipamento alugado',P.rd);   // B92: o custo por diária passou a destaque
   fin+='</div>';
   /* B90 — o que os números dizem e sozinhos não explicam. Só entra o que existe. */
   (function(){
     var semMapa=((avs&&avs.eventos)||[]).filter(function(e){return !(e.rh>0);});
     var semVenda=(C.porEvento||[]).filter(function(x){return !(x.venda>0)&&x.custoSUD>0;});
     var itens=[];
-    if(semMapa.length)itens.push('<b>'+semMapa.length+(semMapa.length===1?' evento realizado':' eventos realizados')+' sem mapa de técnicos</b> — entram com equipa a €0; o custo por diária fica abaixo do real até os mapas estarem feitos.');
+    if(false&&semMapa.length)itens.push('<b>'+semMapa.length+(semMapa.length===1?' evento realizado':' eventos realizados')+' sem mapa de técnicos</b> — entram com equipa a €0; o custo por diária fica abaixo do real até os mapas estarem feitos.');
     if(semVenda.length)itens.push('<b>'+semVenda.length+(semVenda.length===1?' evento tem':' eventos têm')+' Custo SUD e nenhuma venda</b> — '+fe(semVenda.reduce(function(t,x){return t+x.custoSUD;},0))+' de aluguer sem receita registada.');
     if(C.semEvento&&C.semEvento.n)itens.push('<b>'+fe(C.semEvento.custo)+' de equipa sem evento ligado</b> — conta no custo da equipa, mas em nenhum evento.');
     if(!itens.length)return;
@@ -18530,7 +18547,6 @@ function exportRelatorioPDF(ano){
   var topicos=[fin];
   /* B91: o Custo SUD é o destaque — o seu detalhe (Material sublocado) vem logo a seguir à Visão
      financeira; depois as semanas oficiais; depois cada evento. */
-  if(_on('fornecedores'))topicos.push(subp);
   if(_on('semanas'))topicos.push(semp);
   if(_on('receita'))topicos.push(evtp);   // B90: o «Por evento» tem folha própria
   /* passo 8 (B36): a folha só entra com mais de um estatuto no ano — ver a
@@ -18538,6 +18554,7 @@ function exportRelatorioPDF(ano){
      adjudicados. */
   if(_on('estatuto')&&C.porEstatuto&&C.porEstatuto.length>1)topicos.push(estp);
   if(_on('tecnicos'))topicos.push(eqp);
+  if(_on('fornecedores'))topicos.push(subp);   // B92: volta para depois da Equipa técnica
   /* B90: as folhas curtas juntam-se — Material + Manutenção numa; Comparativo + Resumo mensal noutra.
      A lista por orçamento é anexo, no fim. */
   var _sep='<div style="height:26px;"></div>';
@@ -18550,7 +18567,7 @@ function exportRelatorioPDF(ano){
   ph+='<style>*{margin:0;padding:0;box-sizing:border-box;}'
     +'body{font-family:\'IBM Plex Sans\',Arial,sans-serif;background:#fff;color:'+P.tp+';-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
     +'.page{position:relative;width:210mm;background:#fff;}'
-    +'.capa{height:297mm;padding:0 16mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always;}'
+    +'.capa{height:297mm;overflow:hidden;page-break-after:always;}'   /* B92: capa com posições fixas */
     // centro ÓPTICO: uma composição centrada a régua parece sempre baixa de mais
     +'.capa-bloco{transform:translateY(-6%);}'
     +'.corpo{padding:0 16mm;}'
