@@ -68,6 +68,11 @@ html,body{height:100%;background:var(--navy);color:var(--tp);font-family:var(--f
 .sri-s{font-size:10px;color:var(--td);padding:6px 14px 2px;text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);font-weight:600;}
 .sri-e{padding:14px;text-align:center;font-size:12px;color:var(--td);}
 .uarea{position:relative;}
+/* B99: botão de ecrã inteiro, à esquerda do utilizador */
+.tr-dir{display:flex;align-items:center;gap:10px;}
+.fs-btn{color:var(--ts);}
+.fs-btn:hover{color:var(--tp);}
+.fs-btn.on{color:var(--cl);}
 .uchip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:var(--navy3);border:2px solid var(--border);border-radius:24px;cursor:pointer;transition:.2s;}
 .uchip:hover{border-color:var(--bl);}
 .uav{width:32px;height:32px;border-radius:50%;background:var(--cd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--cl);overflow:hidden;flex-shrink:0;}
@@ -3054,6 +3059,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <input type="text" id="si" placeholder="Pesquisar eventos, orçamentos, equipa, abas…" oninput="doSearch(this.value)" onfocus="tsd(true)" onblur="setTimeout(()=>tsd(false),180)">
       <div class="sdrop" id="sd"></div>
     </div>
+    <div class="tr-dir">
+    <button id="fs-btn" class="navnav navnav-flat fs-btn" title="Ecrã inteiro (F11)" onclick="ecraInteiro()"></button>
     <div class="uarea">
       <div class="uchip uchip-sm" onclick="tud()">
         <div class="uav" id="uav"><span>MS</span></div>
@@ -3074,6 +3081,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Terminar sessão
         </div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -4037,6 +4045,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <div class="os-novo-tot"><span class="k">Total</span><span class="v" id="os-total">€ —</span></div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-sm btn-gh" onclick="osExportarPDF()">Exportar PDF</button>
+        <button class="btn btn-sm btn-gh" onclick="osExportarXLSX()">Exportar Excel</button>
         <button class="btn btn-sm btn-gh" onclick="osNovoFechar()">Fechar</button>
         <button class="btn btn-sm btn-cu" onclick="osNovoGuardar()">Guardar</button>
       </div>
@@ -4048,7 +4057,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
   <div class="modal" style="width:620px;">
     <div class="mott"><span id="os-det-tt">Serviço guardado</span> <button class="btn btn-sm btn-gh" onclick="cm('m-oshist')" style="padding:3px 8px;">✕</button></div>
     <div id="os-det-corpo" style="max-height:60vh;overflow-y:auto;"></div>
-    <div class="mf"><div></div><div style="display:flex;gap:8px;"><button class="btn btn-sm btn-gh" onclick="osExportarPDF(osHistAberto())">Exportar PDF</button><button class="btn btn-sm btn-gh" onclick="cm('m-oshist')">Fechar</button></div></div>
+    <div class="mf"><div></div><div style="display:flex;gap:8px;"><button class="btn btn-sm btn-gh" onclick="osExportarPDF(osHistAberto())">Exportar PDF</button><button class="btn btn-sm btn-gh" onclick="osExportarXLSX(osHistAberto())">Exportar Excel</button><button class="btn btn-sm btn-gh" onclick="cm('m-oshist')">Fechar</button></div></div>
   </div>
 </div>
 
@@ -20339,52 +20348,85 @@ function osExportarPDF(sv){
   if(!linhas.length){showAlert('Outros serviços','Não há nada para exportar — o serviço está em branco.');return;}
   var fmtPT=function(s){if(!s)return '—';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
   var logoGrad=(typeof LOGO_GRAD!=='undefined')?LOGO_GRAD:'';
-  // A caixa cor de cobre leva a data de emissao em cima (linha pequena) e o
-  // Titulo do servico em baixo (linha grande). O Titulo e o Grupo saem do corpo
-  // da tabela: o Titulo porque passa a estar no cabecalho, o Grupo por ser
-  // informacao de arrumacao interna, que nao interessa a quem recebe o PDF.
+  /* B98 (Mike, 2026-12-04): «não é para o técnico, é exactamente igual ao mapa dos técnicos … apenas tem de
+     ter o título do estatuto». A caixa cor de cobre leva o GRUPO (o estatuto que se criou: POOL,
+     RESTAURANTE…); o título do serviço e o período vão por baixo. Tabela à esquerda; à direita, como no
+     mapa, o total por técnico, o total geral a processar e os números de recibo. */
   var emitidoEm=fmtPT(localDate(new Date()));
-  var tituloDoc=(linhas[0]&&(linhas[0].titulo||linhas[0].servico))||'Outros serviços';
-  var total=0;linhas.forEach(function(l){total+=(+l.valor||0);});
+  var grupo=(sv.grupo||'').trim();
+  var tituloSv=(linhas[0]&&(linhas[0].titulo||linhas[0].servico))||'';
+  var tituloDoc=grupo||tituloSv||'Outros serviços';
+  var total=0,porTec={},recTec={};
+  linhas.forEach(function(l){
+    var v=+l.valor||0;total+=v;var t=l.tec||'—';
+    porTec[t]=(porTec[t]||0)+v;
+    if(l.recibo){recTec[t]=recTec[t]||[];if(recTec[t].indexOf(l.recibo)<0)recTec[t].push(l.recibo);}
+  });
+  var tecs=Object.keys(porTec).sort();
+  var d1=linhas[0].data,d2=linhas[linhas.length-1].data;
 
-  var ph='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+docNomeFicheiro(['Outros serviços',tituloDoc])+'</title>';
+  var ph='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+docNomeFicheiro(['Outros serviços',grupo,tituloSv])+'</title>';
   ph+='<style>@page{size:A4 landscape;margin:0;}*{margin:0;padding:0;box-sizing:border-box;font-family:"IBM Plex Sans",Arial,sans-serif;}';
-  ph+='html,body{height:100%;}body{color:#1a1a1a;font-size:13px;}';
-  ph+='.wrap{padding:0 40px 70px;}';
+  ph+='html,body{height:100%;}body{color:#1a1a1a;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}';
+  ph+='.wrap{padding:0 28px 0;}';
   ph+='.hdr{display:flex;align-items:stretch;justify-content:space-between;}';
-  ph+='.hdr-l{display:flex;align-items:center;padding:18px 0 18px 40px;}';
+  ph+='.hdr-l{display:flex;align-items:center;padding:18px 0 18px 28px;}';
   ph+=pdfCaixaCSS();
   ph+=pdfTituloCSS(tituloDoc);
-  ph+='.strong-line{height:2px;background:#b87355;margin:0 0 20px;margin-left:40px;}';
-  ph+='table{width:100%;border-collapse:collapse;}';
-  ph+='thead th{padding:8px 10px;border-bottom:1.5px solid #ccc;text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666;}';
-  ph+='thead th.r{text-align:right;}';
-  ph+='tbody td{padding:9px 10px;border-bottom:1px solid #f0f0f0;font-size:12px;vertical-align:middle;}';
-  ph+='tbody td.r{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight:700;color:#b87355;}';
-  ph+='.grand{margin-top:20px;padding-top:14px;border-top:2px solid #b87355;display:flex;justify-content:flex-end;align-items:baseline;gap:18px;}';
-  ph+='.grand .lbl{font-size:15px;font-weight:700;}.grand .val{font-size:26px;font-weight:700;color:#b87355;font-family:"IBM Plex Mono",monospace;}';
+  ph+='.strong-line{height:2px;background:#b87355;margin:0 0 16px;margin-left:28px;}';
+  ph+='.period{font-size:13px;color:#666;margin-bottom:18px;font-family:"IBM Plex Mono",monospace;}.period b{color:#b87355;}';
+  ph+='.mx{display:block;}.mx:after{content:"";display:block;clear:both;}';
+  ph+='.mx-r{float:right;width:190px;}.mx-r .rc,.mx-r .tg{break-inside:avoid;page-break-inside:avoid;}.mx-t{margin-right:204px;}';
+  ph+='table.mt{width:100%;table-layout:fixed;border-collapse:collapse;}';
+  ph+='table.mt thead th{padding:6px 6px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:center;background:#f3ebe3;border:1px solid #ddd3c8;border-bottom:1.5px solid #cfc4b8;}';
+  ph+='table.mt thead tr.dep th{background:#8a6a55;color:#fff;letter-spacing:.16em;padding:5px;border-color:#8a6a55;}';
+  ph+='table.mt thead tr.dep th.n{background:#f5efe8;color:#b87355;border-color:#ddd3c8;}';
+  ph+='table.mt td{padding:6px 6px;border:1px solid #e3d9ce;font-size:11px;vertical-align:middle;text-align:center;background:#faf6f1;word-wrap:break-word;}';
+  ph+='table.mt td.r{font-family:"IBM Plex Mono",monospace;font-size:10.5px;}table.mt td.dt{font-family:"IBM Plex Mono",monospace;}';
+  ph+='table.mt tbody tr{break-inside:avoid;page-break-inside:avoid;}';
+  ph+='table.mt tfoot{display:table-row-group;}table.mt tfoot td{background:#f5efe8;border-top:1.5px solid #cfc4b8;font-weight:700;}table.mt tfoot td.tl{text-align:left;}';
+  ph+='.rc{border:1px solid #cfc4b8;border-radius:4px;overflow:hidden;margin-bottom:8px;}';
+  ph+='.rc h4{margin:0;padding:4px 9px;font:700 9px "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:#8a6a55;}';
+  ph+='.rc .rh,.rc .rr,.rc .rt{display:flex;justify-content:space-between;gap:6px;padding:3px 9px;font-size:10.5px;}';
+  ph+='.rc .rh{font:700 7.5px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a8178;background:#faf7f3;border-bottom:1px solid #ddd3c8;}';
+  ph+='.rc .rr{border-bottom:1px solid #eee6dc;}.rc .v{font-family:"IBM Plex Mono",monospace;white-space:nowrap;}';
+  ph+='.rc .rt{background:#f5efe8;font-weight:700;color:#b87355;}.rc .doc{font:500 9.5px "IBM Plex Mono",monospace;color:#8a8178;text-align:right;}';
+  ph+='.tg{border:1.5px solid #b87355;border-radius:4px;background:#fbf1ea;padding:5px 9px;margin-bottom:8px;}';
+  ph+='.tg small{display:block;font:700 7.5px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#b87355;margin-bottom:2px;}.tg b{font:700 16px "IBM Plex Mono",monospace;color:#b87355;white-space:nowrap;}';
   ph+='.ftr{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:11px;color:#b87355;font-family:"IBM Plex Mono",monospace;letter-spacing:.1em;padding:16px 0;border-top:1px solid #eee;background:#fff;}';
+  ph+='table.pw{width:100%;border-collapse:collapse;}table.pw>tbody>tr>td,table.pw>tfoot>tr>td{padding:0;border:0;}table.pw>tfoot{display:table-footer-group;}.pw-f{height:58px;}';
   ph+='</style></head><body>';
   ph+='<div class="hdr"><div class="hdr-l">';
   if(logoGrad)ph+='<img src="'+logoGrad+'" style="height:54px;object-fit:contain;">';
   else ph+='<div style="font-size:18px;font-weight:700;color:#b87355;">SUD Lisboa</div>';
-  ph+='</div><div class="hdr-r"><div class="doc-type">'+psEsc(emitidoEm)+'</div>';
+  ph+='</div><div class="hdr-r"><div class="doc-type">Outros serviços · '+psEsc(emitidoEm)+'</div>';
   ph+='<div class="doc-date">'+psEsc(tituloDoc)+'</div></div></div>';
   ph+='<div class="strong-line"></div><div class="wrap" style="padding-top:0;">';
+  ph+='<div class="period">'+(grupo&&tituloSv?psEsc(tituloSv)+' &nbsp;·&nbsp; ':'')+'Período &nbsp;<b>'+fmtPT(d1)+'</b> &nbsp;—&nbsp; <b>'+fmtPT(d2)+'</b></div>';
 
-  ph+='<table><thead><tr><th>Data de serviço</th><th>Técnico</th><th>Recibo</th><th>Serviço</th><th class="r">€</th></tr></thead><tbody>';
-  // Varios tecnicos no mesmo dia sao varias linhas com a mesma data. No PDF a
-  // data escreve-se so na primeira: as seguintes ficam em branco, para se ler de
-  // relance que pertencem ao mesmo dia. As linhas vem ordenadas por data, por
-  // isso basta comparar com a anterior.
+  // resumo (float à direita) primeiro, tabela depois — a mesma montagem do mapa de técnicos
+  var res='<div class="mx-r"><div class="rc"><h4>'+psEsc(grupo||'Técnicos')+'</h4><div class="rh"><span>Funcionário</span><span>Total</span></div>';
+  tecs.forEach(function(t){res+='<div class="rr"><span>'+psEsc(t)+'</span><span class="v">'+fmtEur(porTec[t])+'</span></div>';});
+  res+='<div class="rt"><span>Total geral</span><span class="v">'+fmtEur(total)+'</span></div></div>';
+  res+='<div class="tg"><small>Total geral a processar</small><b>'+fmtEur(total)+'</b></div>';
+  res+='<div class="rc"><h4 style="background:#8a8178;">Nº de recibo</h4>';
+  tecs.forEach(function(t){res+='<div class="rr"><span>'+psEsc(t)+'</span><span class="doc">'+psEsc((recTec[t]||[]).join(', '))+'</span></div>';});
+  res+='</div></div>';
+
+  var tab='<table class="mt"><colgroup><col style="width:13%"><col style="width:20%"><col style="width:22%"><col><col style="width:13%"></colgroup><thead>';
+  tab+='<tr class="dep"><th class="n">'+linhas.length+(linhas.length===1?' linha':' linhas')+'</th><th colspan="4">'+psEsc(grupo||'Outros serviços')+'</th></tr>';
+  tab+='<tr><th>Data de serviço</th><th>Técnico</th><th>Recibo</th><th>Serviço</th><th class="r">€</th></tr></thead><tbody>';
+  // Varios tecnicos no mesmo dia sao varias linhas com a mesma data: a data escreve-se so na primeira.
   var dataAnterior=null;
   linhas.forEach(function(l){
     var mostraData=(l.data!==dataAnterior);
     dataAnterior=l.data;
-    ph+='<tr><td>'+(mostraData?fmtPT(l.data):'')+'</td><td>'+(l.tec?psEsc(l.tec):'—')+'</td><td>'+(l.recibo?psEsc(l.recibo):'—')+'</td><td>'+(l.servico?psEsc(l.servico):'—')+'</td><td class="r">'+fmtEur(+l.valor||0)+'</td></tr>';
+    tab+='<tr><td class="dt">'+(mostraData?fmtPT(l.data):'')+'</td><td>'+(l.tec?psEsc(l.tec):'—')+'</td><td>'+(l.recibo?psEsc(l.recibo):'—')+'</td><td>'+(l.servico?psEsc(l.servico):'—')+'</td><td class="r">'+fmtEur(+l.valor||0)+'</td></tr>';
   });
-  ph+='</tbody></table>';
-  ph+='<div class="grand"><span class="lbl">Total</span><span class="val">'+fmtEur(total)+'</span></div>';
+  tab+='</tbody><tfoot><tr><td class="tl" colspan="4">Total</td><td class="r">'+fmtEur(total)+'</td></tr></tfoot></table>';
+
+  ph+='<table class="pw"><tbody><tr><td><div class="mx">'+res+'<div class="mx-t">'+tab+'</div></div></td></tr></tbody>'
+     +'<tfoot><tr><td><div class="pw-f"></div></td></tr></tfoot></table>';
   ph+='</div><div class="ftr">'+empRodape()+'</div>';
   ph+=pdfAjusteTituloJS();
   ph+='</body></html>';
@@ -20394,6 +20436,151 @@ function osExportarPDF(sv){
   w.document.write(ph);w.document.close();
   setTimeout(function(){w.print();},600);
 }
+/* B98 (Mike, 2026-12-04): «usa a mesma lógica do mapa de serviços para o Excel». O GRUPO do serviço (o estatuto
+   criado), com uma aba por quinzena do ano até à quinzena do serviço — só as quinzenas que têm linhas desse
+   grupo — e a do serviço por último. Junta os serviços guardados desse grupo e o que está no painel, se ainda
+   não foi guardado. Cada aba: tabela à esquerda (Data · Título · Técnico · Serviço · Recibo · €), linha de
+   totais, e à direita o total por técnico (SUMIF), o total geral a processar e os números de recibo. */
+async function osExportarXLSX(sv){
+  if(!sv)sv=OUTROS_SERVICOS[0];
+  if(osServicoVazio(sv)){showAlert('Outros serviços','Não há nada para exportar — o serviço está em branco.');return;}
+  if(typeof ExcelJS==='undefined'){showAlert('Excel indisponível','A biblioteca de Excel não carregou.');return;}
+  var proprias=osLinhasPlanas(sv).filter(function(l){return l.data;}).sort(function(a,b){return a.data.localeCompare(b.data);});
+  if(!proprias.length){showAlert('Outros serviços','O serviço não tem datas — não há quinzena para exportar.');return;}
+  var grupo=(sv.grupo||'').trim(), gk=grupo.toLowerCase();
+  var lista=(OS_HIST||[]).slice();
+  if(lista.indexOf(sv)<0&&!lista.some(function(x){return x&&x.id===sv.id;}))lista.push(sv);
+  var mesmos=lista.filter(function(x){return x===sv||(grupo&&((x.grupo||'').trim().toLowerCase()===gk));});
+  var todas=[];mesmos.forEach(function(x){osLinhasPlanas(x).forEach(function(l){if(l.data)todas.push(l);});});
+  var ref=proprias[proprias.length-1].data, ano=+ref.slice(0,4);
+  var pd=ref.split('-'), refDe=pd[0]+'-'+pd[1]+'-'+(+pd[2]<=15?'01':'16');
+  var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var COPPER='FFB87355',COPL='FFF3EAE3',COPMED='FFEFDDD0',BAND='FF8A6A55',BG='FFFAF6F1',HD='FFF3EBE3';
+  var EUR='€ #,##0.00';
+  var THIN={style:'thin',color:{argb:'FFCCCCCC'}},MED={style:'medium',color:{argb:'FFCCCCCC'}};
+  var BOX={top:THIN,left:THIN,right:THIN,bottom:THIN};
+  function fill(c,a){c.fill={type:'pattern',pattern:'solid',fgColor:{argb:a}};}
+  function dm(s){var p=s.split('-');return p[2]+'/'+p[1];}
+  function pt(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+  var wb=new ExcelJS.Workbook();wb.creator='SUD Lisboa';wb.created=new Date();
+  var quinz=[];
+  for(var m=1;m<=12;m++){
+    var mm=String(m).padStart(2,'0'),ult=new Date(ano,m,0).getDate();
+    quinz.push([ano+'-'+mm+'-01',ano+'-'+mm+'-15',MESES[m-1]+' 1 a 15']);
+    quinz.push([ano+'-'+mm+'-16',ano+'-'+mm+'-'+String(ult).padStart(2,'0'),MESES[m-1]+' 16 a '+ult]);
+  }
+  quinz.forEach(function(q){
+    if(q[0]>refDe)return;
+    var ls=todas.filter(function(l){return l.data>=q[0]&&l.data<=q[1];}).sort(function(a,b){return a.data.localeCompare(b.data)||String(a.tec||'').localeCompare(String(b.tec||''));});
+    if(!ls.length)return;
+    var ws=wb.addWorksheet(q[2],{views:[{zoomScale:85,zoomScaleNormal:85,showGridLines:false}]});
+    ws.columns=[{width:9},{width:30},{width:16},{width:24},{width:20},{width:14},{width:4},{width:22},{width:18}];
+    for(var c=1;c<=6;c++)fill(ws.getCell(1,c),COPL);
+    ws.mergeCells('A1:F1');
+    var t=ws.getCell('A1');t.value='SUD Lisboa — Outros serviços · '+(grupo||'—')+' · '+periodoTitulo(q[0],q[1]);t.font={bold:true,size:14,color:{argb:COPPER}};
+    ws.mergeCells('A2:D2');ws.getCell('A2').value='Período   '+pt(q[0])+'   —   '+pt(q[1]);ws.getCell('A2').font={size:11,color:{argb:'FF666666'}};
+    ws.mergeCells('E2:F2');
+    var e=ws.getCell('E2');e.value='Emitido em '+pdfHoje();e.font={bold:true,size:11,color:{argb:COPPER}};e.alignment={horizontal:'right'};
+    ws.mergeCells('B3:F3');var b=ws.getCell('B3');b.value=(grupo||'OUTROS SERVIÇOS').toUpperCase();b.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};b.alignment={horizontal:'center',vertical:'middle'};fill(b,BAND);
+    ws.getRow(3).height=17;
+    ['Data','Título','Técnico','Serviço','Recibo','€'].forEach(function(h,i){
+      var c=ws.getCell(4,i+1);c.value=h;c.font={bold:true,size:11};c.alignment={horizontal:'center',vertical:'middle'};
+      c.border={top:MED,left:MED,right:MED,bottom:MED};fill(c,HD);
+    });
+    var r0=5;
+    ls.forEach(function(l,i){
+      var row=ws.getRow(r0+i);
+      [dm(l.data),l.titulo||'',l.tec||'',l.servico||'',l.recibo||'',+l.valor||0].forEach(function(v,k){
+        var c=row.getCell(k+1);c.value=v;c.border=BOX;fill(c,BG);c.font={size:11};
+        c.alignment={horizontal:'center',vertical:'middle',wrapText:k===1||k===3};
+      });
+      row.getCell(1).font={size:11,color:{argb:COPPER},name:'Consolas'};
+      row.getCell(6).numFmt=EUR;
+      row.height=16;
+    });
+    var last=r0+ls.length-1, rt=last+1;
+    ws.mergeCells(rt,1,rt,5);
+    var tl=ws.getCell(rt,1);tl.value='Total da quinzena';tl.font={bold:true,size:11};
+    for(var k=1;k<=6;k++){var cc=ws.getCell(rt,k);fill(cc,COPL);cc.border={top:MED,left:THIN,right:THIN,bottom:THIN};}
+    var tv=ws.getCell(rt,6);tv.value={formula:'SUM(F'+r0+':F'+last+')'};tv.numFmt=EUR;tv.font={bold:true,size:11,name:'Consolas',color:{argb:COPPER}};tv.alignment={horizontal:'center'};
+    // resumo à direita (H:I), como no mapa
+    var sr=4;
+    ws.mergeCells(sr,8,sr,9);var h=ws.getCell(sr,8);h.value=(grupo||'TÉCNICOS').toUpperCase();h.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};h.alignment={horizontal:'center'};fill(h,BAND);
+    sr++;
+    var f1=ws.getCell(sr,8);f1.value='Funcionário';f1.font={bold:true,size:11};f1.border=BOX;
+    var f2=ws.getCell(sr,9);f2.value='Total';f2.font={bold:true,size:11};f2.alignment={horizontal:'right'};f2.border=BOX;
+    sr++;
+    var nomes=[];ls.forEach(function(l){var n=l.tec||'—';if(nomes.indexOf(n)<0)nomes.push(n);});nomes.sort();
+    var ini=sr;
+    nomes.forEach(function(n){
+      var a=ws.getCell(sr,8);a.value=n;a.font={size:11};a.border=BOX;
+      var v=ws.getCell(sr,9);v.value={formula:'SUMIF($C$'+r0+':$C$'+last+',$H'+sr+',$F$'+r0+':$F$'+last+')'};v.numFmt=EUR;v.font={size:11,name:'Consolas'};v.alignment={horizontal:'right'};v.border=BOX;
+      sr++;
+    });
+    var gt=ws.getCell(sr,8);gt.value='Total Geral';gt.font={bold:true,size:11};gt.border=BOX;
+    var gv=ws.getCell(sr,9);gv.value={formula:'SUM(I'+ini+':I'+(sr-1)+')'};gv.numFmt=EUR;gv.font={bold:true,size:11,name:'Consolas',color:{argb:COPPER}};gv.alignment={horizontal:'right'};gv.border=BOX;
+    var totRow=sr;sr+=2;
+    var gl=ws.getCell(sr,8);gl.value='Total geral a processar';gl.font={bold:true,size:11};gl.border={top:{style:'medium',color:{argb:COPPER}},left:THIN,right:THIN,bottom:THIN};
+    var gp2=ws.getCell(sr,9);gp2.value={formula:'I'+totRow};gp2.numFmt=EUR;gp2.font={bold:true,size:11,name:'Consolas',color:{argb:COPPER}};gp2.alignment={horizontal:'right'};gp2.border=gl.border;fill(gp2,COPMED);
+    sr+=3;
+    var dr=ws.getCell(sr,9);dr.value='Nº DE RECIBO';dr.font={bold:true,size:11};dr.alignment={horizontal:'center'};fill(dr,COPL);
+    sr++;
+    nomes.forEach(function(n){
+      var recs=[];ls.forEach(function(l){if((l.tec||'—')===n&&l.recibo&&recs.indexOf(l.recibo)<0)recs.push(l.recibo);});
+      var a=ws.getCell(sr,8);a.value=n;a.font={size:11};a.border=BOX;
+      var v=ws.getCell(sr,9);v.value=recs.join(', ')||null;v.font={bold:!!recs.length,size:11};v.alignment={horizontal:'center'};v.border=BOX;
+      sr++;
+    });
+    ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'3:4'};
+    ws.headerFooter={oddFooter:'&L'+String(empRodape()).replace(/&/g,'&&')+'&RPágina &P de &N'};
+  });
+  if(!wb.worksheets.length){showAlert('Outros serviços','Não há linhas com data para exportar.');return;}
+  wb.views=[{activeTab:wb.worksheets.length-1}];
+  try{
+    var buf=await wb.xlsx.writeBuffer();
+    var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=docNomeFicheiro(['Outros serviços',grupo,periodoTitulo(refDe,quinz.filter(function(q){return q[0]===refDe;})[0][1],true)]).replace(/&amp;/g,'&').replace(/&lt;|&gt;/g,'')+'.xlsx';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    if(typeof showToast==='function')showToast('Excel exportado.','ok');
+  }catch(err){showAlert('Erro ao exportar Excel',(err&&err.message)?err.message:'Não foi possível gerar o ficheiro.');}
+}
+
+// ===== B99: ecrã inteiro =====
+/* O botão da barra de cima liga e desliga o ecrã inteiro (Fullscreen API — o browser só o aceita depois de um
+   clique). O F11 é do browser e continua a ser: a app não o intercepta. Entrar pelo F11 não passa pela API
+   (document.fullscreenElement fica vazio), por isso o estado lê-se também pelo tamanho da janela — e, aí, sair
+   só se faz pelo próprio F11 (a API não tem nada para fechar). */
+var FS_SVG_ABRIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+var FS_SVG_FECHAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
+function ecraInteiroF11(){
+  try{return !document.fullscreenElement&&window.innerHeight>=screen.height-1&&window.innerWidth>=screen.width-1;}catch(e){return false;}
+}
+function ecraInteiroLigado(){return !!document.fullscreenElement||ecraInteiroF11();}
+function ecraInteiroUI(){
+  var b=document.getElementById('fs-btn');if(!b)return;
+  var on=ecraInteiroLigado();
+  b.classList.toggle('on',on);
+  b.title=on?'Sair do ecrã inteiro (F11 ou Esc)':'Ecrã inteiro (F11)';
+  b.innerHTML=on?FS_SVG_FECHAR:FS_SVG_ABRIR;
+}
+function ecraInteiro(){
+  try{
+    if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen();return;}
+    if(ecraInteiroF11()){if(typeof showToast==='function')showToast('Carrega em F11 para sair do ecrã inteiro.','ok');return;}
+    var el=document.documentElement;
+    if(!el.requestFullscreen){if(typeof showToast==='function')showToast('Este browser não tem ecrã inteiro — usa F11.','err');return;}
+    var p=el.requestFullscreen();
+    if(p&&p.catch)p.catch(function(){if(typeof showToast==='function')showToast('O browser não deixou abrir em ecrã inteiro — usa F11.','err');});
+  }catch(e){}
+}
+try{
+  document.addEventListener('fullscreenchange',ecraInteiroUI);
+  window.addEventListener('resize',ecraInteiroUI);
+  ecraInteiroUI();
+}catch(e){}
 
 // ===== arranque da gravação automática: repor estado guardado e iniciar =====
 (function(){
