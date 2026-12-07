@@ -7037,7 +7037,10 @@ async function exportMapaTecnicosXLSX(){
     var h=calcH(s.hIn,s.hOut);
     var ex=Math.max(0,h-hexLimite(anoDaData(data)));
     if(ex<=0)return '';
-    return fmtHx(ex)+'h   '+s.hIn+'-'+s.hOut;
+    // B101: o formato do Excel do Mike — «05h | 09h00 - 02h00» (meia hora: «01h30»)
+    var _hh=Math.floor(ex+1e-9),_mm=Math.round((ex-_hh)*60);if(_mm===60){_hh++;_mm=0;}
+    var _p2=function(n){return String(n).padStart(2,'0');};
+    return _p2(_hh)+'h'+(_mm?_p2(_mm):'')+' | '+String(s.hIn).replace(':','h')+' - '+String(s.hOut).replace(':','h');
   }
 
   var COPPER='FFB87355',GL='FFEEF5E8',GA='FFFBEEE2',GV='FFE9EEF7',DARK='FF1A1A1A',GRAY='FF666666',BRD='FFCCCCCC',BRD2='FFF0F0F0';
@@ -7099,14 +7102,14 @@ async function exportMapaTecnicosXLSX(){
       for(var i=0;i<n;i++){
         excelRows.push({
           isFirst:i===0,
-          data:i===0?r.data:'',
-          evento:i===0?(r.evento||'—'):'',
+          data:r.data,                       // B101: o 2.º técnico repete a data e o evento (filtrar sem perder a linha)
+          evento:(r.evento||'—'),
           luz:luz[i]||null,audio:audio[i]||null,video:video[i]||null
         });
       }
     });
 
-    var ws=wb.addWorksheet(sheetName,{views:[{zoomScale:85,zoomScaleNormal:85,showGridLines:false}]});   // B97: sem a grelha do Excel — os contornos são os da tabela
+    var ws=wb.addWorksheet(sheetName,{views:[{zoomScale:85,zoomScaleNormal:85}]});
     ws.columns=[{width:9},{width:35},{width:14},{width:20},{width:15},{width:14},{width:20},{width:15},{width:14},{width:20},{width:15},{width:12.6},{width:24.6},{width:19.4}];
 
     // Linha 1 — empresa + data de emissão (espelha o cabeçalho do PDF), com banner de fundo
@@ -7123,13 +7126,7 @@ async function exportMapaTecnicosXLSX(){
     ws.mergeCells('A2:K2');
     var cPer=ws.getCell('A2');cPer.value='Período   '+(fmtPT(pFrom)||'—')+'   —   '+(fmtPT(pTo)||'—');cPer.font={size:11,color:{argb:GRAY}};
     ws.getRow(2).height=15;
-    // Linha 3 — B97: faixa de cor por departamento por cima das colunas (como no PDF)
-    [['C3:E3','LUZ','FF6B9A52'],['F3:H3','ÁUDIO','FFD27E33'],['I3:K3','VÍDEO','FF4D74B5']].forEach(function(f){
-      ws.mergeCells(f[0]);
-      var fc=ws.getCell(f[0].split(':')[0]);fc.value=f[1];fc.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};
-      fc.alignment={horizontal:'center',vertical:'middle'};fillCell(fc,f[2]);
-    });
-    ws.getRow(3).height=17;
+    // Linha 3 fica em branco (respiro, como no PDF) — B100: voltou a ser assim (Mike: o layout de antes)
 
     // Linha 4 — cabeçalhos da tabela
     var headerRow=4;
@@ -7153,7 +7150,9 @@ async function exportMapaTecnicosXLSX(){
       var row=ws.getRow(rIdx);
       var bd=(idx===0)?BOX_NOTOP:BOX; // a 1ª linha do corpo não duplica o contorno do cabeçalho
 
-      var cData=row.getCell(1);cData.value=b.data?fmtDM(b.data):'';cData.font={size:11,color:{argb:COPPER},name:'Consolas'};cData.alignment={horizontal:'center',vertical:'middle'};cData.border=bd;
+      var cData=row.getCell(1);
+      if(b.data){var _dp=b.data.split('-');cData.value=new Date(Date.UTC(+_dp[0],+_dp[1]-1,+_dp[2]));cData.numFmt='dd/mm';}else cData.value='';   // B101: data a sério, aspecto dd/mm
+      cData.font={size:11,color:{argb:COPPER},name:'Consolas'};cData.alignment={horizontal:'center',vertical:'middle'};cData.border=bd;
       var cEv=row.getCell(2);cEv.value=b.evento;cEv.font={size:11};cEv.alignment={horizontal:'center',vertical:'middle',wrapText:true};cEv.border=bd;
 
       [['luz',3,GL],['audio',6,GA],['video',9,GV]].forEach(function(d){
@@ -7171,21 +7170,9 @@ async function exportMapaTecnicosXLSX(){
         eurCell.alignment={horizontal:'center',vertical:'middle'};eurCell.font={size:11};
       });
       // Nomes de eventos longos quebram para 2ª linha (coluna Evento agora mais larga, ~32 caracteres) — dar-lhes altura extra
-      var evLines=b.isFirst?Math.max(1,Math.ceil((b.evento||'').length/32)):1;
+      var evLines=Math.max(1,Math.ceil((b.evento||'').length/32));   // B101: todas as linhas levam o evento
       row.height=evLines>1?(evLines*14):16;
     });
-
-    // B97: linha de totais da quinzena, por baixo da tabela — fórmulas, recalcula se mudares um cachet
-    var tRow=ws.getRow(bodyLast+1);
-    ws.mergeCells(bodyLast+1,1,bodyLast+1,2);
-    var tLb=tRow.getCell(1);tLb.value=/quinzena/.test(periodoTitulo(pFrom,pTo))?'Total da quinzena':'Total do período';tLb.font={bold:true,size:11};tLb.alignment={horizontal:'left',vertical:'middle'};
-    for(var _tc=1;_tc<=11;_tc++){var _c=tRow.getCell(_tc);fillCell(_c,COPL);_c.border={top:MED,left:THIN,right:THIN,bottom:THIN};}
-    [['C','E'],['F','H'],['I','K']].forEach(function(p){
-      var c=ws.getCell(p[1]+(bodyLast+1));
-      c.value={formula:'SUM('+p[1]+r0+':'+p[1]+bodyLast+')'};c.numFmt=EUR;
-      c.font={bold:true,size:11,name:'Consolas',color:{argb:COPPER}};c.alignment={horizontal:'center',vertical:'middle'};
-    });
-    tRow.height=18;
 
     // Quadros-resumo à direita — um por departamento, empilhados na vertical (Funcionário + Total),
     // tal como no ficheiro-modelo, terminando cada um numa linha "Total Geral"
@@ -7256,7 +7243,7 @@ async function exportMapaTecnicosXLSX(){
     });
 
     // Configuração de impressão — paisagem, ajustado à largura, cabeçalho repetido em cada página
-    ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'3:4'};   // B97: A4; repete a faixa e o cabeçalho
+    ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'4:4'};   // B97: A4 (B100: sem a faixa, repete só o cabeçalho)
     ws.headerFooter={oddFooter:'&L'+String(empRodape()).replace(/&/g,'&&')+'&RPágina &P de &N'};
     return true;
   }
@@ -20473,7 +20460,7 @@ async function osExportarXLSX(sv){
     if(q[0]>refDe)return;
     var ls=todas.filter(function(l){return l.data>=q[0]&&l.data<=q[1];}).sort(function(a,b){return a.data.localeCompare(b.data)||String(a.tec||'').localeCompare(String(b.tec||''));});
     if(!ls.length)return;
-    var ws=wb.addWorksheet(q[2],{views:[{zoomScale:85,zoomScaleNormal:85,showGridLines:false}]});
+    var ws=wb.addWorksheet(q[2],{views:[{zoomScale:85,zoomScaleNormal:85}]});
     ws.columns=[{width:9},{width:30},{width:16},{width:24},{width:20},{width:14},{width:4},{width:22},{width:18}];
     for(var c=1;c<=6;c++)fill(ws.getCell(1,c),COPL);
     ws.mergeCells('A1:F1');
@@ -20481,8 +20468,7 @@ async function osExportarXLSX(sv){
     ws.mergeCells('A2:D2');ws.getCell('A2').value='Período   '+pt(q[0])+'   —   '+pt(q[1]);ws.getCell('A2').font={size:11,color:{argb:'FF666666'}};
     ws.mergeCells('E2:F2');
     var e=ws.getCell('E2');e.value='Emitido em '+pdfHoje();e.font={bold:true,size:11,color:{argb:COPPER}};e.alignment={horizontal:'right'};
-    ws.mergeCells('B3:F3');var b=ws.getCell('B3');b.value=(grupo||'OUTROS SERVIÇOS').toUpperCase();b.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};b.alignment={horizontal:'center',vertical:'middle'};fill(b,BAND);
-    ws.getRow(3).height=17;
+    // linha 3 em branco, como no mapa de técnicos (B100)
     ['Data','Título','Técnico','Serviço','Recibo','€'].forEach(function(h,i){
       var c=ws.getCell(4,i+1);c.value=h;c.font={bold:true,size:11};c.alignment={horizontal:'center',vertical:'middle'};
       c.border={top:MED,left:MED,right:MED,bottom:MED};fill(c,HD);
@@ -20490,22 +20476,19 @@ async function osExportarXLSX(sv){
     var r0=5;
     ls.forEach(function(l,i){
       var row=ws.getRow(r0+i);
-      [dm(l.data),l.titulo||'',l.tec||'',l.servico||'',l.recibo||'',+l.valor||0].forEach(function(v,k){
+      var _dp=l.data.split('-');
+      [new Date(Date.UTC(+_dp[0],+_dp[1]-1,+_dp[2])),l.titulo||'',l.tec||'',l.servico||'',l.recibo||'',+l.valor||0].forEach(function(v,k){
         var c=row.getCell(k+1);c.value=v;c.border=BOX;fill(c,BG);c.font={size:11};
         c.alignment={horizontal:'center',vertical:'middle',wrapText:k===1||k===3};
       });
-      row.getCell(1).font={size:11,color:{argb:COPPER},name:'Consolas'};
+      row.getCell(1).font={size:11,color:{argb:COPPER},name:'Consolas'};row.getCell(1).numFmt='dd/mm';   // B101: data a sério
       row.getCell(6).numFmt=EUR;
       row.height=16;
     });
-    var last=r0+ls.length-1, rt=last+1;
-    ws.mergeCells(rt,1,rt,5);
-    var tl=ws.getCell(rt,1);tl.value='Total da quinzena';tl.font={bold:true,size:11};
-    for(var k=1;k<=6;k++){var cc=ws.getCell(rt,k);fill(cc,COPL);cc.border={top:MED,left:THIN,right:THIN,bottom:THIN};}
-    var tv=ws.getCell(rt,6);tv.value={formula:'SUM(F'+r0+':F'+last+')'};tv.numFmt=EUR;tv.font={bold:true,size:11,name:'Consolas',color:{argb:COPPER}};tv.alignment={horizontal:'center'};
+    var last=r0+ls.length-1;
     // resumo à direita (H:I), como no mapa
     var sr=4;
-    ws.mergeCells(sr,8,sr,9);var h=ws.getCell(sr,8);h.value=(grupo||'TÉCNICOS').toUpperCase();h.font={bold:true,size:11,color:{argb:'FFFFFFFF'}};h.alignment={horizontal:'center'};fill(h,BAND);
+    ws.mergeCells(sr,8,sr,9);var h=ws.getCell(sr,8);h.value=(grupo||'TÉCNICOS').toUpperCase();h.font={bold:true,size:11,color:{argb:'FF1A1A1A'}};h.alignment={horizontal:'center'};h.border=BOX;fill(h,COPL);ws.getCell(sr,9).border=BOX;   // B100: o mesmo quadro do mapa (fundo claro)
     sr++;
     var f1=ws.getCell(sr,8);f1.value='Funcionário';f1.font={bold:true,size:11};f1.border=BOX;
     var f2=ws.getCell(sr,9);f2.value='Total';f2.font={bold:true,size:11};f2.alignment={horizontal:'right'};f2.border=BOX;
@@ -20531,7 +20514,7 @@ async function osExportarXLSX(sv){
       var v=ws.getCell(sr,9);v.value=recs.join(', ')||null;v.font={bold:!!recs.length,size:11};v.alignment={horizontal:'center'};v.border=BOX;
       sr++;
     });
-    ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'3:4'};
+    ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'4:4'};
     ws.headerFooter={oddFooter:'&L'+String(empRodape()).replace(/&/g,'&&')+'&RPágina &P de &N'};
   });
   if(!wb.worksheets.length){showAlert('Outros serviços','Não há linhas com data para exportar.');return;}
