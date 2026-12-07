@@ -70,9 +70,11 @@ html,body{height:100%;background:var(--navy);color:var(--tp);font-family:var(--f
 .uarea{position:relative;}
 /* B99: botão de ecrã inteiro, à esquerda do utilizador */
 .tr-dir{display:flex;align-items:center;gap:10px;}
-.fs-btn{color:var(--ts);}
-.fs-btn:hover{color:var(--tp);}
-.fs-btn.on{color:var(--cl);}
+.fs-btn{color:var(--blf);opacity:.35;transition:opacity .15s,filter .15s;}
+.fs-btn:hover,.fs-btn:focus-visible{opacity:1;filter:brightness(1.25);}
+.fs-btn.on{color:var(--blf);}
+/* B102: o .navnav (mais abaixo) pinta de verde — o id ganha */
+#fs-btn.fs-btn{color:var(--blf);}
 .uchip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:var(--navy3);border:2px solid var(--border);border-radius:24px;cursor:pointer;transition:.2s;}
 .uchip:hover{border-color:var(--bl);}
 .uav{width:32px;height:32px;border-radius:50%;background:var(--cd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--cl);overflow:hidden;flex-shrink:0;}
@@ -20539,7 +20541,8 @@ async function osExportarXLSX(sv){
 var FS_SVG_ABRIR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
 var FS_SVG_FECHAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
 function ecraInteiroF11(){
-  try{return !document.fullscreenElement&&window.innerHeight>=screen.height-1&&window.innerWidth>=screen.width-1;}catch(e){return false;}
+  // B102: o próprio browser diz se está em ecrã inteiro (F11) — não depende do zoom nem do tamanho da janela
+  try{return !document.fullscreenElement&&!!(window.matchMedia&&window.matchMedia('(display-mode: fullscreen)').matches);}catch(e){return false;}
 }
 function ecraInteiroLigado(){return !!document.fullscreenElement||ecraInteiroF11();}
 function ecraInteiroUI(){
@@ -20562,6 +20565,7 @@ function ecraInteiro(){
 try{
   document.addEventListener('fullscreenchange',ecraInteiroUI);
   window.addEventListener('resize',ecraInteiroUI);
+  if(window.matchMedia){var _fsMq=window.matchMedia('(display-mode: fullscreen)');if(_fsMq.addEventListener)_fsMq.addEventListener('change',ecraInteiroUI);}
   ecraInteiroUI();
 }catch(e){}
 
