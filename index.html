@@ -18490,7 +18490,8 @@ function exportRelatorioPDF(ano){
   if(_onC('manutencao'))_ind.push('Manutenção');
   if(_onC('receita')&&adj.length)_ind.push('Anexo · orçamentos');
   var _mono='font-family:\'IBM Plex Mono\',monospace;';
-  var capa='<div class="page capa" style="background:#fbf8f4;">';
+  /* B106 (Mike): a cor é um painel com 3/4 da largura e a altura toda; a faixa da direita fica branca. */
+  var capa='<div class="page capa" style="background:#fff;"><div style="position:absolute;left:0;top:0;bottom:0;width:75%;background:#fbf8f4;">';
   capa+='<div style="position:absolute;left:19mm;top:19mm;bottom:19mm;width:1.2mm;background:'+P.copper+';"></div>';
   if(logoGrad)capa+='<img src="'+logoGrad+'" style="position:absolute;left:29mm;top:19mm;height:23mm;mix-blend-mode:multiply;">';
   capa+='<div style="position:absolute;right:19mm;top:20mm;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:'+P.td+';'+_mono+'">Documento interno</div>';
@@ -18503,7 +18504,7 @@ function exportRelatorioPDF(ano){
   capa+='<div style="position:absolute;left:29mm;right:19mm;bottom:19mm;border-top:1px solid '+P.borderS+';padding-top:5mm;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 10mm;text-align:left;">'
     +_ind.map(function(t,k){return '<div style="font-size:9.5px;color:'+P.ts+';'+_mono+'"><span style="color:'+P.copper+';margin-right:4mm;">'+String(k+1).padStart(2,'0')+'</span>'+t+'</div>';}).join('')
     +'</div>';
-  capa+='</div>';
+  capa+='</div></div>';   // B106: fecha o painel e a folha
 
   // ---- VISÃO FINANCEIRA ----
   var fin=sec('Visão financeira');
@@ -18615,7 +18616,9 @@ function exportRelatorioPDF(ano){
   /* B91 (Mike): o «Total» e os nomes das colunas não ficavam bem alinhados. Agora todas as células do
      total têm as mesmas duas linhas, com a mesma altura: em cima o nome (7px), em baixo o valor (11px),
      alinhadas pelo topo — o «Total» fica na linha dos valores, e o valor alinha à direita como as linhas. */
-  var _TL='display:block;height:10px;line-height:10px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;white-space:nowrap;margin-bottom:4px;';
+  /* B106: o nome pode ocupar duas linhas (altura fixa de 20px, encostado em baixo) — numa só linha, o nome mais comprido
+     alargava a coluna e a tabela saía da folha (o Chrome encolhia o documento todo). */
+  var _TL='display:flex;align-items:flex-end;justify-content:flex-end;text-align:right;height:20px;line-height:10px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:'+P.td+';font-family:\'IBM Plex Mono\',monospace;margin-bottom:4px;';
   var _TV='display:block;height:16px;line-height:16px;font-family:\'IBM Plex Mono\',monospace;font-size:11px;font-weight:700;white-space:nowrap;';
   function totCel(rot,val,cor){
     return '<td style="padding:9px 8px 10px;border-top:2px solid '+P.borderS+';text-align:right;vertical-align:top;">'
@@ -18635,7 +18638,7 @@ function exportRelatorioPDF(ano){
     var T_=W.reduce(function(t,w){['eventos','diarias','orcs','venda','markup','custoSUD','custoTec','resultado'].forEach(function(k){t[k]+=w[k]||0;});return t;},
       {eventos:0,diarias:0,orcs:0,venda:0,markup:0,custoSUD:0,custoTec:0,resultado:0});
     var dm=function(d){return d.slice(8,10)+'/'+d.slice(5,7);};
-    var c=function(v,o){o=o||{};return '<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;white-space:nowrap;'
+    var c=function(v,o){o=o||{};return '<td style="padding:4px 5px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;white-space:nowrap;'
       +(o.b?'font-weight:700;':'')+(o.c?'color:'+o.c+';':'')+'">'+v+'</td>';};
     semp+='<div style="font-size:10px;color:'+P.td+';margin-bottom:12px;line-height:1.6;">Semana oficial (ISO 8601, de segunda a domingo). A primeira e a última semana são cortadas em 1 de Janeiro e 31 de Dezembro, para as semanas somarem o ano. Cada valor conta na semana da data do evento; a equipa, na semana do serviço. Resultado com equipa = venda directa + markup − Custo SUD − equipa. Ev. e Diár. contam todos os do ano, realizados e por realizar, sem cancelados; as semanas a cinzento não têm eventos, orçamentos nem equipa.</div>'
       +'<table><thead><tr>'+th('Semana')+th('Datas')+th('Ev.',1)+th('Diár.',1)+th('Orç.',1)+th('Custo SUD',1)+th('Equipa',1)+th('Valor facturado',1)+th('Markup (est.)',1)+th('Resultado com equipa (est.)',1)+'</tr></thead><tbody>'
@@ -18643,8 +18646,8 @@ function exportRelatorioPDF(ano){
         var vazio=!w.eventos&&!w.orcs&&!w.custoTec;
         var cor=vazio?P.td:P.tp;
         return '<tr'+(vazio?' style="opacity:.55;"':'')+'>'
-          +'<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;color:'+cor+';white-space:nowrap;">S'+String(w.semana).padStart(2,'0')+(w.anoISO!==ano?'<span style="font-weight:400;color:'+P.td+';"> /'+String(w.anoISO).slice(2)+'</span>':'')+'</td>'
-          +'<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:'+P.ts+';white-space:nowrap;">'+dm(w.de)+'–'+dm(w.ate)+'</td>'
+          +'<td style="padding:4px 5px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;color:'+cor+';white-space:nowrap;">S'+String(w.semana).padStart(2,'0')+(w.anoISO!==ano?'<span style="font-weight:400;color:'+P.td+';"> /'+String(w.anoISO).slice(2)+'</span>':'')+'</td>'
+          +'<td style="padding:4px 5px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:'+P.ts+';white-space:nowrap;">'+dm(w.de)+'–'+dm(w.ate)+'</td>'
           +c(w.eventos||'')+c(w.diarias||'',{c:P.ts})+c(w.orcs||'')   // B103: a zero fica em branco
           +c(feZ(w.custoSUD),{b:1,c:P.rd})+c(feZ(w.custoTec),{c:P.am})+c(feZ(w.venda))+c(feZ(w.markup),{c:P.am})
           +c((!w.venda&&!w.markup&&!w.custoSUD&&!w.custoTec)?feZ(0):fe(w.resultado),{b:1,c:corRes(w.resultado)})+'</tr>';}).join('')
