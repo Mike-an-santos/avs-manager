@@ -1577,7 +1577,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
    encolhe com a largura do próprio cartão (cqw) em vez de partir ou ser
    cortado. Abaixo de 1180px de ecrã passam a 3 por linha — duas linhas
    iguais, nunca um cartão sozinho a sobrar. */
-.an-cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px;}   /* B104: 5 cartões (saiu o «Outros») */
+.an-cartoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px;}
 .an-cartoes .mtc{container-type:inline-size;min-width:0;}
 .an-cartoes .mtc-mv{font-size:clamp(18px,15cqw,30px);}
 .an-cartoes .mtc-abrir{margin-top:auto;padding-top:7px;}
@@ -16608,7 +16608,7 @@ function rAnalise(){
 
   // SECÇÃO 1: KPIs financeiros
   h+='<div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin:4px 0 14px;">Visão financeira — '+ano
-    +(_nFora?' · sem '+_nFora+(_nFora===1?' orçamento':' orçamentos')+' com estatuto (ver Orçamentos › Mapa)':'')+'</div>';
+    +(_nFora?' · sem '+_nFora+(_nFora===1?' orçamento':' orçamentos')+' com estatuto (ver «Outros»)':'')+'</div>';
   /* 170px chegavam para uma caixa com um numero. Um `.mtc` tem icone, etiqueta
      de duas linhas e legenda — abaixo de 210px a etiqueta parte-se. */
   h+='<div class="an-cartoes" id="an-cartoes">';
@@ -16801,10 +16801,32 @@ function rAnalise(){
        drill:'vvAbrir('+ano+',\'resultado\')',
        onEnter:"anDestaqueEntrar('resultado')", onLeave:'anDestaqueAgendarReverter()',
        sub:'markup − custo SUD'});
-  /* B104 (Mike, 2026-12-09, escolha B): saiu o sexto caixote, «Outros · fora dos eventos» (B47–B63).
-     Os Outros serviços — Restaurante, Pool, técnicos fora dos eventos — não entram nas contas finais;
-     vivem só em Recursos humanos (pagamentos, PDF e Excel). Os orçamentos com estatuto continuam na aba
-     Orçamentos (lista e filtro «Estatutos» do Mapa). */
+  /* B105 (Mike, 2026-12-09): o cartão «Outros» fica em «O ano» — só não vai para o relatório final. */
+  /* B47 (2026-10-05, pedido do Mike): o sexto caixote, «Outros» — o que não
+     entra nos eventos gerais: a Equipa técnica dos Outros serviços e os
+     Fornecedores (orçamentos adjudicados com estatuto). Mesmo tamanho e mesma
+     linha dos outros; a conta vem de `ouTotais()`, a mesma do painel. */
+  var _ouL=ouLinhas({ano:ano,mes:'',semana:null});
+  var _ouT=ouTotais(_ouL);
+  /* B63 (2026-10-08, pedido do Mike, Variante B da maqueta
+     claude/maq-destaque-outros-grupos.html): em destaque, este caixote já não
+     mostra um número grande (Valor venda) com a Equipa técnica/Fornecedores a
+     trocar o gráfico (B49) — mostra uma TABELA por grupo (Venda, Custo SUD,
+     Markup), a mesma repartição que o painel já usa (`ouPorEstatuto`), com
+     uma linha Total no fim. Sem gráfico mensal — a tabela é todo o conteúdo;
+     por isso `ouMensal()` (só usada aqui) saiu — ver `claude/versoes.md`. */
+  var _ouBlocos=ouPorEstatuto(_ouL);
+  var _ouTabela=_ouBlocos.map(function(b){
+    return {nome:b.nome, cor:osCorDe(b.nome).c, venda:b.tot.venda, custo:b.tot.custo, markup:b.tot.markup};
+  });
+  anDestaqueRegistar('outros',{mk:'#40c8b8',nm:'#64dccd',wash:'rgba(64,200,184,.13)',wash2:'rgba(64,200,184,.2)',
+    icone:'etiq',titulo:'Outros · fora dos eventos',
+    tabela:_ouTabela, totais:_ouT.tot});
+  h+=dashCartao({marca:'#40c8b8',numero:'#64dccd',rgb:'64,200,184',icone:'etiq',
+    etiqueta:'Outros<br>fora dos eventos',
+    corpo:ouCartaoCorpo(_ouT),
+    drill:'ouAbrir('+ano+')',
+    onEnter:"anDestaqueEntrar('outros')", onLeave:'anDestaqueAgendarReverter()'});
   h+='</div>';
 
   var body=document.getElementById('an-body');
@@ -17311,8 +17333,24 @@ function ouPorEstatuto(linhas){
 }
 /* Euros arredondados, para caber numa mini-tabela de cartão: «1820», «12,3k».
    Os números por extenso (com cêntimos) estão no painel. */
-/* B104: saiu o ouCurto() — só servia o cartão «Outros» de «O ano», que saiu. */
-/* B104: saiu o ouCartaoCorpo() — só servia o cartão «Outros» de «O ano», que saiu. */
+function ouCurto(v){
+  v=+v||0;
+  var neg=v<0, a=Math.abs(v);
+  var t=a>=10000 ? (a/1000).toFixed(1).replace('.',',').replace(/,0$/,'')+'k' : String(Math.round(a));
+  return (neg?'−':'')+t;
+}
+function ouCartaoCorpo(t){
+  function lin(rot,tit,b){
+    return '<tr><th title="'+tit+'">'+rot+(b.n?' <span class="ou-n">'+b.n+'</span>':'')+'</th>'
+      +'<td title="'+fmtEur(b.custo)+'">'+ouCurto(b.custo)+'</td>'
+      +'<td title="'+fmtEur(b.venda)+'">'+ouCurto(b.venda)+'</td>'
+      +'<td class="'+(b.markup<0?'neg':'')+'" title="'+fmtEur(b.markup)+'">'+ouCurto(b.markup)+'</td></tr>';
+  }
+  return '<table class="ou-mini"><thead><tr><th></th><th>Custo</th><th>Venda</th><th>Markup</th></tr></thead><tbody>'
+    +lin('Equipa','Equipa técnica (Outros serviços) · '+t.eq.n+(t.eq.n===1?' serviço':' serviços'),t.eq)
+    +lin('Fornec.','Fornecedores (orçamentos com estatuto) · '+t.forn.n+(t.forn.n===1?' orçamento':' orçamentos'),t.forn)
+    +'</tbody></table>';
+}
 function ouAbrir(ano){
   OU_STATE.ano=ano||(new Date()).getFullYear();
   OU_STATE.mes=''; OU_STATE.estatuto=null;
