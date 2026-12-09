@@ -1577,7 +1577,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
    encolhe com a largura do próprio cartão (cqw) em vez de partir ou ser
    cortado. Abaixo de 1180px de ecrã passam a 3 por linha — duas linhas
    iguais, nunca um cartão sozinho a sobrar. */
-.an-cartoes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px;}
+.an-cartoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px;}   /* B104: 5 cartões (saiu o «Outros») */
 .an-cartoes .mtc{container-type:inline-size;min-width:0;}
 .an-cartoes .mtc-mv{font-size:clamp(18px,15cqw,30px);}
 .an-cartoes .mtc-abrir{margin-top:auto;padding-top:7px;}
@@ -14808,6 +14808,9 @@ function svgBarsThemed(data,opts,P){
   var esc=eixoEscala(min,max,3,opts.moeda);
   var innerW=W-pad-12,innerH=H-padB-padT,bw=innerW/data.length,gap=bw*0.32;
   var fmt=opts.fmt||function(v){return v;};
+  /* B104: o número de cada barra no maior tamanho que caiba na largura da barra (até 9,5) — com 12 meses negativos
+     («−€11,2k») os vizinhos tocavam-se. */
+  var _vml=data.reduce(function(m,d){return Math.max(m,String(fmt(d.val||0)).length);},1), _vfs=Math.max(6.5,Math.min(9.5,Math.round(bw/(_vml*0.64)*10)/10));
   var yOf=function(v){return padT+innerH*(esc.t1-v)/(esc.t1-esc.t0);},y0=yOf(0);
   var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;font-family:\'IBM Plex Mono\',monospace;">';
   var vistos={};
@@ -14818,7 +14821,7 @@ function svgBarsThemed(data,opts,P){
     s+='<text x="'+(pad-5)+'" y="'+(gy+3)+'" text-anchor="end" font-size="8" fill="'+(P.td||'#999')+'">'+t+'</text>';
   });
   if(min<0&&max>0)s+='<line x1="'+pad+'" y1="'+y0+'" x2="'+(W-12)+'" y2="'+y0+'" stroke="'+(P.ts||'#555')+'" stroke-width="1" opacity="0.5"/>';
-  data.forEach(function(d,i){var v=d.val||0,yv=yOf(v),w=Math.min(24,bw-gap),x=pad+i*bw+(bw-w)/2,y=Math.min(y0,yv),bh=Math.abs(yv-y0),col=d.col||(v<0?(opts.negCol||'#d96060'):(opts.col||'#b87355'));if(v!==0)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(0,bh)+'" rx="3" fill="'+col+'"/>';if(opts.showVal&&v!==0)s+='<text x="'+(x+w/2)+'" y="'+(v>=0?(y-4):(y+bh+10))+'" text-anchor="middle" font-size="8" fill="'+(P.ts||'#555')+'">'+fmt(v)+'</text>';s+='<text x="'+(x+w/2)+'" y="'+(H-padB+13+(opts.showVal&&min<0?9:0))+'" text-anchor="middle" font-size="8" fill="'+(P.ts||'#555')+'">'+d.label+'</text>';});   // B103: com valores negativos, o mês desce para não colar ao número
+  data.forEach(function(d,i){var v=d.val||0,yv=yOf(v),w=Math.min(24,bw-gap),x=pad+i*bw+(bw-w)/2,y=Math.min(y0,yv),bh=Math.abs(yv-y0),col=d.col||(v<0?(opts.negCol||'#d96060'):(opts.col||'#b87355'));if(v!==0)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+Math.max(0,bh)+'" rx="3" fill="'+col+'"/>';if(opts.showVal&&v!==0)s+='<text x="'+(x+w/2)+'" y="'+(v>=0?(y-4):(y+bh+11))+'" text-anchor="middle" font-size="'+_vfs+'" font-weight="600" fill="'+(P.tp||'#333')+'">'+fmt(v)+'</text>';s+='<text x="'+(x+w/2)+'" y="'+(H-padB+13+(opts.showVal&&min<0?11:0))+'" text-anchor="middle" font-size="8" fill="'+(P.ts||'#555')+'">'+d.label+'</text>';});   // B103: com valores negativos, o mês desce para não colar ao número
   s+='</svg>';return s;
 }
 /* Arrumado a 2026-09-14: desenho de graficos de linha com paleta, substituido. */
@@ -16605,7 +16608,7 @@ function rAnalise(){
 
   // SECÇÃO 1: KPIs financeiros
   h+='<div style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);font-family:var(--mono);margin:4px 0 14px;">Visão financeira — '+ano
-    +(_nFora?' · sem '+_nFora+(_nFora===1?' orçamento':' orçamentos')+' com estatuto (ver «Outros»)':'')+'</div>';
+    +(_nFora?' · sem '+_nFora+(_nFora===1?' orçamento':' orçamentos')+' com estatuto (ver Orçamentos › Mapa)':'')+'</div>';
   /* 170px chegavam para uma caixa com um numero. Um `.mtc` tem icone, etiqueta
      de duas linhas e legenda — abaixo de 210px a etiqueta parte-se. */
   h+='<div class="an-cartoes" id="an-cartoes">';
@@ -16798,31 +16801,10 @@ function rAnalise(){
        drill:'vvAbrir('+ano+',\'resultado\')',
        onEnter:"anDestaqueEntrar('resultado')", onLeave:'anDestaqueAgendarReverter()',
        sub:'markup − custo SUD'});
-  /* B47 (2026-10-05, pedido do Mike): o sexto caixote, «Outros» — o que não
-     entra nos eventos gerais: a Equipa técnica dos Outros serviços e os
-     Fornecedores (orçamentos adjudicados com estatuto). Mesmo tamanho e mesma
-     linha dos outros; a conta vem de `ouTotais()`, a mesma do painel. */
-  var _ouL=ouLinhas({ano:ano,mes:'',semana:null});
-  var _ouT=ouTotais(_ouL);
-  /* B63 (2026-10-08, pedido do Mike, Variante B da maqueta
-     claude/maq-destaque-outros-grupos.html): em destaque, este caixote já não
-     mostra um número grande (Valor venda) com a Equipa técnica/Fornecedores a
-     trocar o gráfico (B49) — mostra uma TABELA por grupo (Venda, Custo SUD,
-     Markup), a mesma repartição que o painel já usa (`ouPorEstatuto`), com
-     uma linha Total no fim. Sem gráfico mensal — a tabela é todo o conteúdo;
-     por isso `ouMensal()` (só usada aqui) saiu — ver `claude/versoes.md`. */
-  var _ouBlocos=ouPorEstatuto(_ouL);
-  var _ouTabela=_ouBlocos.map(function(b){
-    return {nome:b.nome, cor:osCorDe(b.nome).c, venda:b.tot.venda, custo:b.tot.custo, markup:b.tot.markup};
-  });
-  anDestaqueRegistar('outros',{mk:'#40c8b8',nm:'#64dccd',wash:'rgba(64,200,184,.13)',wash2:'rgba(64,200,184,.2)',
-    icone:'etiq',titulo:'Outros · fora dos eventos',
-    tabela:_ouTabela, totais:_ouT.tot});
-  h+=dashCartao({marca:'#40c8b8',numero:'#64dccd',rgb:'64,200,184',icone:'etiq',
-    etiqueta:'Outros<br>fora dos eventos',
-    corpo:ouCartaoCorpo(_ouT),
-    drill:'ouAbrir('+ano+')',
-    onEnter:"anDestaqueEntrar('outros')", onLeave:'anDestaqueAgendarReverter()'});
+  /* B104 (Mike, 2026-12-09, escolha B): saiu o sexto caixote, «Outros · fora dos eventos» (B47–B63).
+     Os Outros serviços — Restaurante, Pool, técnicos fora dos eventos — não entram nas contas finais;
+     vivem só em Recursos humanos (pagamentos, PDF e Excel). Os orçamentos com estatuto continuam na aba
+     Orçamentos (lista e filtro «Estatutos» do Mapa). */
   h+='</div>';
 
   var body=document.getElementById('an-body');
@@ -17329,24 +17311,8 @@ function ouPorEstatuto(linhas){
 }
 /* Euros arredondados, para caber numa mini-tabela de cartão: «1820», «12,3k».
    Os números por extenso (com cêntimos) estão no painel. */
-function ouCurto(v){
-  v=+v||0;
-  var neg=v<0, a=Math.abs(v);
-  var t=a>=10000 ? (a/1000).toFixed(1).replace('.',',').replace(/,0$/,'')+'k' : String(Math.round(a));
-  return (neg?'−':'')+t;
-}
-function ouCartaoCorpo(t){
-  function lin(rot,tit,b){
-    return '<tr><th title="'+tit+'">'+rot+(b.n?' <span class="ou-n">'+b.n+'</span>':'')+'</th>'
-      +'<td title="'+fmtEur(b.custo)+'">'+ouCurto(b.custo)+'</td>'
-      +'<td title="'+fmtEur(b.venda)+'">'+ouCurto(b.venda)+'</td>'
-      +'<td class="'+(b.markup<0?'neg':'')+'" title="'+fmtEur(b.markup)+'">'+ouCurto(b.markup)+'</td></tr>';
-  }
-  return '<table class="ou-mini"><thead><tr><th></th><th>Custo</th><th>Venda</th><th>Markup</th></tr></thead><tbody>'
-    +lin('Equipa','Equipa técnica (Outros serviços) · '+t.eq.n+(t.eq.n===1?' serviço':' serviços'),t.eq)
-    +lin('Fornec.','Fornecedores (orçamentos com estatuto) · '+t.forn.n+(t.forn.n===1?' orçamento':' orçamentos'),t.forn)
-    +'</tbody></table>';
-}
+/* B104: saiu o ouCurto() — só servia o cartão «Outros» de «O ano», que saiu. */
+/* B104: saiu o ouCartaoCorpo() — só servia o cartão «Outros» de «O ano», que saiu. */
 function ouAbrir(ano){
   OU_STATE.ano=ano||(new Date()).getFullYear();
   OU_STATE.mes=''; OU_STATE.estatuto=null;
@@ -18631,24 +18597,23 @@ function exportRelatorioPDF(ano){
     var T_=W.reduce(function(t,w){['eventos','diarias','orcs','venda','markup','custoSUD','custoTec','resultado'].forEach(function(k){t[k]+=w[k]||0;});return t;},
       {eventos:0,diarias:0,orcs:0,venda:0,markup:0,custoSUD:0,custoTec:0,resultado:0});
     var dm=function(d){return d.slice(8,10)+'/'+d.slice(5,7);};
-    var c=function(v,o){o=o||{};return '<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;white-space:nowrap;'
+    var c=function(v,o){o=o||{};return '<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';text-align:right;font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;white-space:nowrap;'
       +(o.b?'font-weight:700;':'')+(o.c?'color:'+o.c+';':'')+'">'+v+'</td>';};
-    semp+='<div style="font-size:10px;color:'+P.td+';margin-bottom:12px;line-height:1.6;">Semana oficial (ISO 8601, de segunda a domingo). A primeira e a última semana são cortadas em 1 de Janeiro e 31 de Dezembro, para as semanas somarem o ano. Cada valor conta na semana da data do evento; a equipa, na semana do serviço.</div>'
+    semp+='<div style="font-size:10px;color:'+P.td+';margin-bottom:12px;line-height:1.6;">Semana oficial (ISO 8601, de segunda a domingo). A primeira e a última semana são cortadas em 1 de Janeiro e 31 de Dezembro, para as semanas somarem o ano. Cada valor conta na semana da data do evento; a equipa, na semana do serviço. Resultado com equipa = venda directa + markup − Custo SUD − equipa. Ev. e Diár. contam todos os do ano, realizados e por realizar, sem cancelados; as semanas a cinzento não têm eventos, orçamentos nem equipa.</div>'
       +'<table><thead><tr>'+th('Semana')+th('Datas')+th('Ev.',1)+th('Diár.',1)+th('Orç.',1)+th('Custo SUD',1)+th('Equipa',1)+th('Valor facturado',1)+th('Markup (est.)',1)+th('Resultado com equipa (est.)',1)+'</tr></thead><tbody>'
       +W.map(function(w){
         var vazio=!w.eventos&&!w.orcs&&!w.custoTec;
         var cor=vazio?P.td:P.tp;
         return '<tr'+(vazio?' style="opacity:.55;"':'')+'>'
-          +'<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;color:'+cor+';white-space:nowrap;">S'+String(w.semana).padStart(2,'0')+(w.anoISO!==ano?'<span style="font-weight:400;color:'+P.td+';"> /'+String(w.anoISO).slice(2)+'</span>':'')+'</td>'
-          +'<td style="padding:5px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:'+P.ts+';white-space:nowrap;">'+dm(w.de)+'–'+dm(w.ate)+'</td>'
+          +'<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;font-weight:700;color:'+cor+';white-space:nowrap;">S'+String(w.semana).padStart(2,'0')+(w.anoISO!==ano?'<span style="font-weight:400;color:'+P.td+';"> /'+String(w.anoISO).slice(2)+'</span>':'')+'</td>'
+          +'<td style="padding:4px 6px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9px;color:'+P.ts+';white-space:nowrap;">'+dm(w.de)+'–'+dm(w.ate)+'</td>'
           +c(w.eventos||'')+c(w.diarias||'',{c:P.ts})+c(w.orcs||'')   // B103: a zero fica em branco
           +c(feZ(w.custoSUD),{b:1,c:P.rd})+c(feZ(w.custoTec),{c:P.am})+c(feZ(w.venda))+c(feZ(w.markup),{c:P.am})
           +c((!w.venda&&!w.markup&&!w.custoSUD&&!w.custoTec)?feZ(0):fe(w.resultado),{b:1,c:corRes(w.resultado)})+'</tr>';}).join('')
       +'<tr>'+totRot('Total · '+W.length+' semanas',2)+totCel('Ev.',T_.eventos)+totCel('Diár.',T_.diarias)+totCel('Orç.',T_.orcs)
         +totCel('Custo SUD',fe(T_.custoSUD),P.rd)+totCel('Equipa',fe(T_.custoTec),P.am)+totCel('Valor facturado',fe(T_.venda))
         +totCel('Markup (est.)',fe(T_.markup),P.am)+totCel('Resultado com equipa (est.)',fe(T_.resultado),corRes(T_.resultado))+'</tr>'
-      +'</tbody></table>'
-      +'<div style="font-size:9.5px;color:'+P.td+';margin-top:8px;">Resultado com equipa = venda directa + markup − Custo SUD − equipa. Ev. e Diár. contam todos os do ano, realizados e por realizar, sem cancelados. As semanas a cinzento não têm eventos, orçamentos nem equipa.</div>';
+      +'</tbody></table>';   // B104: a nota passou para cima — em baixo ficava sozinha numa folha
   })();
   semp+='</div>';
 
@@ -18687,7 +18652,8 @@ function exportRelatorioPDF(ano){
     _peT.e+=_peSem.custo; _peT.r-=_peSem.custo;
     var _vazio=function(x){return !x.venda&&!x.markup&&!x.custoSUD&&!x.custoTec;};
     evtp+='<div style="font-size:10px;color:'+P.td+';margin-bottom:12px;line-height:1.6;">Todos os eventos do ano, sem cancelados, pela data do 1.º dia — as mesmas colunas da folha Por semana. Custo SUD, Equipa e Valor facturado são factos; markup e resultado são estimativa (escalões do ano).</div>'
-      +'<table><thead><tr>'+th('Data')+th('Evento')+th('Orç.',1)+th('Custo SUD',1)+th('Equipa',1)+th('Valor facturado',1)+th('Markup (est.)',1)+th('Resultado com equipa (est.)',1)+'</tr></thead><tbody>'
+      +'<table style="table-layout:fixed;"><colgroup><col style="width:11%"><col style="width:27%"><col style="width:6%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:12%"></colgroup>'   // B104: o Evento com largura
+      +'<thead><tr>'+th('Data')+th('Evento')+th('Orç.',1)+th('Custo SUD',1)+th('Equipa',1)+th('Valor facturado',1)+th('Markup (est.)',1)+th('Resultado com equipa (est.)',1)+'</tr></thead><tbody>'
       +_pe.map(function(x){return '<tr>'
         +'<td style="padding:8px;border-bottom:1px solid '+P.border+';font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;color:'+P.ts+';white-space:nowrap;">'+(x.data?fmtDate(x.data):'—')+'</td>'
         +(x.sem?'<td style="padding:8px;border-bottom:1px solid '+P.border+';font-size:10.5px;color:'+P.ts+';font-style:italic;">'+_esc(x.nome)+' · sem evento ligado</td>'
@@ -18820,7 +18786,7 @@ function exportRelatorioPDF(ano){
   subp+='</div>';
 
   // ---- EQUIPAMENTO & MANUTENÇÃO ----
-  var manp=sec('Equipamento & manutenção');
+  var manp=sec('Equipamento & manutenção').replace('<div class="sec">','<div class="sec" style="break-inside:avoid;page-break-inside:avoid;">');   // B104: os cartões partiam-se entre folhas
   manp+='<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:18px;">';
   manp+=kpi('Manutenção SUD',fe(custoManSUD),histAno.length+' processos',P.rd);
   manp+=kpi('Manutenção externa',fe(custoManExt),meAno.length+' serviços',P.am);
