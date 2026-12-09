@@ -18969,7 +18969,7 @@ function exportRelatorioPDF(ano){
   ph+='<style>*{margin:0;padding:0;box-sizing:border-box;}'
     +'body{font-family:\'IBM Plex Sans\',Arial,sans-serif;background:#fff;color:'+P.tp+';-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
     +'.page{position:relative;width:210mm;background:#fff;}'
-    +'.capa{height:297mm;overflow:hidden;page-break-after:always;}'   /* B92: capa com posições fixas */
+    +'.capa{height:297mm;overflow:hidden;page-break-after:always;page:capa;}'   // B107: a capa é uma página com nome (sem margem, sem número)   /* B92: capa com posições fixas */
     // centro ÓPTICO: uma composição centrada a régua parece sempre baixa de mais
     +'.capa-bloco{transform:translateY(-6%);}'
     +'.corpo{padding:0 16mm;}'
@@ -18994,7 +18994,9 @@ function exportRelatorioPDF(ano){
     // da moldura .pw — que contem o documento inteiro — e a 1a folha sairia so
     // com o cabecalho. Ja aconteceu no PDF dos orcamentos.
     +'.sec tbody tr{break-inside:avoid;page-break-inside:avoid;}'
-    +'@page{size:A4 portrait;margin:0;}'
+    /* B107: número de página no fundo de cada folha do corpo, pelo browser (counter(page) / counter(pages)). */
+    +'@page{size:A4 portrait;margin:0 0 8mm 0;@bottom-center{content:counter(page) " / " counter(pages);font-family:\'IBM Plex Mono\',monospace;font-size:8px;letter-spacing:.1em;color:'+P.td+';vertical-align:top;padding-top:1mm;}}'
+    +'@page capa{margin:0;@bottom-center{content:none;}}'
     +'</style></head><body>'+body+'</body></html>';
   var w=window.open('','_blank');
   if(!w){ if(typeof showToast!=='undefined')showToast('Permite pop-ups para gerar o PDF.','err'); return; }
