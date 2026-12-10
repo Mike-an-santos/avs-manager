@@ -1114,6 +1114,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 #toast-c .toast.show{opacity:1;transform:translateY(0);}
 #toast-c .toast-ok{border-left-color:var(--gnf);}
 #toast-c .toast-err{border-left-color:var(--rdf);}
+#toast-c .toast-warn{border-left-color:var(--amf);}
 
 /* BARRAS DE FORNECEDOR — mais finas. Sobreposicao por maior especificidade (#id .classe),
    sem tocar na regra .orc-card original. So a lista de fornecedores usa esta classe. */
@@ -5653,6 +5654,21 @@ function dashAlertasDados(itens,orcs,agora){
     semData:resto.filter(function(m){return !m.data;})
   };
 }
+/* B113: «Dados em falta» — o que falta preencher para os números do ano estarem certos. Só conta (nunca guarda):
+   eventos já realizados sem mapa de técnicos (a mesma lista do «A ter em conta» do relatório: avsCompute) e
+   orçamentos adjudicados sem evento ligado (orcSemEvento). */
+function dashDadosEmFalta(agora){
+  var hj=localDate(agora), ano=parseInt(hj.slice(0,4),10), semMapa=0, soltos=[];
+  try{var a=(typeof avsCompute==='function')?avsCompute(ano):null;
+    semMapa=(a&&a.eventos)?a.eventos.filter(function(e){return !(e.rh>0);}).length:0;}catch(e){}
+  try{soltos=(typeof DB_ORC!=='undefined'?DB_ORC:[]).filter(function(o){
+    return o&&o.estado==='Adjudicado'&&(typeof orcSemEvento==='function')&&orcSemEvento(o);});}catch(e){}
+  return {semMapa:semMapa,soltos:soltos};
+}
+function dashAbrirMapaTec(){
+  gp('rh',document.querySelector('.nb[onclick*="gp(\'rh\'"]'));
+  try{gt('rh-ms',document.getElementById('snb-rh-ms'),'sn-rh');}catch(e){}
+}
 function dashAlertas(agora){
   var el=document.getElementById('dash-lem'); if(!el) return;
   var A=dashAlertasDados(manI,(typeof DB_ORC!=='undefined'?DB_ORC:[]),agora);
@@ -5679,9 +5695,17 @@ function dashAlertas(agora){
     +'<div class="dsh-ac"><div class="dsh-at">'+n+(n===1?' orçamento em aberto':' orçamentos em aberto')+'</div>'
     +'<div class="dsh-as">'+A.orcs.slice(0,4).map(function(o){return psEsc((o.num||'')+(o.evento?' '+o.evento:''));}).join(' · ')+(n>4?' · …':'')+'</div></div>'
     +'<span class="dsh-ir">Orçamentos →</span></div>'):'';
-  var nT=A.tratar.length+(n?1:0), out='';
+  var DF=dashDadosEmFalta(agora), dfLinhas='';
+  if(DF.semMapa)dfLinhas+='<div class="dsh-al" onclick="dashAbrirMapaTec()"><span class="dsh-ap" style="background:var(--amf);"></span>'
+    +'<div class="dsh-ac"><div class="dsh-at">'+DF.semMapa+(DF.semMapa===1?' evento realizado sem mapa de técnicos':' eventos realizados sem mapa de técnicos')+'</div>'
+    +'<div class="dsh-as">Dados em falta · o custo por diária conta-os sem equipa</div></div><span class="dsh-ir">Mapa de serviços →</span></div>';
+  if(DF.soltos.length)dfLinhas+='<div class="dsh-al" onclick="dashAlertaAbrirOrc()"><span class="dsh-ap" style="background:var(--amf);"></span>'
+    +'<div class="dsh-ac"><div class="dsh-at">'+DF.soltos.length+(DF.soltos.length===1?' orçamento adjudicado sem evento ligado':' orçamentos adjudicados sem evento ligado')+'</div>'
+    +'<div class="dsh-as">Dados em falta · '+DF.soltos.slice(0,4).map(function(o){return psEsc(o.num||'');}).join(' · ')+(DF.soltos.length>4?' · …':'')+'</div></div>'
+    +'<span class="dsh-ir">Orçamentos →</span></div>';
+  var nT=A.tratar.length+(n?1:0)+(dfLinhas?1:0), out='';
   /* B73: sem o subtítulo «A tratar» — o que é urgente já se distingue sozinho, no topo. */
-  if(nT) out+=A.tratar.map(linha).join('')+orcLinha;
+  if(nT) out+=A.tratar.map(linha).join('')+orcLinha+dfLinhas;
   if(A.semana.length+A.tarde.length+A.semData.length){
     out+='<div class="dsh-sec'+(nT?' ag':'')+'">Agenda</div>';
     if(A.semana.length) out+='<div class="dsh-grp">Esta semana</div>'+A.semana.map(linha).join('');
@@ -6098,18 +6122,8 @@ function sCI(){
     const _dias=(_ate&&_ate>data)?calDiasEntre(data,_ate):[data];
     // Evento: cria ficha + linha mapa, NÃO adiciona a manI (evita duplicado no calendário)
     const desc=document.getElementById('mci-de').value.trim();
-    const evId=nid++;
-    evs.push({id:evId,cliente:ti,pax:'—',tipo:'Evento',piso:'—',notas:'',dataISO:data,dataDisplay:data,multi:false,cancelado:false,provavel:false,beo:null,beoby:null,contacto:null,empresa:'—',obs:desc,agenda:[],av:[],palco:[],plantas:[],anexos:[],_manual:true});
-    if(_dias.length>1){ const _ne=evs.find(x=>x.id===evId); if(_ne){ _ne.dias=_dias.slice(); _ne.multi=true; } }
-    evs.sort((a,b)=>(a.dataISO||'9999').localeCompare(b.dataISO||'9999'));
-    _dias.forEach(function(_d){
-      mapaRows.push({id:nid++,tipo:'ev',data:_d,evento:ti,evId:evId,beo:'',slots:[
-        {func:'Luz',nome:'',hIn:'09:00',hOut:'21:00'},
-        {func:'Audio',nome:'',hIn:'09:00',hOut:'21:00'},
-        {func:'Video',nome:'',hIn:'09:00',hOut:'21:00'}
-      ]});
-    });
-    mapaRows.sort((a,b)=>(a.data||'9999').localeCompare(b.data||'9999'));
+    /* B113: a porta única (evCriar) — o evento, uma linha do Mapa de técnicos por diária, por ordem de data. */
+    evCriar({nome:ti,data:data,dias:_dias,obs:desc});
     // Ajustar intervalo do mapa para incluir a nova data
     const fromEl=document.getElementById('ms-from');
     const toEl=document.getElementById('ms-to');
@@ -8186,7 +8200,7 @@ function paRender(){
       +'<div class="pa-ac"><button class="pa-b2" onclick="paRegrasAbrir()">Mudar em Regras do ano ›</button></div>';
   }else if(paPasso===3){
     var tr=paTransicao();
-    h='<p>Orçamentos escritos em '+A+' para eventos de '+N+'. Por defeito ficam com as regras de '+A+' (IVA e markup). Escolhe os que passam às de '+N+'.</p>'
+    h='<p>Orçamentos escritos em '+A+' para eventos de '+N+'. Por defeito ficam com o markup de '+A+'; o IVA é sempre o do ano do evento. Escolhe os que passam ao markup de '+N+'.</p>'
       +(tr.length?('<table class="pa-tab">'+tr.map(function(o){
         var em=anoDoOrc(o)===N;
         return '<tr><td><b>'+_esc(o.num||'')+'</b> '+_esc(o.evento||'')+'<br><small>evento a '+_esc(orcDataEvento(o)||'')+'</small></td>'
@@ -8653,16 +8667,34 @@ function beoPendRender(){
    em lote; com o painel "por associar" a poder criar tambem, passavam a ser duas
    copias da mesma regra — e este projeto ja foi mordido quatro vezes por isso.
    Um sitio so. Devolve o id do evento criado. (2026-09-11) */
+/* B113: UMA porta para criar um evento novo — o Calendário (sCI) e a BEO (_beoCriarEvento) passam por aqui.
+   Cria o evento e uma linha do Mapa de técnicos por diária, e deixa as listas por ordem de data. Até chegar a BEO,
+   o que está no Calendário é provisório (Mike, 2026-12-04): o que importa é a data. Devolve o id. */
+function evCriar(p){
+  var dias=(Array.isArray(p.dias)&&p.dias.length)?p.dias.slice():[p.data];
+  var iso=p.data||dias[0], evId=nid++;
+  var ev={id:evId,cliente:p.nome,pax:'\u2014',tipo:'Evento',piso:(p.piso||'\u2014'),notas:'',dataISO:iso,
+    dataDisplay:(p.dataDisplay||iso),multi:dias.length>1,cancelado:false,provavel:false,beo:(p.beo||null),beoby:(p.beoby||null),
+    contacto:null,empresa:'\u2014',obs:(p.obs||''),agenda:[],av:[],palco:[],plantas:[],anexos:[]};
+  if(dias.length>1||p.comDias)ev.dias=dias;
+  if(p.origem==='beo')ev._origem='beo'; else ev._manual=true;
+  evs.push(ev);
+  evs.sort(function(a,b){return (a.dataISO||'9999').localeCompare(b.dataISO||'9999');});
+  dias.forEach(function(_d){
+    mapaRows.push({id:nid++,tipo:'ev',data:_d,evento:p.nome,evId:evId,beo:(p.beo||''),slots:[
+      {func:'Luz',nome:'',hIn:'09:00',hOut:'21:00'},
+      {func:'Audio',nome:'',hIn:'09:00',hOut:'21:00'},
+      {func:'Video',nome:'',hIn:'09:00',hOut:'21:00'}
+    ]});
+  });
+  mapaRows.sort(function(a,b){return (a.data||'9999').localeCompare(b.data||'9999');});
+  return evId;
+}
 function _beoCriarEvento(d,iso,beoRef,obsTxt){
   var dd=iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4);
-  var evId=nid++;
-  evs.push({id:evId,cliente:d.nome,pax:'\u2014',tipo:'Evento',piso:(d.piso||'\u2014'),notas:'',dataISO:iso,dataDisplay:(Array.isArray(d.dias)&&d.dias.length>1?(((''+(d.data||'')).trim())||dd):dd),multi:(Array.isArray(d.dias)&&d.dias.length>1),dias:(Array.isArray(d.dias)&&d.dias.length?d.dias.slice():[iso]),cancelado:false,provavel:false,beo:beoRef,beoby:'PDF-SUD',contacto:null,empresa:'\u2014',obs:obsTxt||'',agenda:[],av:[],palco:[],plantas:[],anexos:[],_origem:'beo'});
-  mapaRows.push({id:nid++,tipo:'ev',data:iso,evento:d.nome,evId:evId,beo:beoRef,slots:[
-    {func:'Luz',nome:'',hIn:'09:00',hOut:'21:00'},
-    {func:'Audio',nome:'',hIn:'09:00',hOut:'21:00'},
-    {func:'Video',nome:'',hIn:'09:00',hOut:'21:00'}
-  ]});
-  return evId;
+  var _mult=Array.isArray(d.dias)&&d.dias.length>1;
+  return evCriar({nome:d.nome,data:iso,dias:(Array.isArray(d.dias)&&d.dias.length?d.dias:[iso]),comDias:true,piso:d.piso,
+    dataDisplay:(_mult?(((''+(d.data||'')).trim())||dd):dd),beo:beoRef,beoby:'PDF-SUD',obs:obsTxt||'',origem:'beo'});   // B113: a porta única
 }
 function _beoAplicarEm(e,d,beoRef,obsTxt,forcar){
   if(obsTxt){
@@ -12327,7 +12359,19 @@ function delPrec(){
 // ============================================================
 // TRACKING
 // ============================================================
+/* B113: adjudicar um orçamento sem evento ligado avisa — não bloqueia (a regra de sempre: avisar, não bloquear).
+   Sem evento, conta pela data escrita; com o evento apagado, não conta nos mapas (regra Y). */
+function orcAvisoSemEvento(o,estado){
+  if(!o||(estado||o.estado)!=='Adjudicado')return false;
+  var s=(typeof orcSemEvento==='function')?orcSemEvento(o):'';
+  if(!s)return false;
+  if(typeof showToast==='function')showToast(s==='desligado'
+    ?'Adjudicado, mas o evento deste orçamento foi apagado — não conta nos mapas até o ligares a outro.'
+    :'Adjudicado sem evento ligado — conta pela data escrita. Liga-o ao evento para contar no dia certo.','warn');
+  return true;
+}
 function oc_setEstadoOrc(id,est){const o=DB_ORC.find(x=>x.id===id);if(o){o.estado=est;
+  if(est==='Adjudicado')orcAvisoSemEvento(o,est);   // B113
   /* B80: o estado muda-se na lista de Orçamentos (era no Tracking) e grava-se logo. */
   if(typeof autosaveLigado==='function'&&autosaveLigado()&&typeof autosaveGuardar==='function'){try{autosaveGuardar();}catch(e){}}
   oc_rOrcList();rMapa();}}
@@ -12889,7 +12933,7 @@ function renderEditor(){
         <div><label class="oe-lbl">Data do evento</label><input type="date" id="oe-data-ev" class="oe-f" value="${orcSel.dataEvento||''}"></div>
         <div><label class="oe-lbl">Data do orçamento</label><input type="date" id="oe-data" class="oe-f" value="${orcSel.data||''}"></div>
         <div><label class="oe-lbl">Estado</label>
-          <select id="oe-estado" class="oe-f">${ESTADOS.map(e=>`<option value="${e}"${e===orcSel.estado?' selected':''}>${e}</option>`).join('')}</select>
+          <select id="oe-estado" class="oe-f" onchange="orcAvisoSemEvento(orcSel,this.value)">${ESTADOS.map(e=>`<option value="${e}"${e===orcSel.estado?' selected':''}>${e}</option>`).join('')}</select>
         </div>
         <div><label class="oe-lbl">Estatuto</label>
           <div style="display:flex;gap:6px;">
@@ -13198,7 +13242,7 @@ function orcCalc(o){
      poria os numeros do ano a zero (regra I: avisar, nao bloquear). */
   var mk=o.markup||0, mkVal=baseForn*mk/100;   // ESTIMATIVA — so para dentro da app
   var semIva=base;                         // total do orcamento, s/ IVA (real)
-  var taxaIva=cfgDoOrc(o).iva;             // taxa do ano do orcamento
+  var taxaIva=(typeof ivaDoOrc==='function')?ivaDoOrc(o):cfgDoOrc(o).iva;   // B113: o IVA do ano civil do evento
   var iva=semIva*taxaIva/100;              // IVA sobre os numeros reais
   // `resultado` continua a ser markup − Custo SUD: e a relacao que o Mike quer
   // ver (uma estimativa contra um numero real) e nada esta a ser adulterado.
@@ -13942,6 +13986,15 @@ function anoDoOrc(o){
   return a||new Date().getFullYear();
 }
 function cfgDoOrc(o){return cfgDoAno(anoDoOrc(o));}
+/* B113 (Mike, 2026-12-07): «o iva formalizado na transição de anos será para esse ano civil». O IVA de um
+   orçamento é o do ano civil do EVENTO (orcDataEvento: o evento ligado → a data do evento escrita → a data do
+   orçamento). O markup (escalões) continua pelo ano do documento — ou pelo que a Passagem de ano escolheu (regra J). */
+function anoIvaDoOrc(o){
+  var d=(typeof orcDataEvento==='function')?orcDataEvento(o):((o&&o.data)||'');
+  var a=parseInt(String(d||'').slice(0,4),10);
+  return a||anoDoOrc(o);
+}
+function ivaDoOrc(o){return cfgDoAno(anoIvaDoOrc(o)).iva;}
 /* Materializa as regras do ano quando se comeca a editar: copia as herdadas para
    esse ano, para a edicao nao respingar para os anos anteriores. */
 function cfgGarantirAno(ano){
@@ -14292,6 +14345,26 @@ function initYSel(id,years){
   el.innerHTML=years.map(function(y){return'<option value="'+y+'"'+(y===prev?' selected':'')+'>'+y+'</option>';}).join('');
 }
 
+/* B113: barras com sinal — os positivos sobem a verde, os negativos descem a vermelho a partir de uma linha do
+   zero. Para os resultados (que podem ser negativos); o renderBars de sempre fica para o resto. */
+function renderBarsSinal(wId,lId,data){
+  var el=document.getElementById(wId);var ll=document.getElementById(lId);if(!el)return;
+  var mp=Math.max.apply(null,data.map(function(d){return Math.max(0,d.val||0);}).concat([0]));
+  var mn=Math.max.apply(null,data.map(function(d){return Math.max(0,-(d.val||0));}).concat([0]));
+  var tot=(mp+mn)||1, H=112, hp=Math.round(H*mp/tot), hn=H-hp;
+  var rot=function(d){return '<div style="font-size:8px;color:var(--ts);font-family:var(--mono);text-align:center;white-space:nowrap;">'+d.short+'</div>';};
+  el.innerHTML=data.map(function(d){
+    var v=d.val||0, hb=Math.max(v?2:0,Math.round(Math.abs(v)/tot*H));
+    return '<div class="bar-col" style="display:flex;flex-direction:column;align-self:stretch;">'
+      +'<div style="height:'+(hp+12)+'px;display:flex;flex-direction:column;justify-content:flex-end;">'
+        +(v>0?rot(d)+'<div class="bar" style="height:'+hb+'px;background:var(--gnf);opacity:.9;margin-top:2px;"></div>':'')+'</div>'
+      +'<div style="height:1px;background:var(--border);"></div>'
+      +'<div style="height:'+(hn+12)+'px;display:flex;flex-direction:column;justify-content:flex-start;">'
+        +(v<0?'<div class="bar" style="height:'+hb+'px;background:var(--rdf);opacity:.9;border-radius:0 0 3px 3px;margin-bottom:2px;"></div>'+rot(d):'')+'</div>'
+      +'</div>';
+  }).join('');
+  if(ll)ll.innerHTML=data.map(function(d){return'<div style="flex:1;text-align:center;font-size:8px;color:var(--td);font-family:var(--mono);">'+d.label+'</div>';}).join('');
+}
 function renderBars(wId,lId,data,color){
   var el=document.getElementById(wId);var ll=document.getElementById(lId);if(!el)return;
   var max=Math.max.apply(null,data.map(function(d){return d.val||0;}).concat([1]));
@@ -14695,13 +14768,13 @@ function drillEvento(orcId){
   if(o.linhas&&o.linhas.length){
     var lc=document.createElement('div');lc.className='card';
     lc.innerHTML='<div class="ct">Artigos <div class="ctl"></div></div>'
-      +'<table><thead><tr><th>Descrição</th><th class="ar">Qtd</th><th class="ar">Preço unit.</th><th class="ar">Total s/IVA</th><th class="ar">c/IVA ('+((typeof cfgDoOrc==='function')?(cfgDoOrc(o).iva||0):((CFG&&CFG.iva)||0))+'%)</th></tr></thead><tbody>'
+      +'<table><thead><tr><th>Descrição</th><th class="ar">Qtd</th><th class="ar">Preço unit.</th><th class="ar">Total s/IVA</th><th class="ar">c/IVA ('+((typeof ivaDoOrc==='function')?(ivaDoOrc(o)||0):((CFG&&CFG.iva)||0))+'%)</th></tr></thead><tbody>'
       +o.linhas.filter(function(l){return l.desc;}).map(function(l){
         /* REGRA J — o IVA e do ANO do orcamento, nunca um numero escrito aqui.
            Estava 23 a mao: um orcamento de um ano com outra taxa mostrava, neste
            ecra interno, uma coluna que nenhum documento confirmava. */
         var sv=l.qty*(l.preco||0);var mk2=1+(o.markup||0)/100;
-        var _iva=(typeof cfgDoOrc==='function')?(cfgDoOrc(o).iva||0):((CFG&&CFG.iva)||0);
+        var _iva=(typeof ivaDoOrc==='function')?(ivaDoOrc(o)||0):((CFG&&CFG.iva)||0);
         var cv=sv*mk2*(1+_iva/100);
         return'<tr><td>'+l.desc+'</td><td class="ar">'+l.qty+'</td><td class="ar" style="font-family:var(--mono);">'+fmtEur(l.preco||0)+'</td><td class="val-c">'+fmtEur(sv)+'</td><td style="color:var(--td);font-family:var(--mono);text-align:right;">'+fmtEur(cv)+'</td></tr>';
       }).join('')+'</tbody></table>';
@@ -18133,7 +18206,7 @@ function rRel(){
         +'<div class="bar-wrap" id="rel-bar-res"></div><div style="display:flex;gap:4px;margin-top:6px;" id="rel-bar-res-lbl"></div></div>'
       +'</div>');
     renderBars('rel-bar-rec','rel-bar-rec-lbl',c.byM.map(function(b){return{label:b.m,val:b.venda,short:fmtEurK(b.venda)};}),'var(--copper)');
-    renderBars('rel-bar-res','rel-bar-res-lbl',c.byM.map(function(b){return{label:b.m,val:b.resultado,short:fmtEurK(b.resultado)};}),'var(--gnf)');
+    renderBarsSinal('rel-bar-res','rel-bar-res-lbl',c.byM.map(function(b){return{label:b.m,val:b.resultado,short:fmtEurK(b.resultado)};}));   // B113: os negativos também
   }
 
   /* --- comparativo (B112: o mesmo do PDF — três anos, por diária de evento, com o histórico dos anos
