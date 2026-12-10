@@ -3281,9 +3281,9 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--amf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
-          <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Valor venda, Markup e Custo SUD</div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;"><strong style="color:var(--tp);">Valor venda</strong> — a soma das linhas do orçamento que não são Custo SUD. É o orçamento que <em>tu</em> escreves, com números reais: é o número concreto. &nbsp;<strong style="color:var(--tp);">Markup</strong> — a marcação sobre o valor venda. <strong style="color:var(--amf);">É uma estimativa e só existe dentro da ferramenta:</strong> os escalões dão a percentagem, mas quem calcula e vende é o comercial. <strong style="color:var(--tp);">Não entra no orçamento nem no PDF</strong> — o que sai daqui são os teus números reais. Serve para veres a relação entre o que se estima ganhar e o Custo SUD, que é real. &nbsp;<strong style="color:var(--tp);">Custo SUD</strong> — equipamento extra que alugas a fornecedores por tua conta; é um custo teu, não passa ao cliente.</div></div>
-<div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor venda = Σ linhas <u>não</u> marcadas como Custo SUD &nbsp;(facto)<br>Total do orçamento = Valor sem IVA + IVA &nbsp;(é isto que sai no PDF)<br>Markup = Valor venda × markup% &nbsp;(<u>estimativa</u> — <u>não</u> entra no orçamento)<br>Custo SUD = Σ linhas marcadas como Custo SUD</div></div>
+          <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Valor base, Markup e Custo SUD</div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;"><strong style="color:var(--tp);">Valor base</strong> — a soma das linhas do orçamento que não são Custo SUD. É o orçamento que <em>tu</em> escreves, com números reais: é o número concreto. &nbsp;<strong style="color:var(--tp);">Markup</strong> — a marcação sobre o valor base. <strong style="color:var(--amf);">É uma estimativa e só existe dentro da ferramenta:</strong> os escalões dão a percentagem, mas quem calcula e vende é o comercial. <strong style="color:var(--tp);">Não entra no orçamento nem no PDF</strong> — o que sai daqui são os teus números reais. Serve para veres a relação entre o que se estima ganhar e o Custo SUD, que é real. &nbsp;<strong style="color:var(--tp);">Custo SUD</strong> — equipamento extra que alugas a fornecedores por tua conta; é um custo teu, não passa ao cliente.</div></div>
+<div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor base = Σ linhas <u>não</u> marcadas como Custo SUD &nbsp;(facto)<br>Total do orçamento = Valor sem IVA + IVA &nbsp;(é isto que sai no PDF)<br>Markup = Valor base × markup% &nbsp;(<u>estimativa</u> — <u>não</u> entra no orçamento)<br>Custo SUD = Σ linhas marcadas como Custo SUD</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que NÃO entra</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O <strong style="color:var(--tp);">Custo SUD não entra no valor base</strong>. Não é somado ao que o cliente paga, não é multiplicado pelo markup, e — o que é mais fácil de esquecer — <strong style="color:var(--tp);">não conta para decidir o escalão</strong>. Um orçamento com 900&nbsp;€ faturáveis e 400&nbsp;€ de Custo SUD é um orçamento de 900&nbsp;€ para efeitos de escalão: leva 50%, não 30%.</div></div>
           <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Ajusta-se: os artigos de Custo SUD marcam-se linha a linha em cada orçamento, com o fornecedor ao lado.</div>
         </div>
@@ -3300,7 +3300,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--puf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Relatório anual — como agrega</div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O relatório e os Mapas somam os orçamentos <strong style="color:var(--tp);">adjudicados</strong> (regra F), no mês e no ano <strong style="color:var(--tp);">do evento</strong> (regra Y), e cruzam-nos com os técnicos e o material sublocado. Saem os de eventos <strong style="color:var(--tp);">cancelados ou apagados</strong> (regra X). Os orçamentos com estatuto (Pool, Restaurante…) vão para «Outros fora dos eventos» (regra W). As médias contam só o já realizado (regra V); a média mensal divide pelos meses decorridos.</div></div>
-          <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor venda = Σ linhas facturáveis (adjudicados) — <u>receita de quem fornece</u><br>Venda directa SUD = a parte dessas linhas marcada com o fornecedor SUD &nbsp;(real)<br>Markup = Σ markup dos mesmos &nbsp;(estimativa)<br>Receita SUD = Σ venda directa + Σ markup<br>Resultado SUD (equip.) = Receita SUD − Σ Custo SUD<br>Resultado SUD (total) = equip. − Σ técnicos</div></div>
+          <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Valor base = Σ linhas facturáveis (adjudicados) — <u>receita de quem fornece</u><br>Venda directa SUD = a parte dessas linhas marcada com o fornecedor SUD &nbsp;(real)<br>Markup = Σ markup dos mesmos &nbsp;(estimativa)<br>Receita SUD = Σ venda directa + Σ markup<br>Resultado SUD (equip.) = Receita SUD − Σ Custo SUD<br>Resultado SUD (total) = equip. − Σ técnicos</div></div>
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--amf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
@@ -3308,7 +3308,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Cada linha facturável de um orçamento tem um <strong style="color:var(--tp);">dono</strong>, que vem da ficha de onde o artigo foi escolhido. Isso decide de quem é o dinheiro. &nbsp;<strong style="color:var(--tp);">Linha de um fornecedor</strong> — o que o cliente paga é receita <em>dele</em>; a parte da SUD é o <strong style="color:var(--amf);">markup</strong>, que é estimativa. &nbsp;<strong style="color:var(--tp);">Linha marcada SUD</strong> — é o venue a alugar o seu próprio equipamento: <strong style="color:var(--gnf);">o valor é todo da SUD, e é real</strong>. Não leva markup nenhum, porque não há ninguém no meio.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Venda directa SUD = &Sigma; linhas facturáveis com fornecedor SUD &nbsp;(<u>real</u>)<br>Markup = (valor facturável &minus; venda directa) &times; markup% &nbsp;(<u>estimativa</u>)<br>Receita SUD = Venda directa + Markup</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Um orçamento de 3.800&nbsp;&euro;: 3.000&nbsp;&euro; de serviço de um fornecedor e 800&nbsp;&euro; da tua mesa de som. Com markup de 30%, o markup incide <strong style="color:var(--tp);">só sobre os 3.000</strong> &rarr; <strong style="color:var(--amf);">900&nbsp;&euro; estimados</strong>. Os 800&nbsp;&euro; são <strong style="color:var(--gnf);">teus por inteiro, e reais</strong>. Receita SUD = 1.700&nbsp;&euro;. Se o markup incidisse sobre tudo dava 1.140&nbsp;&euro; — <em>menos</em>, porque estaria a dar-te 30% de uma coisa que é 100% tua.</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que o valor de venda NÃO é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O valor de venda de um orçamento é <strong style="color:var(--tp);">receita de quem fornece</strong>, não da SUD. Nenhuma conta desta ferramenta subtrai custos da SUD ao valor de venda para lhe chamar um ganho da SUD — num orçamento de 1.000&nbsp;&euro; com 80&nbsp;&euro; de aluguer e 300&nbsp;&euro; de técnicos, a SUD ganhou 120&nbsp;&euro; e não 620&nbsp;&euro;.</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que o valor base NÃO é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O valor base de um orçamento é <strong style="color:var(--tp);">receita de quem fornece</strong>, não da SUD. Nenhuma conta desta ferramenta subtrai custos da SUD ao valor base para lhe chamar um ganho da SUD — num orçamento de 1.000&nbsp;&euro; com 80&nbsp;&euro; de aluguer e 300&nbsp;&euro; de técnicos, a SUD ganhou 120&nbsp;&euro; e não 620&nbsp;&euro;.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Linhas sem dono</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Uma linha de <em>Custo SUD</em> sem fornecedor atribuído não entra em nenhum fornecedor: aparece à parte, na métrica <em>Por atribuir</em>. É dinheiro gasto que ainda não sabes a quem pagaste, e fica à vista de propósito. Uma linha <em>facturável</em> sem dono continua a levar markup — é o caso da maioria — mas vale a pena atribuí-la.</div></div>
           <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ O seletor de fornecedor está em <strong style="color:var(--ts);">todas</strong> as linhas do orçamento, não só nas de Custo SUD.</div>
         </div>
@@ -3316,8 +3316,8 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--blf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
           <div style="font-size:15px;font-weight:700;color:var(--tp);margin-bottom:13px;">Rácios e médias</div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Indicadores rápidos que resumem a atividade. São rácios simples dos números explicados acima.</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmulas</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.7;">Taxa de adjudicação = adjudicados ÷ total de orçamentos do ano<br>Valor médio por orçamento = valor facturado ÷ nº de orçamentos adjudicados<br>Resultado SUD (%) = Resultado SUD ÷ receita<br>Média de horas extra = total de horas extra ÷ nº de técnicos</div></div>
-          <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">De 5 orçamentos, 3 adjudicados → <strong style="color:var(--gnf);">taxa = 60%</strong>. Valor venda 3.750 € ÷ 3 adjudicados → <strong style="color:var(--gnf);">ticket médio = 1.250 €</strong>.</div></div>
+          <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmulas</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.7;">Taxa de adjudicação = adjudicados ÷ total de orçamentos do ano<br>Valor médio por orçamento = valor base ÷ nº de orçamentos adjudicados<br>Resultado SUD (%) = Resultado SUD ÷ receita<br>Média de horas extra = total de horas extra ÷ nº de técnicos</div></div>
+          <div style="margin-bottom:0;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">De 5 orçamentos, 3 adjudicados → <strong style="color:var(--gnf);">taxa = 60%</strong>. Valor base 3.750 € ÷ 3 adjudicados → <strong style="color:var(--gnf);">ticket médio = 1.250 €</strong>.</div></div>
         </div>
           </div></div></div>
 
@@ -3402,7 +3402,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <span><span style="color:var(--amf);">■</span> markup</span>
           <span><span style="color:var(--gnf);">■</span> técnicos</span>
         </div>
-        <div style="margin-top:12px;background:var(--navy3);border:1px solid var(--border);border-left:3px solid var(--amf);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ts);line-height:1.55;">⚠ O <strong style="color:var(--tp);">Custo SUD</strong> (e os técnicos) <strong style="color:var(--tp);">nunca entram no preço ao cliente</strong> — vivem só na análise interna. O orçamento que sai daqui leva <strong style="color:var(--tp);">só os teus números reais</strong>: valor venda, mais IVA. O <strong style="color:var(--amf);">markup não entra no documento</strong> — é uma estimativa que vive dentro da ferramenta, para veres a relação com o Custo SUD. Quem o calcula e vende é o comercial.<br><span style="color:var(--td);">E reparte-se por <strong style="color:var(--tp);">diária</strong>, não por evento: um congresso de três dias é <em>um</em> evento e <em>três</em> diárias, e é ao dia que o custo se conta.</span></div>
+        <div style="margin-top:12px;background:var(--navy3);border:1px solid var(--border);border-left:3px solid var(--amf);border-radius:8px;padding:9px 12px;font-size:11.5px;color:var(--ts);line-height:1.55;">⚠ O <strong style="color:var(--tp);">Custo SUD</strong> (e os técnicos) <strong style="color:var(--tp);">nunca entram no preço ao cliente</strong> — vivem só na análise interna. O orçamento que sai daqui leva <strong style="color:var(--tp);">só os teus números reais</strong>: valor base, mais IVA. O <strong style="color:var(--amf);">markup não entra no documento</strong> — é uma estimativa que vive dentro da ferramenta, para veres a relação com o Custo SUD. Quem o calcula e vende é o comercial.<br><span style="color:var(--td);">E reparte-se por <strong style="color:var(--tp);">diária</strong>, não por evento: um congresso de três dias é <em>um</em> evento e <em>três</em> diárias, e é ao dia que o custo se conta.</span></div>
       </div>
 
       <div style="background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:20px 18px 14px;max-width:880px;margin-top:16px;">
@@ -3696,7 +3696,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <table>
           <thead><tr>
             <th>Nº</th><th>Data</th><th>Fornecedor / Evento</th>
-            <th>Valor venda</th><th>Markup (est.)</th><th>Custo SUD</th><th>Resultado SUD</th><th>Estado</th>
+            <th>Valor base</th><th>Markup (est.)</th><th>Custo SUD</th><th>Resultado SUD</th><th>Estado</th>
           </tr></thead>
           <tbody id="mapa-tbody"></tbody>
         </table>
@@ -3830,7 +3830,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
 <div class="tab on" id="m_tab-analise">
   <div class="sh" style="margin-bottom:8px;flex-wrap:wrap;gap:12px;">
-    <div class="st">O ano<span class="mp-conta" id="an-conta"></span><div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">Valor venda, markup, custos e resultado — o que os orçamentos adjudicados dizem sobre o ano</div></div>
+    <div class="st">O ano<span class="mp-conta" id="an-conta"></span><div style="font-size:11px;font-weight:400;color:var(--td);margin-top:3px;">Valor base, markup, custos e resultado — o que os orçamentos adjudicados dizem sobre o ano</div></div>
     <select class="year-sel mp-ano-velho" id="an-ano" onchange="rAnalise()"></select>
   </div>
   <!-- B16 (2026-09-23): "O ano" fica só com os caixotes — sem gráficos
@@ -4021,12 +4021,12 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         </div>
       </div>
       <div class="fi" id="os-cv-mk-bloco" style="margin-top:10px;display:none;">
-        <label>Valor de venda (automática)</label>
+        <label>Valor base (automático)</label>
         <input id="os-cv-venda" readonly>
         <label style="margin-top:10px;display:block;">Markup (estimativa)<span class="est">est.</span></label>
         <input id="os-cv-markup" readonly>
         <div class="cv-mk-nota">Pelos escalões de markup em vigor no ano do serviço — a mesma
-          conta dos fornecedores nos orçamentos. Não entra no valor de venda nem em documento
+          conta dos fornecedores nos orçamentos. Não entra no valor base nem em documento
           nenhum, é só para teres uma ideia.</div>
       </div>
       <div class="os-novo-sep"><span>Técnicos</span><div class="l"></div></div>
@@ -4403,7 +4403,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
     <div id="vv-lista">
       <div class="cpd-hdr">
         <div>
-          <div class="cpd-titulo">Valor venda — detalhe</div>
+          <div class="cpd-titulo">Valor base — detalhe</div>
           <div class="cpd-sub" id="vv-sub">—</div>
         </div>
         <div class="cpd-filtros-topo">
@@ -4441,7 +4441,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
 
       <div class="cpd-resumo">
         <div><div class="rl">Adjudicados</div><div class="rv" id="vv-r-n">—</div></div>
-        <div class="rc-c"><div class="rl cor-c">Valor venda</div><div class="rv cor-c" id="vv-r-venda">—</div></div>
+        <div class="rc-c"><div class="rl cor-c">Valor base</div><div class="rv cor-c" id="vv-r-venda">—</div></div>
         <div class="rc-h"><div class="rl cor-h">Markup (est.)</div><div class="rv cor-h" id="vv-r-markup">—</div></div>
         <div class="rc-vd"><div class="rl cor-vd">Venda directa</div><div class="rv cor-vd" id="vv-r-vendadirecta">—</div></div>
         <div class="rc-s"><div class="rl cor-s">Custo SUD</div><div class="rv cor-s" id="vv-r-custosud">—</div></div>
@@ -4465,7 +4465,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
             <th onclick="vvOrdenar('data')">Data<span class="seta" id="vv-cs-data"></span></th>
             <th onclick="vvOrdenar('num')">Nº orçamento<span class="seta" id="vv-cs-num"></span></th>
             <th onclick="vvOrdenar('nome')">Evento / Cliente<span class="seta" id="vv-cs-nome"></span></th>
-            <th class="ar" onclick="vvOrdenar('venda')">Valor venda<span class="seta" id="vv-cs-venda"></span></th>
+            <th class="ar" onclick="vvOrdenar('venda')">Valor base<span class="seta" id="vv-cs-venda"></span></th>
             <th class="ar" onclick="vvOrdenar('pct')">% aplicado<span class="seta" id="vv-cs-pct"></span></th>
             <th class="ar" onclick="vvOrdenar('markup')">Markup (est.)<span class="seta" id="vv-cs-markup"></span></th>
             <th class="ar cor-vd" onclick="vvOrdenar('vendadirecta')">Venda directa<span class="seta" id="vv-cs-vendadirecta"></span></th>
@@ -4502,7 +4502,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       </div>
 
       <div class="cpd-resumo">
-        <div class="rc-c"><div class="rl cor-c">Valor venda</div><div class="rv cor-c" id="vd-venda">—</div></div>
+        <div class="rc-c"><div class="rl cor-c">Valor base</div><div class="rv cor-c" id="vd-venda">—</div></div>
         <div><div class="rl" style="color:var(--cl);">% aplicado</div><div class="rv" id="vd-pct">—</div></div>
         <div class="rc-h"><div class="rl cor-h">Markup (est.)</div><div class="rv cor-h" id="vd-markup">—</div></div>
         <div class="rc-vd"><div class="rl cor-vd">Venda directa</div><div class="rv cor-vd" id="vd-vendadirecta">—</div></div>
@@ -4667,13 +4667,13 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <div class="cpd-resumo">
         <div><div class="rl">Estatutos</div><div class="rv" id="ou-r-n">—</div></div>
         <div class="rc-s"><div class="rl cor-s">Custo SUD</div><div class="rv cor-s" id="ou-r-custo">—</div></div>
-        <div class="rc-c"><div class="rl cor-c">Valor venda</div><div class="rv cor-c" id="ou-r-venda">—</div></div>
+        <div class="rc-c"><div class="rl cor-c">Valor base</div><div class="rv cor-c" id="ou-r-venda">—</div></div>
         <div class="rc-h"><div class="rl cor-h">Markup</div><div class="rv cor-h" id="ou-r-markup">—</div></div>
       </div>
       <table id="tb-ou">
         <thead><tr>
           <th>Estatuto</th><th>Serviços</th><th>Orçamentos</th>
-          <th class="cor-s">Custo SUD</th><th class="cor-c">Valor venda</th><th class="cor-h">Markup</th>
+          <th class="cor-s">Custo SUD</th><th class="cor-c">Valor base</th><th class="cor-h">Markup</th>
         </tr></thead>
         <tbody id="tb-ou-body"></tbody>
         <tfoot><tr>
@@ -4687,7 +4687,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
       <div class="cpd-resumo">
         <div><div class="rl">Itens</div><div class="rv" id="ou-d-n">—</div></div>
         <div class="rc-s"><div class="rl cor-s">Custo SUD</div><div class="rv cor-s" id="ou-d-custo">—</div></div>
-        <div class="rc-c"><div class="rl cor-c">Valor venda</div><div class="rv cor-c" id="ou-d-venda">—</div></div>
+        <div class="rc-c"><div class="rl cor-c">Valor base</div><div class="rv cor-c" id="ou-d-venda">—</div></div>
         <div class="rc-h"><div class="rl cor-h">Markup</div><div class="rv cor-h" id="ou-d-markup">—</div></div>
       </div>
       <div id="ou-d-corpo"></div>
@@ -13659,7 +13659,7 @@ function rMapa(){
     const _taxa=_todosAno.length?Math.round(_adjAno.length/_todosAno.length*100):0;
     met.innerHTML=`
       <div class="metric"><div class="ml">Orçamentos no mapa</div><div class="mv">${orcsBarras.length}</div><div class="ms">de ${_todosAno.length} · <b style="color:var(--gnf);">${_taxa}%</b> adjudicados</div></div>
-      <div class="metric real"><div class="ml">Valor venda</div><div class="mv">${fmtEur(tv)}</div></div>
+      <div class="metric real"><div class="ml">Valor base</div><div class="mv">${fmtEur(tv)}</div></div>
       <div class="metric"><div class="ml">Markup ${EST}</div><div class="mv" style="color:var(--amf);">${fmtEur(tmk)}</div></div>
       <div class="metric"><div class="ml">Custo SUD</div><div class="mv" style="color:var(--rdf);">${fmtEur(tc)}</div></div>
       <div class="metric"><div class="ml">Resultado SUD ${EST}</div><div class="mv" style="color:${tm>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(tm)}</div></div>
@@ -13702,7 +13702,7 @@ function rMapa(){
   /* Sem esta linha o Markup e o Resultado SUD passavam por factos como os
      outros — e nao sao: o escalao propoe, quem vende e o comercial. */
   const notaEl=document.getElementById('mapa-nota');
-  if(notaEl)notaEl.innerHTML='<b>Valor venda</b> é o orçamento tal como o escreveste. '
+  if(notaEl)notaEl.innerHTML='<b>Valor base</b> é o orçamento tal como o escreveste. '
     +'<b>Markup</b> e <b>Resultado SUD</b> são estimativas: seguem os escalões em vigor, '
     +'mas quem vende é o comercial e o valor real pode variar.';
 
@@ -13726,7 +13726,7 @@ function rMapa(){
         <div style="font-size:15px;font-weight:700;color:var(--cl);font-family:var(--mono);">${y}</div>
         <div style="display:flex;gap:24px;flex-wrap:wrap;">
           <div><div class="ml">Orçamentos</div><div style="font-size:16px;font-weight:700;">${yo.length}</div></div>
-          <div><div class="ml">Valor venda</div><div style="font-size:16px;font-weight:700;color:var(--cl);">${fmtEur(tv)}</div></div>
+          <div><div class="ml">Valor base</div><div style="font-size:16px;font-weight:700;color:var(--cl);">${fmtEur(tv)}</div></div>
           <div><div class="ml">Markup ${EST}</div><div style="font-size:16px;font-weight:700;color:var(--amf);">${fmtEur(tmkY)}</div></div>
           <div><div class="ml">Custo SUD</div><div style="font-size:16px;font-weight:700;color:var(--rdf);">${fmtEur(tc)}</div></div>
           <div><div class="ml">Resultado SUD ${EST}</div><div style="font-size:16px;font-weight:700;color:${resAno>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(resAno)}</div></div>
@@ -14497,8 +14497,8 @@ function drillReceita(){
      2026-09-22, quando saiu de lá para dar lugar à Venda directa da casa (ver
      maqueta A). O número não desapareceu — é a mesma conta, só que agora ao
      lado dos Adjudicados, de onde sempre saiu. */
-  [{label:'Valor venda',val:fmtEur(venda),sub:'o que foi orçamentado'+(D.compare?D.cmpBadge(venda,prevVenda):''),style:'color:var(--cl)'},
-   {label:'Markup '+EST,val:fmtEur(mkTot),sub:(venda>0?Math.round(mkTot/venda*100)+'% do valor venda':''),style:'color:var(--amf)'},
+  [{label:'Valor base',val:fmtEur(venda),sub:'o que foi orçamentado'+(D.compare?D.cmpBadge(venda,prevVenda):''),style:'color:var(--cl)'},
+   {label:'Markup '+EST,val:fmtEur(mkTot),sub:(venda>0?Math.round(mkTot/venda*100)+'% do valor base':''),style:'color:var(--amf)'},
    {label:'Adjudicados',val:adj.length,sub:'de '+orcs.length+' total'},
    {label:'Taxa de adjudicação',val:(orcs.length?Math.round(adj.length/orcs.length*100):0)+'%',sub:adj.length+' de '+orcs.length+' orçamentos'},
    {label:'Valor médio por orçamento',val:fmtEur(adj.length?venda/adj.length:0),sub:'sem markup'},
@@ -14507,7 +14507,7 @@ function drillReceita(){
   ct.appendChild(mg);
   // Bar chart
   var bc=document.createElement('div');bc.className='card';bc.style.marginBottom='20px';
-  bc.innerHTML='<div class="ct">Valor venda por mês '+D.year+' <div class="ctl"></div></div>'
+  bc.innerHTML='<div class="ct">Valor base por mês '+D.year+' <div class="ctl"></div></div>'
     +'<div class="bar-wrap" id="dr-bar"></div><div style="display:flex;gap:4px;margin-top:6px;" id="dr-bar-lbl"></div>';
   ct.appendChild(bc);
   var byM=MES.map(function(m,i){
@@ -14656,7 +14656,7 @@ function drillEvento(orcId){
     +'<div class="g2" style="margin-bottom:0;"></div></div>';
   ct.appendChild(hdr);
   var mg2=hdr.querySelector('.g2');
-  [{label:'Valor venda',val:fmtEur(orcVenda(o)),sub:'o que foi orçamentado',style:'color:var(--cl)'},
+  [{label:'Valor base',val:fmtEur(orcVenda(o)),sub:'o que foi orçamentado',style:'color:var(--cl)'},
    {label:'Markup '+EST,val:fmtEur(mk),sub:(o.markup||0)+'%',style:'color:var(--amf)'},
    {label:'Custo SUD',val:fmtEur(o.custo||0),style:'color:var(--rdf)'},
    {label:'Resultado SUD '+EST,val:fmtEur(mg),style:mg>=0?'color:var(--gnf)':'color:var(--rdf)'},
@@ -15404,7 +15404,7 @@ function anDestaqueRenderTabela(c){
   return '<div class="mtc-top" style="margin-bottom:9px;"><span class="mtc-ic" style="width:30px;height:30px;background:'+c.wash2+';color:'+c.mk+';">'
       +'<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">'+DASH_ICONES[c.icone]+'</svg></span>'
       +'<span class="mtc-ml" style="font-size:10.5px;">'+c.titulo+'</span></div>'
-    +'<table class="vb-tabela"><thead><tr><th>Grupo</th><th>Venda</th><th>Custo SUD</th><th>Markup</th></tr></thead>'
+    +'<table class="vb-tabela"><thead><tr><th>Grupo</th><th>Valor base</th><th>Custo SUD</th><th>Markup</th></tr></thead>'
     +'<tbody>'+corpo+'</tbody></table>'
     +'<div class="mtc-abrir">↗ Ver detalhe</div>';
 }
@@ -16062,7 +16062,7 @@ function vvFiltrados(){
 function vvBreadcrumb(extra){
   var bc=document.getElementById('vv-bc'); if(!bc) return;
   var html=extra?'<span class="bc-voltar" onclick="vvVoltarLista()" title="Voltar à lista">‹</span>':'';
-  html+='<span class="bc-item" onclick="vvFechar()">Valor venda</span>';
+  html+='<span class="bc-item" onclick="vvFechar()">Valor base</span>';
   if(extra) html+='<span class="bc-sep">›</span><span class="bc-active">'+extra+'</span>';
   bc.innerHTML=html;
 }
@@ -16157,7 +16157,7 @@ function vvRenderEstatutos(linhas){
   var porEstatuto=vvEstatutosAgregado(linhas);
   if(porEstatuto.length<2){ box.innerHTML=''; return; }
   box.innerHTML='<div class="ce-bloco"><div class="ce-tit">Por estatuto</div>'
-    +'<table><thead><tr><th>Estatuto</th><th class="ar">Nº</th><th class="ar cor-c">Valor venda</th>'
+    +'<table><thead><tr><th>Estatuto</th><th class="ar">Nº</th><th class="ar cor-c">Valor base</th>'
     +'<th class="ar cor-h">Markup</th><th class="ar cor-vd">Venda directa</th><th class="ar cor-s">Custo SUD</th>'
     +'<th class="ar">Resultado SUD</th></tr></thead><tbody>'
     +porEstatuto.map(function(e){
@@ -16522,7 +16522,7 @@ function vvRenderEscalao(){
         +'<span class="val-c">'+mdEur(a.markup)+'</span>'
       +'</div>'
       +'<div class="equip-det" id="es-det-'+i+'">'
-        +'<table><thead><tr><th>Data</th><th>Orçamento</th><th class="ar">Valor venda</th><th class="ar">Markup</th></tr></thead><tbody>'
+        +'<table><thead><tr><th>Data</th><th>Orçamento</th><th class="ar">Valor base</th><th class="ar">Markup</th></tr></thead><tbody>'
         +a.orcs.map(function(o){
           var _d=orcDataEvento(o)||'', m=parseInt(_d.slice(5,7),10)-1;
           return '<tr onclick="vvAbrirOrcamento('+JSON.stringify(o.id)+')" style="cursor:pointer;"><td style="color:var(--ts);font-family:var(--mono);">'+_d.slice(8,10)+' '+(CPE_MESES[m]||'')+'</td>'
@@ -16652,15 +16652,15 @@ function rAnalise(){
      "Valor venda" (REGRA R); "de outro fornecedor" fica com a cor de sempre
      do próprio caixote — é a parte que leva markup. */
   anDestaqueRegistar('venda',{mk:'#bd7448',nm:'#d4956e',wash:'rgba(189,116,72,.13)',wash2:'rgba(189,116,72,.2)',
-    icone:'euro',titulo:'Valor venda',valorTxt:fe(recTotal),
+    icone:'euro',titulo:'Valor base',valorTxt:fe(recTotal),
     subTxt:adj.length+' adjudicados · '+fe(ticketMedio)+' por orçamento',
-    serie:_mensalCx.venda, tipo:'receita',label:'Valor venda',fn:drillReceita,opts:{},
+    serie:_mensalCx.venda, tipo:'receita',label:'Valor base',fn:drillReceita,opts:{},
     partes:[
       {campo:'vendaDirecta',rot:'Venda directa',cor:'#9b7fe8',serie:_mensalCx.vendaDirecta},
       {campo:'vendaOutro',rot:'De outro fornecedor',cor:'#bd7448',serie:_mensalCx.vendaOutro}
     ]});
   h+=dashCartao({marca:'#bd7448',numero:'#d4956e',rgb:'189,116,72',icone:'euro',
-    etiqueta:'Valor<br>venda', valor:fe(recTotal),
+    etiqueta:'Valor<br>base', valor:fe(recTotal),
     /* B23 (2026-09-24), pedido do Mike: "Valor venda" ganha o ambiente do
        "Custo por evento" — deixa de abrir o D.open() genérico e passa a abrir
        o seu próprio painel de página inteira (o mesmo que a moldura em
@@ -17346,7 +17346,7 @@ function ouCartaoCorpo(t){
       +'<td title="'+fmtEur(b.venda)+'">'+ouCurto(b.venda)+'</td>'
       +'<td class="'+(b.markup<0?'neg':'')+'" title="'+fmtEur(b.markup)+'">'+ouCurto(b.markup)+'</td></tr>';
   }
-  return '<table class="ou-mini"><thead><tr><th></th><th>Custo</th><th>Venda</th><th>Markup</th></tr></thead><tbody>'
+  return '<table class="ou-mini"><thead><tr><th></th><th>Custo</th><th>Base</th><th>Markup</th></tr></thead><tbody>'
     +lin('Equipa','Equipa técnica (Outros serviços) · '+t.eq.n+(t.eq.n===1?' serviço':' serviços'),t.eq)
     +lin('Fornec.','Fornecedores (orçamentos com estatuto) · '+t.forn.n+(t.forn.n===1?' orçamento':' orçamentos'),t.forn)
     +'</tbody></table>';
@@ -17427,11 +17427,11 @@ function ouNomeCurto(nome,est){
 }
 /* O markup de um serviço sem valor de venda não existe: «—». */
 function ouMk(r){
-  if(r.tipo==='eq' && r.semVenda) return '<span class="ou-sem" title="Sem valor de venda">—</span>';
+  if(r.tipo==='eq' && r.semVenda) return '<span class="ou-sem" title="Sem valor base">—</span>';
   // B60: com o interruptor «Custo SUD ⇄ Venda» ligado, este markup é a MESMA
   // estimativa por escalões do painel «Registar serviço» — leva o mesmo selo,
   // como o markup dos Fornecedores ao lado (que também é sempre estimativa).
-  return ouNum(r.markup)+(r.markupEst?'<span class="est" title="Estimativa pelos escalões em vigor — não entra no valor de venda">est.</span>':'');
+  return ouNum(r.markup)+(r.markupEst?'<span class="est" title="Estimativa pelos escalões em vigor — não entra no valor base">est.</span>':'');
 }
 function ouDataTxt(d){
   var m=parseInt((d||'').slice(5,7),10)-1;
@@ -17505,12 +17505,12 @@ function ouRenderDetalhe(e){
   if(e.itens.eq.length){
     h+='<div class="ce-bloco ou-g-eq"><div class="ce-tit"><span class="ce-dot"></span>Equipa técnica<span class="est real">real</span></div>'
       +'<table><thead><tr><th>Serviço</th><th>Data</th><th>Técnicos</th>'
-      +'<th class="cor-s">Custo SUD</th><th class="cor-c">Valor venda</th><th class="cor-h">Markup</th></tr></thead><tbody>';
+      +'<th class="cor-s">Custo SUD</th><th class="cor-c">Valor base</th><th class="cor-h">Markup</th></tr></thead><tbody>';
     e.itens.eq.slice().sort(ord).forEach(function(r){
       /* B54: o nome do serviço abre a ficha (já guardada) onde se muda o Grupo
          (B57: é o que diz o bloco) e o valor de venda — resolve aqui, no sítio
          onde se vê o engano. */
-      h+='<tr class="ou-i"><td>'+(r.porGuardar?_esc(ouNomeCurto(r.nome,e.nome)):'<a class="ou-ed" href="javascript:void(0)" title="Abrir o serviço para mudar o grupo ou o valor de venda" onclick="ouEditarServico('+r.id+')">'+_esc(ouNomeCurto(r.nome,e.nome))+'</a>')
+      h+='<tr class="ou-i"><td>'+(r.porGuardar?_esc(ouNomeCurto(r.nome,e.nome)):'<a class="ou-ed" href="javascript:void(0)" title="Abrir o serviço para mudar o grupo ou o valor base" onclick="ouEditarServico('+r.id+')">'+_esc(ouNomeCurto(r.nome,e.nome))+'</a>')
         +(r.porGuardar?' <span class="est" title="Ainda está no painel «Novo serviço»; guarda-o para ficar no histórico">por guardar</span>':'')
         +'</td><td>'+ouDataTxt(r.data)+'</td><td>'+r.nTecs+'</td>'
         /* B60: «se é custo sud não é venda e se é venda não é custo sud» — com
@@ -17535,7 +17535,7 @@ function ouRenderDetalhe(e){
   if(e.itens.forn.length){
     h+='<div class="ce-bloco ou-g-fo"><div class="ce-tit"><span class="ce-dot"></span>Fornecedores<span class="est">est.</span></div>'
       +'<table><thead><tr><th>Orçamento</th><th>Data</th><th>Nº</th>'
-      +'<th class="cor-s">Custo SUD</th><th class="cor-c">Valor venda</th><th class="cor-h">Markup (est.)</th></tr></thead><tbody>';
+      +'<th class="cor-s">Custo SUD</th><th class="cor-c">Valor base</th><th class="cor-h">Markup (est.)</th></tr></thead><tbody>';
     e.itens.forn.slice().sort(ord).forEach(function(r){
       h+='<tr class="ou-i"><td>'+_esc(r.nome)+'</td><td>'+ouDataTxt(r.data)+'</td><td>'+_esc(r.num)+'</td>'
         +'<td class="cor-s">'+mdEur(r.custo)+'</td><td class="cor-c">'+mdEur(r.venda)+'</td><td class="cor-h">'+ouNum(r.markup)+'</td></tr>';
@@ -17932,7 +17932,7 @@ var REL_SECS=[
   {k:'tendencias',   l:'Médias do ano',
    d:function(c){return 'por evento, por diária e por mês — só o já realizado';}},
   {k:'graficos',     l:'Gráficos mensais',
-   d:function(c){return 'valor facturado e resultado, mês a mês';}},
+   d:function(c){return 'valor base e resultado, mês a mês';}},
   {k:'mensal',       l:'Resumo mensal',
    d:function(c){return 'os doze meses, linha a linha';}}
 ];
@@ -18036,8 +18036,8 @@ function rRel(){
   /* ---------- OS FACTOS ---------- */
   h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;">'
     +dashCartao({marca:'#bd7448',numero:'#d4956e',rgb:'189,116,72',icone:'euro',
-       etiqueta:'Valor<br>facturado', valor:fe(c.venda),
-       drill:'D.year='+ano+';D.open(\'receita\',\'Valor facturado\',drillReceita)',
+       etiqueta:'Valor<br>base', valor:fe(c.venda),
+       drill:'D.year='+ano+';D.open(\'receita\',\'Valor base\',drillReceita)',
        sub:seta(relVar(c.venda,p.venda))+' · receita de quem fornece'})
     +dashCartao({marca:'#c0392b',numero:'#e07a6a',rgb:'192,57,43',icone:'caixa',
        etiqueta:'Custo<br>SUD', valor:fe(c.custoSUD),
@@ -18084,7 +18084,7 @@ function rRel(){
     add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
       +'<div class="ct" style="padding:16px 18px 0;">Por evento <div class="ctl"></div></div>'
       +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Ordenado pelo que facturou, na data do evento. As três primeiras colunas são factos; a última é estimativa.</div>'
-      +'<table><thead><tr><th>Evento</th><th class="ar">Orç.</th><th class="ar">Valor facturado</th>'
+      +'<table><thead><tr><th>Evento</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
       +'<th class="ar">Custo SUD</th><th class="ar">Resultado SUD '+EST+'</th></tr></thead><tbody>'
       +c.porEvento.slice(0,_REL_TOP).map(function(x){
         return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
@@ -18112,7 +18112,7 @@ function rRel(){
     add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
       +'<div class="ct" style="padding:16px 18px 0;">Por estatuto <div class="ctl"></div></div>'
       +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Mesma classificação dos orçamentos nos Mapas. As duas primeiras colunas são factos; markup e resultado são estimativa.</div>'
-      +'<table><thead><tr><th>Estatuto</th><th class="ar">Orç.</th><th class="ar">Valor venda</th>'
+      +'<table><thead><tr><th>Estatuto</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
       +'<th class="ar">Custo SUD</th><th class="ar">Markup '+EST+'</th><th class="ar">Resultado '+EST+'</th></tr></thead><tbody>'
       +c.porEstatuto.map(function(x){
         return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
@@ -18138,7 +18138,7 @@ function rRel(){
     add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
       +'<div class="ct" style="padding:16px 18px 0;">Comparativo '+ano+' vs '+(ano-1)+' <div class="ctl"></div></div>'
       +'<table><thead><tr><th>Indicador</th><th class="ar">'+ano+'</th><th class="ar">'+(ano-1)+'</th><th class="ar">Variação</th></tr></thead><tbody>'
-      +linha('Valor facturado',c.venda,p.venda,fe)
+      +linha('Valor base',c.venda,p.venda,fe)
       +linha('Venda directa da casa',c.vendaDirecta,p.vendaDirecta,fe)
       +linha('Custo SUD',c.custoSUD,p.custoSUD,fe,false)
       +linha('Custo da equipa',c.custoTec,p.custoTec,fe,false)
@@ -18191,7 +18191,7 @@ function rRel(){
            sem facturação também é um mês. Os meses com movimento ficam na linha de baixo. */
         +(function(){var _hj=new Date(), _y=_hj.getFullYear();
           var _dec=ano<_y?12:(ano===_y?Math.max(1,_hj.getMonth()):0);
-          return me('Valor facturado médio mensal',_dec?fe(cReal.venda/_dec):'—',_dec?('· '+_dec+(_dec===1?' mês decorrido':' meses decorridos')):'')
+          return me('Valor base médio mensal',_dec?fe(cReal.venda/_dec):'—',_dec?('· '+_dec+(_dec===1?' mês decorrido':' meses decorridos')):'')
             +me('&nbsp;&nbsp;nos meses com movimento',fe(activos.length?cReal.venda/activos.length:0),'· '+activos.length+(activos.length===1?' mês':' meses'),'var(--ts)');})()
         +me('Valor médio por orçamento adj.',fe(cReal.nAdj?cReal.venda/cReal.nAdj:0),'· '+cReal.nAdj+(cReal.nAdj===1?' orçamento':' orçamentos'))
         +me('Mês com mais facturação (ano inteiro)',maxM.m,'· '+fe(maxM.venda),'var(--gnf)')
@@ -18202,7 +18202,7 @@ function rRel(){
   /* --- graficos --- */
   if(REL_CFG.secs.graficos){
     add('<div class="g2" style="margin-bottom:14px;">'
-      +'<div class="card"><div class="ct">Valor facturado por mês <div class="ctl"></div></div>'
+      +'<div class="card"><div class="ct">Valor base por mês <div class="ctl"></div></div>'
         +'<div class="bar-wrap" id="rel-bar-rec"></div><div style="display:flex;gap:4px;margin-top:6px;" id="rel-bar-rec-lbl"></div></div>'
       +'<div class="card"><div class="ct">Resultado SUD por mês '+EST+' <div class="ctl"></div></div>'
         +'<div class="bar-wrap" id="rel-bar-res"></div><div style="display:flex;gap:4px;margin-top:6px;" id="rel-bar-res-lbl"></div></div>'
@@ -18229,7 +18229,7 @@ function rRel(){
     add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
       +'<div class="ct" style="padding:16px 18px 0;">Resumo mensal <div class="ctl"></div></div>'
       +'<div style="overflow-x:auto;"><table><thead><tr><th>Mês</th><th class="ar">Eventos</th><th class="ar">Diárias</th>'
-      +'<th class="ar">Orç. adj.</th><th class="ar">Valor facturado</th><th class="ar">Markup '+EST+'</th>'
+      +'<th class="ar">Orç. adj.</th><th class="ar">Valor base</th><th class="ar">Markup '+EST+'</th>'
       +'<th class="ar">Custo SUD</th><th class="ar">Equipa</th><th class="ar">Resultado '+EST+'</th></tr></thead><tbody>'
       +c.byM.map(function(b){
         if(!b.eventos&&!b.orcs&&!b.custoTec)
@@ -19058,7 +19058,7 @@ function mp_rHist(){
           +(r.varRec!==null?(function(){var col=r.varRec>=0?'var(--gnf)':'var(--rdf)';var arrow=r.varRec>=0?'▲':'▼';return'<span style="font-size:11px;font-weight:700;font-family:var(--mono);color:'+col+';">'+arrow+Math.abs(r.varRec)+'% vs '+(r.ano-1)+'</span>';})():'')
         +'</div>'
         +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">'
-          +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Valor venda</div><div style="font-size:15px;font-weight:700;color:var(--cl);">'+fmtEur(r.receita)+'</div></div>'
+          +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Valor base</div><div style="font-size:15px;font-weight:700;color:var(--cl);">'+fmtEur(r.receita)+'</div></div>'
           /* `margem` era a «margem operacional», eliminada pela regra Q a 2026-09-15.
              Os relatorios guardados ANTES dessa data so tem esse campo — para esses
              mostra-se um traco, porque o numero que la esta nao e um ganho da SUD. */
@@ -19128,7 +19128,7 @@ function openHistModal(r){
   /* O campo `r.receita` de um relatório guardado a partir de 2026-09-10 traz o
      VALOR VENDA; os guardados antes disso traziam base+markup. O Mike não tinha
      nenhum guardado quando a regra mudou, por isso não há histórico a corrigir. */
-  [{label:'Valor venda',val:fmtEur(r.receita),sub:'valores guardados neste relatório',style:'color:var(--cl)'},
+  [{label:'Valor base',val:fmtEur(r.receita),sub:'valores guardados neste relatório',style:'color:var(--cl)'},
    {label:'Markup '+EST,val:fmtEur(r.mk),style:'color:var(--amf)'},
    {label:'Custo SUD',val:fmtEur(r.custo),style:'color:var(--rdf)'},
    {label:'Custo técnicos',val:fmtEur(r.custoTec),style:'color:var(--amf)'},
@@ -19141,13 +19141,13 @@ function openHistModal(r){
   wrap.appendChild(mg2);
   // Monthly chart
   var barCard=document.createElement('div');barCard.className='card';barCard.style.marginBottom='20px';
-  barCard.innerHTML='<div class="ct">Valor venda por mês <div class="ctl"></div></div>'
+  barCard.innerHTML='<div class="ct">Valor base por mês <div class="ctl"></div></div>'
     +'<div class="bar-wrap" id="hm-bar"></div><div style="display:flex;gap:4px;margin-top:6px;" id="hm-bar-lbl"></div>';
   wrap.appendChild(barCard);
   // Monthly table
   var tbl=document.createElement('div');tbl.className='card';tbl.style.marginBottom='20px';
   tbl.innerHTML='<div class="ct">Resumo mensal <div class="ctl"></div></div>'
-    +'<table><thead><tr><th>Mês</th><th class="ar">Eventos</th><th class="ar">Orç. adj.</th><th class="ar">Valor venda</th><th class="ar">Custo técnicos</th><th class="ar">Margem</th></tr></thead>'
+    +'<table><thead><tr><th>Mês</th><th class="ar">Eventos</th><th class="ar">Orç. adj.</th><th class="ar">Valor base</th><th class="ar">Custo técnicos</th><th class="ar">Margem</th></tr></thead>'
     +'<tbody>'+r.byM.map(function(b){
       if(!b.evs&&!b.orcs)return'<tr><td style="color:var(--td);">'+b.m+'</td><td colspan="5" style="color:var(--td);text-align:right;">—</td></tr>';
       return'<tr><td style="font-weight:600;">'+b.m+'</td><td class="ar">'+b.evs+'</td><td class="ar">'+b.orcs+'</td><td class="val-c">'+fmtEur(b.rec)+'</td><td class="ar" style="color:var(--amf);font-family:var(--mono);font-weight:700;">'+fmtEur(b.ct)+'</td><td class="ar" style="color:'+(b.mg>=0?'var(--gnf)':'var(--rdf)')+';font-family:var(--mono);font-weight:700;">'+fmtEur(b.mg)+'</td></tr>';
@@ -19931,7 +19931,7 @@ function osNovoPintarVenda(){
   if(btn)btn.classList.toggle('on',on);
   if(sw)sw.classList.toggle('on',on);
   if(sub)sub.textContent=on
-    ?'Marcado como venda — o valor de venda é sempre o total dos cachets dos técnicos.'
+    ?'Marcado como venda — o valor base é sempre o total dos cachets dos técnicos.'
     :'Por omissão: só custo SUD, como sempre.';
   if(bloco)bloco.style.display=on?'block':'none';
   if(on&&vv)vv.value=fmtEur(osVenda(sv));
@@ -20063,7 +20063,7 @@ function osHistAbrir(i){
     h+='<div class="os-det-l"><span class="k"></span><span class="v" id="os-det-est-hint" style="font-weight:400;color:var(--td);font-size:11px;">'+psEsc(osEstHintTexto(sv))+'</span></div>';
     if(sv.vendaOn){
       var mkHist=osMarkupEstimado(sv);
-      h+='<div class="os-det-l"><span class="k">Valor de venda (automática)</span><span class="v">'+fmtEur(osVenda(sv))+'</span></div>';
+      h+='<div class="os-det-l"><span class="k">Valor base (automático)</span><span class="v">'+fmtEur(osVenda(sv))+'</span></div>';
       h+='<div class="os-det-l"><span class="k">Markup (estimativa)<span class="est">est.</span></span><span class="v">'+(mkHist.val?fmtEur(mkHist.val)+' ('+mkHist.pct+'%)':'—')+'</span></div>';
     }
     h+='<table class="os-det-tb" style="margin-top:16px;"><thead><tr><th>Data</th><th>Técnico</th><th>Recibo</th><th>Serviço</th><th>€</th></tr></thead><tbody>';
