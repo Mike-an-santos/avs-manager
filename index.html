@@ -3261,7 +3261,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">O que é</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">O que a SUD ganha num orçamento. A receita da SUD tem <strong style="color:var(--tp);">duas parcelas de natureza diferente</strong>: a <strong style="color:var(--gnf);">venda directa</strong> do teu próprio equipamento, que é um valor <u>real</u>, e o <strong style="color:var(--amf);">markup</strong> sobre o que os fornecedores entregam, que é uma <u>estimativa</u>. O Custo SUD é o equipamento extra que tens de alugar; os técnicos são sempre um custo teu.</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Fórmula</div><div style="font-family:var(--mono);font-size:12.5px;color:var(--cl);background:var(--navy3);border:1px solid var(--border);border-radius:7px;padding:11px 13px;line-height:1.55;">Venda directa SUD = Σ linhas facturáveis do fornecedor SUD &nbsp;(<u>real</u>)<br>Markup = valor das linhas de OUTROS fornecedores × markup% &nbsp;(estimativa)<br>Receita SUD = Venda directa + Markup<br>Resultado s/ equipa (est.) = Receita SUD − Custo SUD equipamento<br>Resultado (est.) = Resultado s/ equipa − Equipa (cachets + horas extra)</div></div>
           <div style="margin-bottom:12px;"><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--td);font-family:var(--mono);margin-bottom:5px;">Exemplo</div><div style="font-size:13px;color:var(--ts);line-height:1.65;">Um orçamento de um fornecedor externo, base 1.000&nbsp;€ → escalão de 50% → markup = 500&nbsp;€. O cliente paga os 1.000&nbsp;€, que são <strong style="color:var(--tp);">receita do fornecedor</strong>; a parte da SUD são os 500&nbsp;€ de markup. Alugaste equipamento por 80&nbsp;€ (Custo SUD) e pagaste 300&nbsp;€ a técnicos. <strong style="color:var(--gnf);">Resultado s/ equipa = 500 − 80 = 420&nbsp;€</strong> · <strong style="color:var(--gnf);">Resultado = 420 − 300 = 120&nbsp;€</strong>. Se as mesmas 1.000&nbsp;€ fossem <strong style="color:var(--tp);">equipamento da casa</strong>, não haveria markup nenhum e a receita da SUD seriam os 1.000&nbsp;€ inteiros — e <u>reais</u>.</div></div>
-          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Nos <em>Mapas · O ano</em>, passa o rato pelos caixotes para ver cada um mês a mês. O <em>Custo SUD</em> define-se em cada orçamento; o <em>markup</em> é proposto pelo escalão do ano (ver o cartão seguinte). Estes são os nomes do relatório anual; no ecrã «O ano» o resultado sem equipa ainda se chama «Resultado SUD».</div>
+          <div style="font-size:11px;color:var(--td);border-top:1px solid var(--border);padding-top:10px;">↳ Nos <em>Mapas · O ano</em>, passa o rato pelos caixotes para ver cada um mês a mês. O <em>Custo SUD</em> define-se em cada orçamento; o <em>markup</em> é proposto pelo escalão do ano (ver o cartão seguinte). Estes são os nomes do relatório anual, os mesmos em toda a app.</div>
         </div>
 
         <div style="background:var(--navy2);border:1px solid var(--border);border-left:3px solid var(--blf);border-radius:12px;padding:18px 20px;margin-bottom:14px;">
@@ -3696,7 +3696,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <table>
           <thead><tr>
             <th>Nº</th><th>Data</th><th>Fornecedor / Evento</th>
-            <th>Valor base</th><th>Markup (est.)</th><th>Custo SUD</th><th>Resultado SUD</th><th>Estado</th>
+            <th>Valor base</th><th>Markup (est.)</th><th>Custo SUD</th><th>Resultado s/ equipa (est.)</th><th>Estado</th>
           </tr></thead>
           <tbody id="mapa-tbody"></tbody>
         </table>
@@ -4445,7 +4445,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div class="rc-h"><div class="rl cor-h">Markup (est.)</div><div class="rv cor-h" id="vv-r-markup">—</div></div>
         <div class="rc-vd"><div class="rl cor-vd">Venda directa</div><div class="rv cor-vd" id="vv-r-vendadirecta">—</div></div>
         <div class="rc-s"><div class="rl cor-s">Custo SUD</div><div class="rv cor-s" id="vv-r-custosud">—</div></div>
-        <div class="rc-t"><div class="rl" style="color:var(--cl);">Resultado SUD</div><div class="rv" id="vv-r-resultado">—</div></div>
+        <div class="rc-t"><div class="rl" style="color:var(--cl);">Resultado s/ equipa (est.)</div><div class="rv" id="vv-r-resultado">—</div></div>
       </div>
 
       <!-- ESTATUTOS DOS ORÇAMENTOS — passo 6 (2026-09-29): "corte dentro do
@@ -4470,7 +4470,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
             <th class="ar" onclick="vvOrdenar('markup')">Markup (est.)<span class="seta" id="vv-cs-markup"></span></th>
             <th class="ar cor-vd" onclick="vvOrdenar('vendadirecta')">Venda directa<span class="seta" id="vv-cs-vendadirecta"></span></th>
             <th class="ar" onclick="vvOrdenar('custoSUD')">Custo SUD<span class="seta" id="vv-cs-custoSUD"></span></th>
-            <th class="ar" onclick="vvOrdenar('resultado')">Resultado SUD<span class="seta" id="vv-cs-resultado"></span></th>
+            <th class="ar" onclick="vvOrdenar('resultado')">Resultado s/ equipa (est.)<span class="seta" id="vv-cs-resultado"></span></th>
           </tr>
         </thead>
         <tbody id="tb-vv-body"></tbody>
@@ -4507,7 +4507,7 @@ tbody tr:hover td{background:rgba(30,45,71,.3);}
         <div class="rc-h"><div class="rl cor-h">Markup (est.)</div><div class="rv cor-h" id="vd-markup">—</div></div>
         <div class="rc-vd"><div class="rl cor-vd">Venda directa</div><div class="rv cor-vd" id="vd-vendadirecta">—</div></div>
         <div class="rc-s"><div class="rl cor-s">Custo SUD</div><div class="rv cor-s" id="vd-custosud">—</div></div>
-        <div class="rc-t"><div class="rl" style="color:var(--cl);">Resultado SUD</div><div class="rv" id="vd-resultado">—</div></div>
+        <div class="rc-t"><div class="rl" style="color:var(--cl);">Resultado s/ equipa (est.)</div><div class="rv" id="vd-resultado">—</div></div>
       </div>
 
       <div class="ce-bloco">
@@ -13456,7 +13456,7 @@ function updateAnalise(){
   el.innerHTML=
      '<div class="oe-tot"><span class="k">Markup <span id="ed-mk-pct">('+orcMkPct(c)+')</span> '+EST+'</span><span class="v" id="ed-mk-val" style="color:var(--amf);font-size:12.5px;">'+fmtEur(c.mkVal)+'</span></div>'
     +'<div class="oe-tot"><span class="k">Custo SUD absorvido</span><span class="v" style="color:var(--rdf);font-size:12.5px;">'+fmtEur(c.custoSUD)+'</span></div>'
-    +'<div class="oe-tot"><span class="k" style="color:var(--tp);font-weight:600;">Resultado SUD '+EST+'</span><span class="v" style="color:'+margemCor+';font-weight:700;font-size:14px;">'+fmtEur(c.resultado)+'</span></div>'
+    +'<div class="oe-tot"><span class="k" style="color:var(--tp);font-weight:600;">Resultado s/ equipa '+EST+'</span><span class="v" style="color:'+margemCor+';font-weight:700;font-size:14px;">'+fmtEur(c.resultado)+'</span></div>'
     +'<div style="font-size:10.5px;color:var(--td);line-height:1.55;padding-top:9px;border-top:1px solid rgba(42,61,84,.5);margin-top:4px;">'
     +'O markup é uma <strong style="color:var(--amf);">estimativa da ferramenta</strong> pelos escalões em vigor. '
     +'<strong style="color:var(--tp);">Não entra no orçamento nem no PDF</strong> — quem o calcula é o comercial.</div>'
@@ -13667,7 +13667,7 @@ function rMapa(){
       <div class="metric real"><div class="ml">Valor base</div><div class="mv">${fmtEur(tv)}</div></div>
       <div class="metric"><div class="ml">Markup ${EST}</div><div class="mv" style="color:var(--amf);">${fmtEur(tmk)}</div></div>
       <div class="metric"><div class="ml">Custo SUD</div><div class="mv" style="color:var(--rdf);">${fmtEur(tc)}</div></div>
-      <div class="metric"><div class="ml">Resultado SUD ${EST}</div><div class="mv" style="color:${tm>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(tm)}</div></div>
+      <div class="metric"><div class="ml">Resultado s/ equipa ${EST}</div><div class="mv" style="color:${tm>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(tm)}</div></div>
       `+cartaoPeso;
   }
   // legenda: diz sempre a que recorte pertencem os números de cima
@@ -13708,7 +13708,7 @@ function rMapa(){
      outros — e nao sao: o escalao propoe, quem vende e o comercial. */
   const notaEl=document.getElementById('mapa-nota');
   if(notaEl)notaEl.innerHTML='<b>Valor base</b> é o orçamento tal como o escreveste. '
-    +'<b>Markup</b> e <b>Resultado SUD</b> são estimativas: seguem os escalões em vigor, '
+    +'<b>Markup</b> e <b>Resultado s/ equipa</b> são estimativas: seguem os escalões em vigor, '
     +'mas quem vende é o comercial e o valor real pode variar.';
 
   // Histórico por ano
@@ -13734,7 +13734,7 @@ function rMapa(){
           <div><div class="ml">Valor base</div><div style="font-size:16px;font-weight:700;color:var(--cl);">${fmtEur(tv)}</div></div>
           <div><div class="ml">Markup ${EST}</div><div style="font-size:16px;font-weight:700;color:var(--amf);">${fmtEur(tmkY)}</div></div>
           <div><div class="ml">Custo SUD</div><div style="font-size:16px;font-weight:700;color:var(--rdf);">${fmtEur(tc)}</div></div>
-          <div><div class="ml">Resultado SUD ${EST}</div><div style="font-size:16px;font-weight:700;color:${resAno>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(resAno)}</div></div>
+          <div><div class="ml">Resultado s/ equipa ${EST}</div><div style="font-size:16px;font-weight:700;color:${resAno>=0?'var(--gnf)':'var(--rdf)'};">${fmtEur(resAno)}</div></div>
 
         </div>
       </div>
@@ -14506,8 +14506,8 @@ function drillReceita(){
    {label:'Markup '+EST,val:fmtEur(mkTot),sub:(venda>0?Math.round(mkTot/venda*100)+'% do valor base':''),style:'color:var(--amf)'},
    {label:'Adjudicados',val:adj.length,sub:'de '+orcs.length+' total'},
    {label:'Taxa de adjudicação',val:(orcs.length?Math.round(adj.length/orcs.length*100):0)+'%',sub:adj.length+' de '+orcs.length+' orçamentos'},
-   {label:'Valor médio por orçamento',val:fmtEur(adj.length?venda/adj.length:0),sub:'sem markup'},
-   {label:'Resultado SUD '+EST,val:fmtEur(margem),style:margem>=0?'color:var(--gnf)':'color:var(--rdf)'},
+   {label:'Ticket médio',val:fmtEur((function(){var _n=adj.filter(function(o){return orcVenda(o)>0;}).length;return _n?venda/_n:0;})()),sub:'só orçamentos com venda · sem markup'},   // B112: a conta do PDF
+   {label:'Resultado s/ equipa '+EST,val:fmtEur(margem),style:margem>=0?'color:var(--gnf)':'color:var(--rdf)'},
   ].forEach(function(m){mg.appendChild(mkMetric(m.label,m.val,m.sub,m.style||''));});
   ct.appendChild(mg);
   // Bar chart
@@ -14664,7 +14664,7 @@ function drillEvento(orcId){
   [{label:'Valor base',val:fmtEur(orcVenda(o)),sub:'o que foi orçamentado',style:'color:var(--cl)'},
    {label:'Markup '+EST,val:fmtEur(mk),sub:(o.markup||0)+'%',style:'color:var(--amf)'},
    {label:'Custo SUD',val:fmtEur(o.custo||0),style:'color:var(--rdf)'},
-   {label:'Resultado SUD '+EST,val:fmtEur(mg),style:mg>=0?'color:var(--gnf)':'color:var(--rdf)'},
+   {label:'Resultado s/ equipa '+EST,val:fmtEur(mg),style:mg>=0?'color:var(--gnf)':'color:var(--rdf)'},
   ].forEach(function(m){mg2.appendChild(mkMetric(m.label,m.val,m.sub,m.style||''));});
   // Técnicos
   if(tecs.length){
@@ -16164,7 +16164,7 @@ function vvRenderEstatutos(linhas){
   box.innerHTML='<div class="ce-bloco"><div class="ce-tit">Por estatuto</div>'
     +'<table><thead><tr><th>Estatuto</th><th class="ar">Nº</th><th class="ar cor-c">Valor base</th>'
     +'<th class="ar cor-h">Markup</th><th class="ar cor-vd">Venda directa</th><th class="ar cor-s">Custo SUD</th>'
-    +'<th class="ar">Resultado SUD</th></tr></thead><tbody>'
+    +'<th class="ar">Resultado s/ equipa (est.)</th></tr></thead><tbody>'
     +porEstatuto.map(function(e){
       return '<tr><td style="font-weight:600;">'+_esc(e.nome)+'</td>'
         +'<td class="ar">'+e.n+'</td>'
@@ -16680,11 +16680,11 @@ function rAnalise(){
      fornecedor, já ordenado pelo custo mais alto primeiro. fn:null — o
      clique já não passa por D.open(), a mesma forma da B27 ("resultado"). */
   anDestaqueRegistar('sudmat',{mk:'#c0392b',nm:'#e07a6a',wash:'rgba(192,57,43,.13)',wash2:'rgba(192,57,43,.2)',
-    icone:'caixa',titulo:'Custo SUD material',valorTxt:fe(custoTotal),
+    icone:'caixa',titulo:'Custo SUD equipamento',valorTxt:fe(custoTotal),
     subTxt:'pago pela SUD, não pelo cliente',
     serie:_mensalCx.sudmat, tipo:'forn',label:'Custo SUD · material',fn:null,opts:{}});
   h+=dashCartao({marca:'#c0392b',numero:'#e07a6a',rgb:'192,57,43',icone:'caixa',
-    etiqueta:'Custo SUD<br>material', valor:fe(custoTotal),
+    etiqueta:'Custo SUD<br>equipamento', valor:fe(custoTotal),
     drill:'vvAbrir('+ano+',\'custoSUD\')',
     onEnter:"anDestaqueEntrar('sudmat')", onLeave:'anDestaqueAgendarReverter()',
     sub:'pago pela SUD, não pelo cliente'});
@@ -16790,19 +16790,19 @@ function rAnalise(){
   ];
   anDestaqueRegistar('resultado', _resNeg
     ? {mk:'#c0392b',nm:'#e07a6a',wash:'rgba(192,57,43,.13)',wash2:'rgba(192,57,43,.2)',
-       icone:'grafico',titulo:'Resultado SUD '+EST,valorTxt:fe(margemTotal),subTxt:'markup − custo SUD',
-       serie:_mensalCx.resultado,tipo:'resultado',label:'Resultado SUD',fn:null,opts:{},partes:_resPartes}
+       icone:'grafico',titulo:'Resultado s/ equipa '+EST,valorTxt:fe(margemTotal),subTxt:'markup − custo SUD',
+       serie:_mensalCx.resultado,tipo:'resultado',label:'Resultado s/ equipa',fn:null,opts:{},partes:_resPartes}
     : {mk:'#3fae66',nm:'#52c47a',wash:'rgba(63,174,102,.13)',wash2:'rgba(63,174,102,.2)',
-       icone:'grafico',titulo:'Resultado SUD '+EST,valorTxt:fe(margemTotal),subTxt:'markup − custo SUD',
-       serie:_mensalCx.resultado,tipo:'resultado',label:'Resultado SUD',fn:null,opts:{},partes:_resPartes});
+       icone:'grafico',titulo:'Resultado s/ equipa '+EST,valorTxt:fe(margemTotal),subTxt:'markup − custo SUD',
+       serie:_mensalCx.resultado,tipo:'resultado',label:'Resultado s/ equipa',fn:null,opts:{},partes:_resPartes});
   h+=dashCartao(_resNeg
     ? {marca:'#c0392b',numero:'#e07a6a',rgb:'192,57,43',icone:'grafico',
-       etiqueta:'Resultado<br>SUD '+EST, valor:fe(margemTotal),
+       etiqueta:'Resultado<br>s/ equipa '+EST, valor:fe(margemTotal),
        drill:'vvAbrir('+ano+',\'resultado\')',
        onEnter:"anDestaqueEntrar('resultado')", onLeave:'anDestaqueAgendarReverter()',
        sub:'markup − custo SUD'}
     : {marca:'#3fae66',numero:'#52c47a',rgb:'63,174,102',icone:'grafico',
-       etiqueta:'Resultado<br>SUD '+EST, valor:fe(margemTotal),
+       etiqueta:'Resultado<br>s/ equipa '+EST, valor:fe(margemTotal),
        drill:'vvAbrir('+ano+',\'resultado\')',
        onEnter:"anDestaqueEntrar('resultado')", onLeave:'anDestaqueAgendarReverter()',
        sub:'markup − custo SUD'});
@@ -17903,43 +17903,44 @@ var REL_CFG={
      2026-09-29 (passo 7 dos Estatutos dos orçamentos) — o MESMO interruptor
      vai servir a folha do PDF no passo 8 (§9c): "o painel já liga e desliga
      tópicos: entra como mais um interruptor". Não se cria um segundo. */
-  secs:{receita:true,tecnicos:true,fornecedores:true,manutencao:true,
+  secs:{receita:true,tecnicos:true,fornecedores:true,outros:true,manutencao:true,
         graficos:true,mensal:true,comparativo:true,tendencias:true,estatuto:true},
   ano:CUR_Y
 };
 /* As folhas do relatorio, por ordem. O `d(c)` diz o que aquela folha leva — o
    painel deixa de ser sete interruptores anonimos e passa a ser o indice do
    documento que se vai imprimir. */
+/* B112: a lista é o índice do PDF, pela mesma ordem e com as mesmas três partes. A Visão financeira vai
+   sempre (não tem interruptor); as Médias e os Gráficos são parte dela no ecrã. */
 var REL_SECS=[
-  {k:'semanas',      l:'Por semana',   // B91: semanas oficiais (ISO), antes do «Por evento»
-   d:function(c){var w=(c.byW||[]).filter(function(x){return x.orcs||x.custoTec||x.eventos;}).length;
-     return w+(w===1?' semana com movimento':' semanas com movimento')+' em '+c.ano;}},
-  {k:'receita',      l:'Por evento e orçamentos adjudicados',   // B90: a lista por orçamento é anexo
-   d:function(c){return c.nAdj+(c.nAdj===1?' orçamento · ':' orçamentos · ')+fmtEur(c.venda);}},
-  {k:'estatuto',     l:'Por estatuto',
-   d:function(c){var p=c.porEstatuto||[];
-     if(p.length<=1)return 'só "'+(p[0]?p[0].nome:'Normal')+'" em '+c.ano;
-     return p.length+' estatutos · '+fmtEur(c.venda);}},
-  {k:'tecnicos',     l:'Equipa técnica',
-   d:function(c){return c.diarias+(c.diarias===1?' diária · ':' diárias · ')+fmtEur(c.custoTec);}},
-  {k:'fornecedores', l:'Material sublocado',
+  {k:'comparativo',  p:'I',  l:'Comparativo',
+   d:function(c){return 'custo por diária de evento · '+(c.ano-2)+' · '+(c.ano-1)+' · '+c.ano;}},
+  {k:'mensal',       p:'I',  l:'Resumo mensal',
+   d:function(c){return 'os doze meses, linha a linha';}},
+  {k:'fornecedores', p:'II', l:'Material sublocado · Custo SUD equipamento',
    d:function(c){var f=fornContas(c.ano);
      return f.usados+(f.usados===1?' fornecedor · ':' fornecedores · ')+fmtEur(f.custoSUD);}},
-  {k:'manutencao',   l:'Equipamento e manutenção',
+  {k:'manutencao',   p:'II',l:'Equipamento & manutenção',
    /* B83: só os processos DO ANO — como a folha do PDF desde a B79 (Histórico pela data de
       saída, Manutenção externa pela data de fim ou de início). Contava todos os anos. */
    d:function(c){var _a=function(d){var a=parseInt(String(d||'').slice(0,4),10);return isNaN(a)?0:a;};
      var n=(typeof DB_HIST!=='undefined'?DB_HIST:[]).filter(function(h){return h&&_a(h.dataSaida||h.dataEntrada)===c.ano;}).length
        +(typeof DB_MANEXT!=='undefined'?DB_MANEXT:[]).filter(function(m){return m&&_a(m.fim||m.inicio)===c.ano;}).length;
      return n?(n+(n===1?' processo em ':' processos em ')+c.ano):'sem manutenção em '+c.ano;}},
-  {k:'comparativo',  l:'Comparativo com o ano anterior',
-   d:function(c){return 'as variações de '+c.ano+' contra '+(c.ano-1);}},
-  {k:'tendencias',   l:'Médias do ano',
-   d:function(c){return 'por evento, por diária e por mês — só o já realizado';}},
-  {k:'graficos',     l:'Gráficos mensais',
-   d:function(c){return 'valor base e resultado, mês a mês';}},
-  {k:'mensal',       l:'Resumo mensal',
-   d:function(c){return 'os doze meses, linha a linha';}}
+  {k:'outros',       p:'II', l:'Outros fornecedores',
+   d:function(c){var L=relOutrosLista(c).L, t=L.reduce(function(a,x){return a+x.v;},0);
+     return L.length?L.length+(L.length===1?' documento · ':' documentos · ')+fmtEur(t):'nenhum em '+c.ano;}},
+  {k:'tecnicos',     p:'II', l:'Equipa técnica',
+   d:function(c){return c.diarias+(c.diarias===1?' diária · ':' diárias · ')+fmtEur(c.custoTec);}},
+  {k:'semanas',      p:'III',l:'Por semana',
+   d:function(c){var w=(c.byW||[]).filter(function(x){return x.orcs||x.custoTec||x.eventos;}).length;
+     return w+(w===1?' semana com movimento':' semanas com movimento')+' em '+c.ano;}},
+  {k:'receita',      p:'III',l:'Por evento e anexo dos orçamentos',
+   d:function(c){return c.nAdj+(c.nAdj===1?' orçamento · ':' orçamentos · ')+fmtEur(c.venda);}},
+  {k:'estatuto',     p:'III',l:'Por estatuto',
+   d:function(c){var p=c.porEstatuto||[];
+     if(p.length<=1)return 'só "'+(p[0]?p[0].nome:'Normal')+'" em '+c.ano+' — a folha não vai';
+     return p.length+' estatutos · '+fmtEur(c.venda);}}
 ];
 
 /* O Histórico dentro do Relatório (2026-09-03).
@@ -17966,9 +17967,6 @@ function rRel(){
   var c=relContas(ano), p=relContas(ano-1);
   /* B83: o já realizado, para os Eventos dizerem «198 de 209» (regra V). */
   var cR=relContas(ano,true);
-  /* B83: sem dinheiro no ano anterior não há variação que valha — o comparativo diz «sem 2025»
-     em todas as linhas (os 2 eventos de 2025 davam «▲10350%»). */
-  var _semAnt=!p.nAdj&&!p.venda&&!p.custoSUD&&!p.custoTec;
   var fe=function(v){return fmtEur(v);};
   (function(){var _el=document.getElementById('rel-conta');if(_el)_el.innerHTML='o fecho de <b>'+ano+'</b>';})();
   var el=document.getElementById('m_rel-body');el.innerHTML='';
@@ -18018,7 +18016,7 @@ function rRel(){
     +';--wash:rgba('+(neg?'192,57,43':'63,174,102')+',.13);--wash2:rgba('+(neg?'192,57,43':'63,174,102')+',.2);padding:20px 22px 18px;margin-bottom:12px;">'
     +'<div class="mtc-top"><span class="mtc-ic" style="width:30px;height:30px;">'
       +'<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">'+DASH_ICONES.grafico+'</svg></span>'
-      +'<span class="mtc-ml" style="font-size:10.5px;">Resultado SUD com técnicos '+EST+'<br>'
+      +'<span class="mtc-ml" style="font-size:10.5px;">Resultado '+EST+'<br>'
       +'<span style="color:var(--td);font-weight:400;text-transform:none;letter-spacing:0;font-family:var(--font);">o que ficou para a SUD depois do material alugado e da equipa</span></span></div>'
     +'<div style="display:flex;align-items:center;gap:34px;flex-wrap:wrap;margin-top:2px;">'
       +'<div style="flex:0 0 auto;"><div class="mtc-mv" style="font-size:46px;">'+fe(c.resultadoTec)+'</div>'
@@ -18082,88 +18080,9 @@ function rRel(){
   var add=function(html){var d=document.createElement('div');d.innerHTML=html;
     while(d.firstChild)el.appendChild(d.firstChild);};
 
-  /* --- por evento (B83: era «por cliente», sempre «—» desde que o editor deixou de ter cliente).
-     O ecrã mostra os 12 que mais facturaram; o PDF leva-os todos. --- */
-  if(REL_CFG.secs.receita&&c.porEvento.length){
-    var _REL_TOP=12, _resto=c.porEvento.length-_REL_TOP;
-    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
-      +'<div class="ct" style="padding:16px 18px 0;">Por evento <div class="ctl"></div></div>'
-      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Ordenado pelo que facturou, na data do evento. As três primeiras colunas são factos; a última é estimativa.</div>'
-      +'<table><thead><tr><th>Evento</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
-      +'<th class="ar">Custo SUD</th><th class="ar">Resultado SUD '+EST+'</th></tr></thead><tbody>'
-      +c.porEvento.slice(0,_REL_TOP).map(function(x){
-        return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
-          +'<td class="ar">'+x.n+'</td>'
-          +'<td class="val-c">'+fe(x.venda)+'</td>'
-          +'<td class="ar" style="font-family:var(--mono);color:'+(x.custoSUD?'var(--rdf)':'var(--td)')+';">'+fe(x.custoSUD)+'</td>'
-          +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(x.resultado>=0?'var(--amf)':'var(--rdf)')+';">'+fe(x.resultado)+'</td></tr>';
-      }).join('')
-      +(_resto>0?'<tr class="mp-mais"><td colspan="5">… e mais '+_resto+(_resto===1?' evento':' eventos')+' (no PDF vão todos)</td></tr>':'')
-      +'</tbody></table></div>');
-  }
-
-  /* --- por estatuto (passo 7, 2026-09-29, pedido do Mike, B35) ----------
-     claude/capitulo-o-ano-decisao.md, Parte II, §9b: "uma tabela, no molde
-     da que já existe por fornecedor: linha por estatuto, com nº de
-     orçamentos, valor de venda, Custo SUD, markup estimado e resultado. Uma
-     tabela, não cinco cartões." O molde escolhido foi "Por cliente", que é a
-     tabela ainda viva com exactamente esta forma (o antigo ecrã por
-     fornecedor saiu em B28, 2026-09-25) — mesmas colunas de facto primeiro,
-     estimativa marcada por último.
-     Só desenha quando o PRÓPRIO ANO tem mais do que um estatuto: com só
-     "Normal", a tabela repetiria o total do ano numa linha só — a mesma
-     regra da caixa "Por estatuto" do painel Valor venda (passo 6). */
-  if(REL_CFG.secs.estatuto&&c.porEstatuto&&c.porEstatuto.length>1){
-    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
-      +'<div class="ct" style="padding:16px 18px 0;">Por estatuto <div class="ctl"></div></div>'
-      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Mesma classificação dos orçamentos nos Mapas. As duas primeiras colunas são factos; markup e resultado são estimativa.</div>'
-      +'<table><thead><tr><th>Estatuto</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
-      +'<th class="ar">Custo SUD</th><th class="ar">Markup '+EST+'</th><th class="ar">Resultado '+EST+'</th></tr></thead><tbody>'
-      +c.porEstatuto.map(function(x){
-        return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
-          +'<td class="ar">'+x.n+'</td>'
-          +'<td class="val-c">'+fe(x.venda)+'</td>'
-          +'<td class="ar" style="font-family:var(--mono);color:'+(x.custoSUD?'var(--rdf)':'var(--td)')+';">'+fe(x.custoSUD)+'</td>'
-          +'<td class="ar" style="font-family:var(--mono);color:var(--amf);">'+fe(x.markup)+'</td>'
-          +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(x.resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+fe(x.resultado)+'</td></tr>';
-      }).join('')
-      +'</tbody></table></div>');
-  }
-
-  /* --- comparativo --- */
-  if(REL_CFG.secs.comparativo){
-    var linha=function(rot,ag,an,fmt,bomSubir){
-      var v=_semAnt?null:relVar(ag,an);
-      return '<tr><td>'+rot+'</td>'
-        +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:var(--tp);">'+fmt(ag)+'</td>'
-        +'<td class="ar" style="font-family:var(--mono);color:var(--ts);">'+fmt(an)+'</td>'
-        +'<td class="ar">'+seta(v,bomSubir)+'</td></tr>';
-    };
-    var num=function(v){return String(v);};
-    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
-      +'<div class="ct" style="padding:16px 18px 0;">Comparativo '+ano+' vs '+(ano-1)+' <div class="ctl"></div></div>'
-      +'<table><thead><tr><th>Indicador</th><th class="ar">'+ano+'</th><th class="ar">'+(ano-1)+'</th><th class="ar">Variação</th></tr></thead><tbody>'
-      +linha('Valor base',c.venda,p.venda,fe)
-      +linha('Venda directa da casa',c.vendaDirecta,p.vendaDirecta,fe)
-      +linha('Custo SUD',c.custoSUD,p.custoSUD,fe,false)
-      +linha('Custo da equipa',c.custoTec,p.custoTec,fe,false)
-      +linha('Resultado SUD com técnicos '+EST,c.resultadoTec,p.resultadoTec,fe)
-      +linha('Eventos',c.eventos,p.eventos,num)
-      +linha('Diárias',c.diarias,p.diarias,num)
-      /* a taxa de adjudicacao compara-se em PONTOS, nao em percentagem de
-         percentagem: «67% contra 50%» sao 17 pontos. */
-      +'<tr><td>Taxa de adjudicação</td>'
-        +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(c.taxa>=50?'var(--gnf)':'var(--amf)')+';">'+c.taxa+'%</td>'
-        +'<td class="ar" style="font-family:var(--mono);color:var(--ts);">'+p.taxa+'%</td>'
-        +'<td class="ar">'+(_semAnt?seta(null):'<span style="color:'+(c.taxa>=p.taxa?'var(--gnf)':'var(--rdf)')+';font-family:var(--mono);font-size:10.5px;font-weight:700;">'
-        +(c.taxa>=p.taxa?'▲':'▼')+Math.abs(c.taxa-p.taxa)+' pontos</span>')+'</td></tr>'
-      +'</tbody></table>'
-      +(_semAnt?'<div class="mp-nota">'+(ano-1)+' não tem orçamentos nem custos registados — as variações só aparecem quando os dois anos têm dados.</div>':'')
-      +'</div>');
-  }
-
+  add('<div style="font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cl);font-family:var(--mono);margin:22px 2px 8px;">Parte I · Síntese</div>');
   /* --- medias --- */
-  if(REL_CFG.secs.tendencias){
+  if(true){   // B112: as médias são parte da Visão financeira (sempre)
     /* REGRA V: as médias são só do que já aconteceu — nunca do ano inteiro,
        que pode incluir orçamentos e serviços de eventos futuros. `cReal` usa
        as MESMAS fórmulas do `c` de sempre (é a mesma função, `relContas`),
@@ -18188,7 +18107,7 @@ function rRel(){
         +me('Custo da equipa por evento',fe(cReal.eventos?cReal.custoTec/cReal.eventos:0),'· '+cReal.eventos+(cReal.eventos===1?' evento':' eventos'),'var(--amf)')
         +me('Custo da equipa por diária',fe(cReal.diarias?cReal.custoTec/cReal.diarias:0),'· '+cReal.diarias+(cReal.diarias===1?' diária':' diárias'),'var(--amf)')
         +me('Custo SUD por evento',fe(cReal.eventos?cReal.custoSUD/cReal.eventos:0),'','var(--rdf)')
-        +me('Resultado SUD por evento '+EST,fe(cReal.eventos?cReal.resultadoTec/cReal.eventos:0),'',cReal.resultadoTec>=0?'var(--gnf)':'var(--rdf)')
+        +me('Resultado por evento '+EST,fe(cReal.eventos?cReal.resultadoTec/cReal.eventos:0),'',cReal.resultadoTec>=0?'var(--gnf)':'var(--rdf)')
       +'</div>'
       +'<div style="background:var(--navy3);border:1px solid var(--border);border-radius:8px;padding:14px;">'
         +'<div style="font-size:10px;color:var(--ts);font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Meses e orçamentos — só o já realizado</div>'
@@ -18198,22 +18117,59 @@ function rRel(){
           var _dec=ano<_y?12:(ano===_y?Math.max(1,_hj.getMonth()):0);
           return me('Valor base médio mensal',_dec?fe(cReal.venda/_dec):'—',_dec?('· '+_dec+(_dec===1?' mês decorrido':' meses decorridos')):'')
             +me('&nbsp;&nbsp;nos meses com movimento',fe(activos.length?cReal.venda/activos.length:0),'· '+activos.length+(activos.length===1?' mês':' meses'),'var(--ts)');})()
-        +me('Valor médio por orçamento adj.',fe(cReal.nAdj?cReal.venda/cReal.nAdj:0),'· '+cReal.nAdj+(cReal.nAdj===1?' orçamento':' orçamentos'))
+        +(function(){var _nv=(cReal.adj||[]).filter(function(o){return orcVenda(o)>0;}).length;   // B112: Ticket médio, a conta do PDF
+            return me('Ticket médio',fe(_nv?cReal.venda/_nv:0),'· '+_nv+(_nv===1?' orçamento com venda':' orçamentos com venda'));})()
         +me('Mês com mais facturação (ano inteiro)',maxM.m,'· '+fe(maxM.venda),'var(--gnf)')
         +me('Mês com menos facturação (ano inteiro)',minM?minM.m:'—',minM?('· '+fe(minM.venda)):'','var(--amf)')
       +'</div></div></div>');
   }
 
   /* --- graficos --- */
-  if(REL_CFG.secs.graficos){
+  if(true){   // B112: os gráficos são parte da Visão financeira (sempre)
     add('<div class="g2" style="margin-bottom:14px;">'
       +'<div class="card"><div class="ct">Valor base por mês <div class="ctl"></div></div>'
         +'<div class="bar-wrap" id="rel-bar-rec"></div><div style="display:flex;gap:4px;margin-top:6px;" id="rel-bar-rec-lbl"></div></div>'
-      +'<div class="card"><div class="ct">Resultado SUD por mês '+EST+' <div class="ctl"></div></div>'
+      +'<div class="card"><div class="ct">Resultado por mês '+EST+' <div class="ctl"></div></div>'
         +'<div class="bar-wrap" id="rel-bar-res"></div><div style="display:flex;gap:4px;margin-top:6px;" id="rel-bar-res-lbl"></div></div>'
       +'</div>');
     renderBars('rel-bar-rec','rel-bar-rec-lbl',c.byM.map(function(b){return{label:b.m,val:b.venda,short:fmtEurK(b.venda)};}),'var(--copper)');
     renderBars('rel-bar-res','rel-bar-res-lbl',c.byM.map(function(b){return{label:b.m,val:b.resultado,short:fmtEurK(b.resultado)};}),'var(--gnf)');
+  }
+
+  /* --- comparativo (B112: o mesmo do PDF — três anos, por diária de evento, com o histórico dos anos
+     fechados; regra Z). Os números vêm do relCmpAnos(), a conta que o PDF usa. --- */
+  if(REL_CFG.secs.comparativo){
+    var _CA=relCmpAnos(ano), _an=_CA.anos, _V=_CA.V, _rot=_CA.rot;
+    var _g=function(y,k){return _V[y]&&_V[y][k]!=null?_V[y][k]:null;};
+    var _var=function(a,b,inv){if(a==null||b==null||!a)return '<span style="color:var(--td);">—</span>';
+      var pc=Math.round((b-a)/Math.abs(a)*100),bom=inv?pc>=0:pc<=0;
+      return '<span style="color:'+(bom?'var(--gnf)':'var(--rdf)')+';font-family:var(--mono);font-size:10.5px;font-weight:700;">'+(pc>=0?'▲':'▼')+Math.abs(pc)+'%</span>';};
+    var _lc=function(rot,vals,fmt,cor,sub,inv){
+      return '<tr><td><div style="font-weight:600;">'+rot+'</div>'+(sub?'<div style="font-size:10.5px;color:var(--td);">'+sub+'</div>':'')+'</td>'
+        +vals.map(function(v,i){return '<td class="ar" style="font-family:var(--mono);'+(i===2?'font-weight:700;':'')+'color:'+(v==null?'var(--td)':(cor||'var(--tp)'))+';">'+(v==null?'—':fmt(v))+'</td>';}).join('')
+        +'<td class="ar">'+_var(vals[1],vals[2],inv)+'</td></tr>';};
+    var _lv=function(k){return _an.map(function(y){return _g(y,k);});};
+    var _sp=function(t){return '<tr><td colspan="5" style="font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ts);font-family:var(--mono);background:var(--navy3);">'+t+'</td></tr>';};
+    var _nkc=function(x){return String(x||'').trim().toLowerCase();};
+    var _FN={}, _ord=[];
+    _an.forEach(function(y,i){(_V[y]?_V[y].forn:[]).forEach(function(f){var k=_nkc(f.nome);if(!_FN[k]){_FN[k]={nome:f.nome,por:{}};_ord.push(k);}if(i<2)_FN[k].nome=f.nome;_FN[k].por[y]=f;});});
+    _ord.sort(function(a,b){var sa=(_FN[a].por[ano]||{}).sud||0,sb=(_FN[b].por[ano]||{}).sud||0;if(sb!==sa)return sb-sa;return ((_FN[b].por[ano-1]||{}).sud||0)-((_FN[a].por[ano-1]||{}).sud||0);});
+    var _lf=_ord.map(function(k){var F=_FN[k], notas=_an.map(function(y){return F.por[y]&&F.por[y].nota;}).filter(Boolean);
+      return _lc(_esc(F.nome),_an.map(function(y){var f=F.por[y];return f&&f.sud?f.sud:null;}),fe,'var(--rdf)',notas.join(' · '));}).join('');
+    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
+      +'<div class="ct" style="padding:16px 18px 0;">Comparativo '+_an.join(' · ')+' <div class="ctl"></div></div>'
+      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Por diária de evento. Os anos fechados vêm do histórico; '+ano+' vem da app — o mesmo do PDF.</div>'
+      +'<table><thead><tr><th>Indicador</th>'+_an.map(function(y){return '<th class="ar">'+_rot(y)+'</th>';}).join('')+'<th class="ar">'+_an[1]+' → '+_an[2]+'</th></tr></thead><tbody>'
+      +_sp('Custos')
+      +_lc('Custo SUD equipamento',_lv('custoSUD'),fe,'var(--rdf)','material alugado pago pelo SUD')
+      +_lc('Equipa técnica',_lv('equipa'),fe,'var(--amf)','cachets e horas extra · dos eventos realizados')
+      +(_lf?_sp('Custo SUD equipamento por fornecedor')+_lf:'')
+      +_sp('Por diária de evento')
+      +_lc('Diárias de evento',_lv('diarias'),function(v){return String(v);},'var(--tp)','realizadas e não canceladas',true)
+      +_lc('Custo SUD equipamento por diária',_lv('sudD'),fe,'var(--rdf)')
+      +_lc('Equipa por diária',_lv('eqD'),fe,'var(--amf)')
+      +_lc('Custo AVS por diária',_lv('avsD'),fe,'var(--cl)','Custo SUD equipamento + equipa, a dividir pelas diárias')
+      +'</tbody></table></div>');
   }
 
   /* --- tabela mensal --- */
@@ -18262,6 +18218,76 @@ function rRel(){
       +'</tr></tfoot></table></div></div>');
   }
 
+  add('<div style="font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cl);font-family:var(--mono);margin:22px 2px 8px;">Parte II · Custos e receita</div>');
+  /* --- Parte II (B112): uma linha por folha do PDF; o detalhe completo é do PDF --- */
+  (function(){
+    var _ln=[];
+    var _li=function(rot,txt,cor){return '<div style="display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px;">'
+      +'<span style="font-weight:600;">'+rot+'</span><span style="font-family:var(--mono);color:'+(cor||'var(--ts)')+';">'+txt+'</span></div>';};
+    REL_SECS.filter(function(sc){return sc.p==='II'&&REL_CFG.secs[sc.k]!==false;}).forEach(function(sc){
+      var t='';try{t=sc.d(c)||'';}catch(e){t='';}
+      _ln.push(_li(sc.l,t,sc.k==='fornecedores'?'var(--rdf)':(sc.k==='tecnicos'?'var(--amf)':'')));});
+    if(!_ln.length)return;
+    add('<div class="card" style="margin-bottom:14px;"><div class="ct">Custos e receita <div class="ctl"></div></div>'
+      +'<div style="font-size:11.5px;color:var(--td);margin-bottom:4px;">O número principal de cada folha; o detalhe vai no PDF.</div>'+_ln.join('')+'</div>');
+  })();
+
+  add('<div style="font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cl);font-family:var(--mono);margin:22px 2px 8px;">Parte III · Detalhe</div>');
+  /* --- Por semana (B112): a linha da folha; a tabela das semanas é do PDF --- */
+  if(REL_CFG.secs.semanas!==false){
+    var _sw=REL_SECS.filter(function(x){return x.k==='semanas';})[0], _swt='';try{_swt=_sw.d(c);}catch(e){}
+    add('<div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;">'
+      +'<div class="ct" style="margin:0;">Por semana</div><span style="font-family:var(--mono);font-size:12.5px;color:var(--ts);">'+_swt+' · a tabela vai no PDF</span></div>');
+  }
+
+  /* --- por evento (B83: era «por cliente», sempre «—» desde que o editor deixou de ter cliente).
+     O ecrã mostra os 12 que mais facturaram; o PDF leva-os todos. --- */
+  if(REL_CFG.secs.receita&&c.porEvento.length){
+    var _REL_TOP=12, _resto=c.porEvento.length-_REL_TOP;
+    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
+      +'<div class="ct" style="padding:16px 18px 0;">Por evento <div class="ctl"></div></div>'
+      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Ordenado pelo que facturou, na data do evento. As três primeiras colunas são factos; a última é estimativa.</div>'
+      +'<table><thead><tr><th>Evento</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
+      +'<th class="ar">Custo SUD</th><th class="ar">Resultado s/ equipa '+EST+'</th></tr></thead><tbody>'
+      +c.porEvento.slice(0,_REL_TOP).map(function(x){
+        return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
+          +'<td class="ar">'+x.n+'</td>'
+          +'<td class="val-c">'+fe(x.venda)+'</td>'
+          +'<td class="ar" style="font-family:var(--mono);color:'+(x.custoSUD?'var(--rdf)':'var(--td)')+';">'+fe(x.custoSUD)+'</td>'
+          +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(x.resultado>=0?'var(--amf)':'var(--rdf)')+';">'+fe(x.resultado)+'</td></tr>';
+      }).join('')
+      +(_resto>0?'<tr class="mp-mais"><td colspan="5">… e mais '+_resto+(_resto===1?' evento':' eventos')+' (no PDF vão todos)</td></tr>':'')
+      +'</tbody></table></div>');
+  }
+
+  /* --- por estatuto (passo 7, 2026-09-29, pedido do Mike, B35) ----------
+     claude/capitulo-o-ano-decisao.md, Parte II, §9b: "uma tabela, no molde
+     da que já existe por fornecedor: linha por estatuto, com nº de
+     orçamentos, valor de venda, Custo SUD, markup estimado e resultado. Uma
+     tabela, não cinco cartões." O molde escolhido foi "Por cliente", que é a
+     tabela ainda viva com exactamente esta forma (o antigo ecrã por
+     fornecedor saiu em B28, 2026-09-25) — mesmas colunas de facto primeiro,
+     estimativa marcada por último.
+     Só desenha quando o PRÓPRIO ANO tem mais do que um estatuto: com só
+     "Normal", a tabela repetiria o total do ano numa linha só — a mesma
+     regra da caixa "Por estatuto" do painel Valor venda (passo 6). */
+  if(REL_CFG.secs.estatuto&&c.porEstatuto&&c.porEstatuto.length>1){
+    add('<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">'
+      +'<div class="ct" style="padding:16px 18px 0;">Por estatuto <div class="ctl"></div></div>'
+      +'<div style="padding:0 18px 4px;font-size:11.5px;color:var(--td);">Mesma classificação dos orçamentos nos Mapas. As duas primeiras colunas são factos; markup e resultado são estimativa.</div>'
+      +'<table><thead><tr><th>Estatuto</th><th class="ar">Orç.</th><th class="ar">Valor base</th>'
+      +'<th class="ar">Custo SUD</th><th class="ar">Markup '+EST+'</th><th class="ar">Resultado '+EST+'</th></tr></thead><tbody>'
+      +c.porEstatuto.map(function(x){
+        return '<tr><td style="font-weight:600;">'+_esc(x.nome)+'</td>'
+          +'<td class="ar">'+x.n+'</td>'
+          +'<td class="val-c">'+fe(x.venda)+'</td>'
+          +'<td class="ar" style="font-family:var(--mono);color:'+(x.custoSUD?'var(--rdf)':'var(--td)')+';">'+fe(x.custoSUD)+'</td>'
+          +'<td class="ar" style="font-family:var(--mono);color:var(--amf);">'+fe(x.markup)+'</td>'
+          +'<td class="ar" style="font-family:var(--mono);font-weight:700;color:'+(x.resultado>=0?'var(--gnf)':'var(--rdf)')+';">'+fe(x.resultado)+'</td></tr>';
+      }).join('')
+      +'</tbody></table></div>');
+  }
+
   relEncaixarHistorico();
 }
 function renderCfgSecs(c){
@@ -18269,7 +18295,15 @@ function renderCfgSecs(c){
   /* B83: o índice do PDF passa a tabela (Folha · O que leva · No PDF). Cada linha continua a
      ligar e desligar a sua folha, no PDF e no ecrã. */
   var h='<table class="mp-secs"><thead><tr><th>Folha</th><th>O que leva</th><th class="ar" style="width:90px;">No PDF</th></tr></thead><tbody>';
+  /* B112: as três partes do PDF, e a Visão financeira, que vai sempre. */
+  var _PT={I:'Parte I · Síntese',II:'Parte II · Custos e receita',III:'Parte III · Detalhe'}, _pAnt='';
+  var _sep=function(p){return '<tr class="mp-parte"><td colspan="3" style="padding:10px 12px 4px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cl);font-family:var(--mono);cursor:default;">'+_PT[p]+'</td></tr>';};
+  h+=_sep('I')+'<tr style="cursor:default;"><td style="font-weight:600;color:var(--tp);">Visão financeira</td>'
+    +'<td style="font-size:11.5px;color:var(--td);">o resultado, os números do ano, as médias e os gráficos</td>'
+    +'<td class="ar" style="font-size:10.5px;color:var(--td);font-family:var(--mono);">sempre</td></tr>';
+  _pAnt='I';
   REL_SECS.forEach(function(sec){
+    if(sec.p&&sec.p!==_pAnt){h+=_sep(sec.p);_pAnt=sec.p;}
     var on=REL_CFG.secs[sec.k]!==false;
     var nota='';
     if(c){try{nota=sec.d(c)||'';}catch(e){nota='';}}
@@ -18342,6 +18376,56 @@ var REL_HIST={
   2025:{diarias:223,custoSUD:86504,equipa:96905,forn:[{nome:'Trindade',sud:67337,total:67337},{nome:'Sintoniza Magia',sud:19167,total:63027}]},
   2026:{diarias:214,custoSUD:31790,equipa:97637.5,ate:'2026-11-30',forn:[{nome:'Trindade',sud:16605,total:16605,nota:'em 2026 só até 15 de abril'},{nome:'Sintoniza Magia',sud:15185,total:61247.65}]}
 };
+/* B112: os três anos do Comparativo (o ano do relatório e os dois anteriores), por diária de evento.
+   Saiu de dentro do exportRelatorioPDF para o Relatório no ecrã usar a MESMA conta (regra Z). */
+function relCmpAnos(ano){
+  var hoje=localDate(new Date());
+  var MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    var _MESx=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    var _nk=function(s){return String(s||'').trim().toLowerCase();};
+    var _fn=function(id){var f=(typeof DB_FORN!=='undefined'?DB_FORN:[]).find(function(x){return x.id===id;});return f?f.nome:null;};
+    var anoDe=function(y,atual){
+      var H=(typeof REL_HIST!=='undefined'&&REL_HIST)?REL_HIST[y]:null;
+      if(!atual&&H)return {y:y,diarias:H.diarias,custoSUD:H.custoSUD,equipa:H.equipa,forn:(H.forn||[]).map(function(f){return {nome:f.nome,sud:f.sud,total:f.total,nota:f.nota||''};}),ate:H.ate||null};
+      var a=(typeof avsCompute==='function')?avsCompute(y):{};
+      var R=relContas(y,true), fo={};
+      (R.adj||[]).filter(function(o){return orcEstatuto(o)==='Normal';}).forEach(function(o){(o.linhas||[]).forEach(function(l){
+        if(l.fornId===null||l.fornId===undefined||l.fornId==='')return;
+        var n=_fn(l.fornId); if(!n)return; var k=_nk(n), v=(+l.qty||0)*(+l.preco||0);
+        if(!fo[k])fo[k]={nome:n,sud:0,total:0,ult:''};
+        fo[k].total+=v; if(l.isCusto){fo[k].sud+=v; var d=orcDataEvento(o)||''; if(d>fo[k].ult)fo[k].ult=d;}});});
+      var fim=(y===ano&&hoje<y+'-12-31')?hoje:y+'-12-31';
+      var forn=Object.keys(fo).map(function(k){return fo[k];}).filter(function(f){return f.sud>0.005;}).map(function(f){
+        var dl=f.ult?Math.round((new Date(fim)-new Date(f.ult))/86400000):0;
+        return {nome:f.nome,sud:f.sud,total:f.total,nota:(dl>60?'em '+y+' só até '+parseInt(f.ult.slice(8,10),10)+' de '+_MESx[parseInt(f.ult.slice(5,7),10)-1]:'')};});
+      if(!(a.diarias>0)&&!(a.custoSUDTotal>0)&&!(a.techTotal>0)&&!forn.length)return null;
+      return {y:y,diarias:a.diarias||0,custoSUD:a.custoSUDTotal||0,equipa:a.techTotal||0,forn:forn,ate:(fim<y+'-12-31'?fim:null)};
+    };
+    var anos=[ano-2,ano-1,ano], V={};
+    anos.forEach(function(y){V[y]=anoDe(y,y===ano);});
+    var rot=function(y){var v=V[y],at=(y===ano&&hoje>=y+'-01-01'&&hoje<y+'-12-31')?hoje:(v&&v.ate);return at?y+' (jan–'+MES[parseInt(at.slice(5,7),10)-1].toLowerCase()+')':String(y);};
+    anos.forEach(function(y){var v=V[y];if(!v)return;var d=v.diarias;
+      v.sudD=d?v.custoSUD/d:null; v.eqD=d?v.equipa/d:null; v.avsD=d?(v.custoSUD+v.equipa)/d:null;});
+    return {anos:anos,V:V,rot:rot};
+}
+/* B112: «Outros fornecedores» — orçamentos adjudicados só com fornecedores que não têm Custo SUD no ano
+   (tudo refaturado ao cliente). Saiu de dentro do exportRelatorioPDF: o ecrã usa a mesma lista. */
+function relOutrosLista(C){
+  var _outComSUD={};
+  var L=(function(){
+    var _fn=function(id){var f=(typeof DB_FORN!=='undefined'?DB_FORN:[]).find(function(x){return x.id===id;});return f?f.nome:null;};
+    var fid=function(o){var s={};(o.linhas||[]).forEach(function(l){if(l.fornId!==null&&l.fornId!==undefined&&l.fornId!=='')s[l.fornId]=1;});return Object.keys(s);};
+    var comSUD=_outComSUD;(C.adj||[]).forEach(function(o){(o.linhas||[]).forEach(function(l){if(l.isCusto&&l.fornId!=null&&l.fornId!=='')comSUD[l.fornId]=1;});});
+    var L=(C.adj||[]).filter(function(o){var f=fid(o);return f.length&&!(o.linhas||[]).some(function(l){return l.isCusto;})&&!f.some(function(k){return comSUD[k];})&&orcVenda(o)>0;})
+      .map(function(o){var n=fid(o).map(function(k){return _fn(isNaN(+k)?k:+k);}).filter(Boolean);
+        return {d:o.dataDocForn||orcDataEvento(o)||'',forn:n.join(' · ')||'—',doc:o.docForn||o.num||'',
+          desc:(o.linhas||[]).map(function(l){return l.desc;}).filter(Boolean).join(' · '),ev:o.evId!=null&&o.evId!==''?(o.evento||''):'',
+          v:orcVenda(o),m:Math.round(orcMarkup(o)*100)/100};})
+      .sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.forn.localeCompare(b.forn);});
+    return L;
+  })();
+  return {L:L,comSUD:_outComSUD};
+}
 function exportRelatorioPDF(ano){
   ano=parseInt(ano)||new Date().getFullYear();
   var MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
@@ -18501,18 +18585,7 @@ function exportRelatorioPDF(ano){
      O documento do fornecedor e a sua data, quando o orçamento os tem (docForn / dataDocForn); senão, o número do
      orçamento e a data do evento. */
   /* (a lista nasce aqui, antes da capa, para o índice saber se a folha vai no documento) */
-  var _outComSUD={}, _outL=(function(){
-    var _fn=function(id){var f=(typeof DB_FORN!=='undefined'?DB_FORN:[]).find(function(x){return x.id===id;});return f?f.nome:null;};
-    var fid=function(o){var s={};(o.linhas||[]).forEach(function(l){if(l.fornId!==null&&l.fornId!==undefined&&l.fornId!=='')s[l.fornId]=1;});return Object.keys(s);};
-    var comSUD=_outComSUD;(C.adj||[]).forEach(function(o){(o.linhas||[]).forEach(function(l){if(l.isCusto&&l.fornId!=null&&l.fornId!=='')comSUD[l.fornId]=1;});});
-    var L=(C.adj||[]).filter(function(o){var f=fid(o);return f.length&&!(o.linhas||[]).some(function(l){return l.isCusto;})&&!f.some(function(k){return comSUD[k];})&&orcVenda(o)>0;})
-      .map(function(o){var n=fid(o).map(function(k){return _fn(isNaN(+k)?k:+k);}).filter(Boolean);
-        return {d:o.dataDocForn||orcDataEvento(o)||'',forn:n.join(' · ')||'—',doc:o.docForn||o.num||'',
-          desc:(o.linhas||[]).map(function(l){return l.desc;}).filter(Boolean).join(' · '),ev:o.evId!=null&&o.evId!==''?(o.evento||''):'',
-          v:orcVenda(o),m:Math.round(orcMarkup(o)*100)/100};})
-      .sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.forn.localeCompare(b.forn);});
-    return L;
-  })();
+  var _outR=relOutrosLista(C), _outComSUD=_outR.comSUD, _outL=_outR.L;   // B112: a mesma lista do ecrã
   /* B110: ano por fechar — o que vem depois de hoje só entra na contagem anual de eventos e diárias
      (o mesmo texto que o Mike aprovou no relatório de 2026, agora calculado pela app). */
   var _notaAno=(function(){
@@ -18532,7 +18605,7 @@ function exportRelatorioPDF(ano){
   var _onC=function(k){return !(typeof REL_CFG!=='undefined'&&REL_CFG.secs&&REL_CFG.secs[k]===false);};   // o _on só nasce mais abaixo
   /* B108: o índice em três partes — síntese, custos e receita, detalhe. */
   var _partes=[['I · Síntese',['Visão financeira'].concat(_onC('comparativo')?['Comparativo']:[],_onC('mensal')?['Resumo mensal']:[])],
-    ['II · Custos e receita',[].concat(_onC('fornecedores')?['Material sublocado']:[],(_onC('manutencao')&&(custoManSUD+custoManExt>0||avariaData.length))?['Manutenção']:[],(_onC('fornecedores')&&_outL.length)?['Outros fornecedores']:[],_onC('tecnicos')?['Equipa técnica']:[])],
+    ['II · Custos e receita',[].concat(_onC('fornecedores')?['Material sublocado']:[],(_onC('manutencao')&&(custoManSUD+custoManExt>0||avariaData.length))?['Manutenção']:[],(_onC('outros')&&_outL.length)?['Outros fornecedores']:[],_onC('tecnicos')?['Equipa técnica']:[])],
     ['III · Detalhe',[].concat(_onC('semanas')?['Por semana']:[],_onC('receita')?['Por evento']:[],_onC('receita')&&adj.length?['Anexo · orçamentos']:[])]];
   var _ind=[];_partes.forEach(function(p){_ind=_ind.concat(p[1]);});
   var _mono='font-family:\'IBM Plex Mono\',monospace;';
@@ -18973,31 +19046,9 @@ function exportRelatorioPDF(ano){
      O bloco dos fornecedores mostra só o Custo SUD de cada um: as linhas somam o «Custo SUD equipamento». */
   var cmpp='';
   (function(){
-    var _MESx=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
     var _nk=function(s){return String(s||'').trim().toLowerCase();};
-    var _fn=function(id){var f=(typeof DB_FORN!=='undefined'?DB_FORN:[]).find(function(x){return x.id===id;});return f?f.nome:null;};
-    var anoDe=function(y,atual){
-      var H=(typeof REL_HIST!=='undefined'&&REL_HIST)?REL_HIST[y]:null;
-      if(!atual&&H)return {y:y,diarias:H.diarias,custoSUD:H.custoSUD,equipa:H.equipa,forn:(H.forn||[]).map(function(f){return {nome:f.nome,sud:f.sud,total:f.total,nota:f.nota||''};}),ate:H.ate||null};
-      var a=(typeof avsCompute==='function')?avsCompute(y):{};
-      var R=relContas(y,true), fo={};
-      (R.adj||[]).filter(function(o){return orcEstatuto(o)==='Normal';}).forEach(function(o){(o.linhas||[]).forEach(function(l){
-        if(l.fornId===null||l.fornId===undefined||l.fornId==='')return;
-        var n=_fn(l.fornId); if(!n)return; var k=_nk(n), v=(+l.qty||0)*(+l.preco||0);
-        if(!fo[k])fo[k]={nome:n,sud:0,total:0,ult:''};
-        fo[k].total+=v; if(l.isCusto){fo[k].sud+=v; var d=orcDataEvento(o)||''; if(d>fo[k].ult)fo[k].ult=d;}});});
-      var fim=(y===ano&&hoje<y+'-12-31')?hoje:y+'-12-31';
-      var forn=Object.keys(fo).map(function(k){return fo[k];}).filter(function(f){return f.sud>0.005;}).map(function(f){
-        var dl=f.ult?Math.round((new Date(fim)-new Date(f.ult))/86400000):0;
-        return {nome:f.nome,sud:f.sud,total:f.total,nota:(dl>60?'em '+y+' só até '+parseInt(f.ult.slice(8,10),10)+' de '+_MESx[parseInt(f.ult.slice(5,7),10)-1]:'')};});
-      if(!(a.diarias>0)&&!(a.custoSUDTotal>0)&&!(a.techTotal>0)&&!forn.length)return null;
-      return {y:y,diarias:a.diarias||0,custoSUD:a.custoSUDTotal||0,equipa:a.techTotal||0,forn:forn,ate:(fim<y+'-12-31'?fim:null)};
-    };
-    var anos=[ano-2,ano-1,ano], V={};
-    anos.forEach(function(y){V[y]=anoDe(y,y===ano);});
-    var rot=function(y){var v=V[y],at=(y===ano&&hoje>=y+'-01-01'&&hoje<y+'-12-31')?hoje:(v&&v.ate);return at?y+' (jan–'+MES[parseInt(at.slice(5,7),10)-1].toLowerCase()+')':String(y);};
-    anos.forEach(function(y){var v=V[y];if(!v)return;var d=v.diarias;
-      v.sudD=d?v.custoSUD/d:null; v.eqD=d?v.equipa/d:null; v.avsD=d?(v.custoSUD+v.equipa)/d:null;});
+    /* B112: os três anos vêm do relCmpAnos() — a mesma conta que o Relatório no ecrã usa. */
+    var _cmpA=relCmpAnos(ano), anos=_cmpA.anos, V=_cmpA.V, rot=_cmpA.rot;
     var dash='<span style="color:#c9bdb1;">—</span>';
     var g_=function(y,k){return V[y]&&V[y][k]!=null?V[y][k]:null;};
     var pc=function(a,b){return Math.round((b-a)/Math.abs(a)*100);};
@@ -19130,7 +19181,7 @@ function exportRelatorioPDF(ano){
   if(_on('mensal'))topicos.push(menp);
   var _p2=true, _II=function(h){if(_p2){_p2=false;return _parte(h,'II · Custos e receita');}return h;};
   var _mat=_jun([_on('fornecedores')?subp:'',(_on('manutencao')&&(custoManSUD+custoManExt>0||avariaData.length))?manp:'']); if(_mat)topicos.push(_II(_mat));
-  if(_on('fornecedores')&&outp)topicos.push(_II(outp));   // B110   // o equipamento junto: alugado e manutenção
+  if(_on('outros')&&outp)topicos.push(_II(outp));   // B110   // o equipamento junto: alugado e manutenção
   if(_on('tecnicos'))topicos.push(_II(eqp));
   var _p3=true, _III=function(h){if(_p3){_p3=false;return _parte(h,'III · Detalhe');}return h;};
   if(_on('semanas'))topicos.push(_III(semp));
@@ -19209,7 +19260,7 @@ function mp_rHist(){
           /* `margem` era a «margem operacional», eliminada pela regra Q a 2026-09-15.
              Os relatorios guardados ANTES dessa data so tem esse campo — para esses
              mostra-se um traco, porque o numero que la esta nao e um ganho da SUD. */
-          +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Resultado SUD</div><div style="font-size:15px;font-weight:700;color:'+(r.resultadoTec===undefined?'var(--td)':(r.resultadoTec>=0?'var(--gnf)':'var(--rdf)'))+';">'+(r.resultadoTec===undefined?'—':fmtEur(r.resultadoTec))+'</div></div>'
+          +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Resultado (est.)</div><div style="font-size:15px;font-weight:700;color:'+(r.resultadoTec===undefined?'var(--td)':(r.resultadoTec>=0?'var(--gnf)':'var(--rdf)'))+';">'+(r.resultadoTec===undefined?'—':fmtEur(r.resultadoTec))+'</div></div>'
           +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Eventos</div><div style="font-size:15px;font-weight:700;">'+r.eventos+'</div></div>'
           +'<div><div style="font-size:9px;color:var(--ts);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);">Taxa adj.</div><div style="font-size:15px;font-weight:700;color:'+(r.taxa>=50?'var(--gnf)':'var(--amf)')+';">'+r.taxa+'%</div></div>'
         +'</div>'
@@ -19280,8 +19331,8 @@ function openHistModal(r){
    {label:'Custo SUD',val:fmtEur(r.custo),style:'color:var(--rdf)'},
    {label:'Custo técnicos',val:fmtEur(r.custoTec),style:'color:var(--amf)'},
    {label:'H+ — horas extra',val:r.hexH+'h',sub:fmtEur(r.hexTot),style:'color:var(--amf)'},
-   {label:'Resultado SUD '+EST,val:fmtEur((r.mk||0)-(r.custo||0)),style:((r.mk||0)-(r.custo||0))>=0?'color:var(--gnf)':'color:var(--rdf)'},
-   {label:'Resultado SUD com técnicos '+EST,val:fmtEur((r.mk||0)-(r.custo||0)-(r.custoTec||0)),sub:'inclui técnicos',style:((r.mk||0)-(r.custo||0)-(r.custoTec||0))>=0?'color:var(--gnf)':'color:var(--rdf)'},
+   {label:'Resultado s/ equipa '+EST,val:fmtEur((r.mk||0)-(r.custo||0)),style:((r.mk||0)-(r.custo||0))>=0?'color:var(--gnf)':'color:var(--rdf)'},
+   {label:'Resultado '+EST,val:fmtEur((r.mk||0)-(r.custo||0)-(r.custoTec||0)),sub:'inclui técnicos',style:((r.mk||0)-(r.custo||0)-(r.custoTec||0))>=0?'color:var(--gnf)':'color:var(--rdf)'},
    {label:'Eventos',val:String(r.eventos)},
    {label:'Taxa adj.',val:r.taxa+'%',style:r.taxa>=50?'color:var(--gnf)':'color:var(--amf)'},
   ].forEach(function(m){mg2.appendChild(mkMetric(m.label,m.val,m.sub||'',m.style||''));});
